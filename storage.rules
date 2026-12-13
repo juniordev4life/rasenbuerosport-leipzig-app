@@ -19,7 +19,7 @@ rules_version = '2';
 // metadata changes.
 //
 // Test:   npm run test:rules
-// Deploy: npx firebase-tools deploy --only storage --project rasenbuerosport-leipzig-9d54f
+// Deploy: npx --engine-strict=false firebase-tools deploy --only storage --project rasenbuerosport-leipzig-9d54f
 service firebase.storage {
   match /b/{bucket}/o {
     // Same gate as the API's requireAuth (isAllowedAccount in

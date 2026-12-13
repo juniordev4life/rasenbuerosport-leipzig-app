@@ -165,7 +165,7 @@ Real Google sign-in works on `localhost` and is all you need for your own checks
 1. Start the emulator (port 9099, configured in `firebase.json`):
 
    ```bash
-   npx firebase-tools emulators:start --only auth --project rasenbuerosport-leipzig-9d54f
+   npx --engine-strict=false firebase-tools emulators:start --only auth --project rasenbuerosport-leipzig-9d54f
    ```
 
 2. Start the API with `FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099`. The Firebase Admin SDK then accepts emulator tokens. Never set this variable in production.
