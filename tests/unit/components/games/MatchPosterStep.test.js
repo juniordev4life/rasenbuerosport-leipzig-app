@@ -6,7 +6,9 @@
  *   - an auto-roll that cannot reach the team catalogue shows the load
  *     error instead of ending in an unhandled rejection;
  *   - the line under the poster names the star range only for a rolled
- *     pair and flags a hand-picked pair whose stars differ.
+ *     pair and flags a hand-picked pair whose stars differ;
+ *   - the win chance bar and the joker card show only with odds, and
+ *     the kick-off button names a drawn joker.
  */
 
 import { fireEvent, render, screen } from "@testing-library/svelte";
@@ -57,13 +59,23 @@ function useCatalogue() {
  * Renders the poster; without teams it rolls a pair on mount.
  * @param {{ homeTeam?: string, awayTeam?: string }} [teams]
  */
-function renderPoster({ homeTeam = "", awayTeam = "" } = {}) {
+function renderPoster({
+	homeTeam = "",
+	awayTeam = "",
+	odds = null,
+	joker = null,
+} = {}) {
 	render(MatchPosterStep, {
 		homePlayers: ["jay"],
 		awayPlayers: ["flo"],
-		allPlayers: [],
+		allPlayers: [
+			{ id: "jay", username: "Jay" },
+			{ id: "flo", username: "Flo" },
+		],
 		homeTeam,
 		awayTeam,
+		odds,
+		joker,
 		onAnpfiff: vi.fn(),
 		onBack: vi.fn(),
 	});
@@ -204,5 +216,51 @@ describe("MatchPosterStep — pair info line", () => {
 		expect(
 			screen.queryByText(/generation_info|poster\.balanced|imbalanced/),
 		).not.toBeInTheDocument();
+	});
+});
+
+describe("MatchPosterStep — win chance and joker", () => {
+	const odds = {
+		rated: true,
+		chance: { home: 0.35, away: 0.65 },
+		joker: {
+			threshold: 0.4,
+			weeklyLimit: 2,
+			side: "home",
+			remaining: { jay: 2 },
+			preview: { win: 16, loss: -8, winWithJoker: 31, lossWithJoker: -17 },
+		},
+	};
+
+	it("shows neither bar nor joker without odds (unrated lineup or API down)", () => {
+		// Arrange + Act
+		renderPoster({ homeTeam: "RB Leipzig", awayTeam: "FC Bayern" });
+
+		// Assert
+		expect(screen.queryByTestId("win-chance")).not.toBeInTheDocument();
+		expect(screen.queryByTestId("joker-card")).not.toBeInTheDocument();
+		expect(
+			screen.getByRole("button", { name: "new_game.poster.anpfiff_cta" }),
+		).toBeEnabled();
+	});
+
+	it("shows the bar and the joker card for an underdog lineup", () => {
+		renderPoster({ homeTeam: "RB Leipzig", awayTeam: "FC Bayern", odds });
+
+		expect(screen.getByTestId("win-chance")).toBeInTheDocument();
+		expect(screen.getByTestId("joker-card")).toBeInTheDocument();
+	});
+
+	it("names the joker game on the kick-off button once a joker is drawn", () => {
+		renderPoster({
+			homeTeam: "RB Leipzig",
+			awayTeam: "FC Bayern",
+			odds,
+			joker: { side: "home", playerId: "jay" },
+		});
+
+		expect(
+			screen.getByRole("button", { name: "new_game.joker.kickoff" }),
+		).toBeInTheDocument();
 	});
 });
