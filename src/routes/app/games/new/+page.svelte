@@ -1,5 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
+import { tick } from "svelte";
 import { fade } from "svelte/transition";
 import { goto } from "$app/navigation";
 import { page } from "$app/state";
@@ -8,6 +9,7 @@ import PlayerLobbyStep from "$lib/components/games/PlayerLobbyStep.svelte";
 import LiveMatchStep from "$lib/components/liveMatch/LiveMatchStep.svelte";
 import PenaltyStep from "$lib/components/penaltyShootout/PenaltyStep.svelte";
 import ConfirmDialog from "$lib/components/ui/ConfirmDialog.svelte";
+import SegmentedControl from "$lib/components/ui/SegmentedControl.svelte";
 import { ROUTES } from "$lib/constants/routes.constants.js";
 import { get, post } from "$lib/services/api.services.js";
 import {
@@ -16,6 +18,12 @@ import {
 	requestRecordingStart,
 	requestRecordingStop,
 } from "$lib/services/recording.services.js";
+import {
+	LOBBY_MODES,
+	loadLobbyMode,
+	saveLobbyMode,
+	switchLobbyMode,
+} from "$lib/utils/lobbyMode.utils.js";
 import {
 	isOnboardingDone,
 	ONBOARDING_KEYS,
@@ -35,6 +43,13 @@ let step = $state(1);
 
 let homePlayers = $state([]);
 let awayPlayers = $state([]);
+
+// Lobby mode: players pick their sides ("manual", the default) or only
+// who is in, and a draw picks the sides ("random"). Remembered per device.
+// `participants` holds the random mode's pick (pool ids), kept across
+// mode switches so nobody has to tap everyone again.
+let lobbyMode = $state(loadLobbyMode());
+let participants = $state([]);
 
 let homeTeam = $state("");
 let awayTeam = $state("");
@@ -110,6 +125,40 @@ async function loadData() {
 	} finally {
 		loading = false;
 	}
+}
+
+const lobbyModeOptions = $derived([
+	{
+		value: LOBBY_MODES.MANUAL,
+		label: $t("new_game.lobby.mode.manual"),
+		sub: $t("new_game.lobby.mode.manual_sub"),
+	},
+	{
+		value: LOBBY_MODES.RANDOM,
+		label: $t("new_game.lobby.mode.random"),
+		sub: $t("new_game.lobby.mode.random_sub"),
+	},
+]);
+
+/**
+ * Switch the lobby mode, carrying the current pick across (see
+ * `switchLobbyMode`), and remember the choice on this device.
+ *
+ * @param {"manual"|"random"} next
+ */
+function setLobbyMode(next) {
+	if (next === lobbyMode) return;
+	const carried = switchLobbyMode({
+		to: next,
+		homePlayers,
+		awayPlayers,
+		participants,
+	});
+	homePlayers = carried.homePlayers;
+	awayPlayers = carried.awayPlayers;
+	participants = carried.participants;
+	lobbyMode = next;
+	saveLobbyMode(next);
 }
 
 function goToStep(n) {
@@ -484,10 +533,16 @@ $effect(() => {
  * `triggeredTours` guard so the auto-effect could fire it again if
  * the user navigates back to this step later.
  */
-function replayTourForCurrentStep() {
+async function replayTourForCurrentStep() {
 	const key = ONBOARDING_BY_STEP[step];
 	if (!key) return;
 	triggeredTours.delete(key);
+	// The lobby tour points at the team cards, which only the manual mode
+	// renders.
+	if (step === 1 && lobbyMode !== LOBBY_MODES.MANUAL) {
+		setLobbyMode(LOBBY_MODES.MANUAL);
+		await tick();
+	}
 	runOnboardingTour(key);
 }
 </script>
@@ -562,15 +617,27 @@ function replayTourForCurrentStep() {
 					: $t("new_game.poster.page_title")}
 			</h1>
 			<p class="hero-subtitle">
-				{step === 1
-					? $t("new_game.lobby.page_subtitle")
-					: $t("new_game.poster.page_subtitle")}
+				{step === 2
+					? $t("new_game.poster.page_subtitle")
+					: lobbyMode === LOBBY_MODES.RANDOM
+						? $t("new_game.lobby.page_subtitle_random")
+						: $t("new_game.lobby.page_subtitle")}
 			</p>
 			<ol class="stepper">
 				{@render stepItem(1, $t("new_game.lobby.step_label"))}
 				<li class="step-line" class:done={visibleStep > 1} aria-hidden="true"></li>
 				{@render stepItem(2, $t("new_game.poster.step_label"))}
 			</ol>
+			{#if step === 1}
+				<div class="lobby-mode" data-onboarding="lobby-mode">
+					<SegmentedControl
+						options={lobbyModeOptions}
+						value={lobbyMode}
+						onChange={setLobbyMode}
+						ariaLabel={$t("new_game.lobby.mode.label")}
+					/>
+				</div>
+			{/if}
 		</section>
 	{/if}
 
@@ -582,10 +649,13 @@ function replayTourForCurrentStep() {
 		{:else if step === 1}
 			<PlayerLobbyStep
 				{allPlayers}
+				mode={lobbyMode}
 				bind:homePlayers
 				bind:awayPlayers
+				bind:participants
 				onNext={() => goToStep(2)}
 				onCancel={cancel}
+				onAdjust={() => setLobbyMode(LOBBY_MODES.MANUAL)}
 			/>
 		{:else if step === 2}
 			<MatchPosterStep
@@ -763,6 +833,11 @@ function replayTourForCurrentStep() {
 	line-height: 1.35;
 }
 
+/* Lobby mode tabs under the stepper (step 1 only). */
+.lobby-mode {
+	margin-top: 14px;
+}
+
 /* Two-step indicator; the current step carries aria-current. A: white
  * squares on the red band, filled for the current step. */
 .stepper {
@@ -934,6 +1009,12 @@ function replayTourForCurrentStep() {
 	box-shadow: var(--shadow-control);
 }
 
+:global([data-variant="b"]) .lobby-mode {
+	align-self: stretch;
+	margin-top: 10px;
+	text-shadow: none;
+}
+
 :global([data-variant="b"]) .step-num {
 	width: 30px;
 	height: 30px;
@@ -1041,7 +1122,8 @@ function replayTourForCurrentStep() {
 		padding: 8px 0 0;
 	}
 
-	:global([data-variant="b"]) .stepper {
+	:global([data-variant="b"]) .stepper,
+	:global([data-variant="b"]) .lobby-mode {
 		align-self: center;
 		width: min(100%, 30rem);
 	}

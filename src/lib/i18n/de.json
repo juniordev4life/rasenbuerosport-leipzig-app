@@ -846,7 +846,34 @@
 			"helper_mobile": "Tipp auf einen Spieler — dann zeig ihm die Richtung",
 			"assign_home": "Zu Heim hinzufügen",
 			"assign_away": "Zu Auswärts hinzufügen",
-			"of": "von"
+			"of": "von",
+			"page_subtitle_random": "Wählt aus, wer dabei ist. Das Los macht die Teams.",
+			"mode": {
+				"label": "Wie entstehen die Teams?",
+				"manual": "Selbst wählen",
+				"manual_sub": "Teams zuordnen",
+				"random": "Zufall",
+				"random_sub": "Teams auslosen"
+			},
+			"random": {
+				"pool_title": "Wer ist dabei?",
+				"count": "{count} dabei",
+				"guest_n": "Gast {n}",
+				"format_title": "{count} Spieler → {big} gegen {small}",
+				"format_empty": "Noch kein Match",
+				"hint_min": "Mindestens 2 Spieler auswählen.",
+				"hint_even": "Das Los verteilt alle zufällig auf Heim und Auswärts.",
+				"hint_odd": "Ungerade Zahl: Wer in Überzahl spielt, entscheidet das Los.",
+				"hint_full": "Alle 10 Plätze sind belegt.",
+				"draw": "Teams auslosen",
+				"drawing": "Lose werden gezogen …",
+				"result_title": "Ausgelost",
+				"versus": "{home} gegen {away}",
+				"redraw": "Neu auslosen",
+				"adjust": "Anpassen",
+				"back_to_pool": "Zur Auswahl",
+				"announce": "Ausgelost. Heim: {home}. Auswärts: {away}."
+			}
 		},
 		"poster": {
 			"page_title": "Anpfiff bereit",
@@ -932,7 +959,9 @@
 				"tip_2_title": "Auswärts-Hälfte",
 				"tip_2_body": "In der Auswärts-Karte funktioniert es genauso. Spieler, die schon im anderen Team sind, erscheinen hier ausgegraut.",
 				"tip_3_title": "Gast-Slot",
-				"tip_3_body": "Pro Seite gibt es eine Gast-Kachel für Mitspielende ohne Account. Das Spiel zählt für sie nicht ins Profil, aber das Endergebnis bleibt korrekt erfasst."
+				"tip_3_body": "Pro Seite gibt es eine Gast-Kachel für Mitspielende ohne Account. Das Spiel zählt für sie nicht ins Profil, aber das Endergebnis bleibt korrekt erfasst.",
+				"tip_4_title": "Selbst wählen oder Zufall",
+				"tip_4_body": "Hier legst du fest, wie die Teams entstehen: selbst zuordnen oder nur auswählen, wer dabei ist. Dann lost die App Heim und Auswärts aus."
 			},
 			"poster": {
 				"tip_1_title": "Vorgeschlagene Paarung",
