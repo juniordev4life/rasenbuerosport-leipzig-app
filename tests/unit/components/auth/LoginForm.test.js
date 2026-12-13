@@ -28,9 +28,9 @@ vi.mock("@tolgee/svelte", async () => {
 	};
 });
 vi.mock("$app/navigation", () => ({ goto }));
-vi.mock("$lib/services/api.services.js", () => ({ get }));
-vi.mock("$lib/services/auth.services.js", () => ({ loginWithGoogle, logout }));
-vi.mock("$lib/config/firebase.config.js", () => ({
+vi.mock("#lib/services/api.services.js", () => ({ get }));
+vi.mock("#lib/services/auth.services.js", () => ({ loginWithGoogle, logout }));
+vi.mock("#lib/config/firebase.config.js", () => ({
 	auth: { currentUser: { delete: deleteAccount } },
 }));
 

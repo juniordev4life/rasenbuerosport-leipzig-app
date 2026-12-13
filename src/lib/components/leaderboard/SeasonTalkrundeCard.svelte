@@ -1,7 +1,7 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import MatchAudioPlayer from "$lib/components/games/MatchAudioPlayer.svelte";
-import MicIcon from "$lib/components/icons/MicIcon.svelte";
+import MatchAudioPlayer from "#lib/components/games/MatchAudioPlayer.svelte";
+import MicIcon from "#lib/components/icons/MicIcon.svelte";
 
 /**
  * The season special of the talk show for a closed season, shown in

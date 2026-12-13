@@ -1,7 +1,7 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import UsersIcon from "$lib/components/icons/UsersIcon.svelte";
-import Section from "$lib/components/ui/Section.svelte";
+import UsersIcon from "#lib/components/icons/UsersIcon.svelte";
+import Section from "#lib/components/ui/Section.svelte";
 
 /**
  * Split-bar comparison. Each row: player A's value left, the label in

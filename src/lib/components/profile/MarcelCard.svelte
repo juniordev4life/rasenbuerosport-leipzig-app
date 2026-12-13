@@ -1,5 +1,5 @@
 <script>
-import { REPORTERS } from "$lib/constants/reporters.constants.js";
+import { REPORTERS } from "#lib/constants/reporters.constants.js";
 
 /**
  * Marcel's one-line verdict with his photo. Marcel appears twice on the

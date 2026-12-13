@@ -1,22 +1,22 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import BallIcon from "$lib/components/icons/BallIcon.svelte";
-import BarChartIcon from "$lib/components/icons/BarChartIcon.svelte";
-import CheckIcon from "$lib/components/icons/CheckIcon.svelte";
-import ClockIcon from "$lib/components/icons/ClockIcon.svelte";
-import HistoryIcon from "$lib/components/icons/HistoryIcon.svelte";
-import LightningIcon from "$lib/components/icons/LightningIcon.svelte";
-import ShieldIcon from "$lib/components/icons/ShieldIcon.svelte";
-import TargetIcon from "$lib/components/icons/TargetIcon.svelte";
-import TrendDownIcon from "$lib/components/icons/TrendDownIcon.svelte";
-import TrophyIcon from "$lib/components/icons/TrophyIcon.svelte";
-import UsersIcon from "$lib/components/icons/UsersIcon.svelte";
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
-import Section from "$lib/components/ui/Section.svelte";
+import BallIcon from "#lib/components/icons/BallIcon.svelte";
+import BarChartIcon from "#lib/components/icons/BarChartIcon.svelte";
+import CheckIcon from "#lib/components/icons/CheckIcon.svelte";
+import ClockIcon from "#lib/components/icons/ClockIcon.svelte";
+import HistoryIcon from "#lib/components/icons/HistoryIcon.svelte";
+import LightningIcon from "#lib/components/icons/LightningIcon.svelte";
+import ShieldIcon from "#lib/components/icons/ShieldIcon.svelte";
+import TargetIcon from "#lib/components/icons/TargetIcon.svelte";
+import TrendDownIcon from "#lib/components/icons/TrendDownIcon.svelte";
+import TrophyIcon from "#lib/components/icons/TrophyIcon.svelte";
+import UsersIcon from "#lib/components/icons/UsersIcon.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
+import Section from "#lib/components/ui/Section.svelte";
 import {
 	formatAwardValue,
 	orderAwards,
-} from "$lib/constants/seasonAwards.constants.js";
+} from "#lib/constants/seasonAwards.constants.js";
 
 /**
  * A closed season's league-wide awards (champion, top scorer, dream

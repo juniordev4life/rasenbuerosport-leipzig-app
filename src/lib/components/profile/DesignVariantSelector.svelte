@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import { designVariant } from "$lib/stores/designVariant.stores.js";
+import { designVariant } from "#lib/stores/designVariant.stores.js";
 
 /**
  * Settings → Design: pick look A ("RB Leipzig", the default) or B

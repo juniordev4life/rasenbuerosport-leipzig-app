@@ -1,11 +1,11 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import EventFooter from "$lib/components/liveMatch/EventFooter.svelte";
-import GoalTypeDialog from "$lib/components/liveMatch/GoalTypeDialog.svelte";
-import MatchHeader from "$lib/components/liveMatch/MatchHeader.svelte";
-import Pitch from "$lib/components/liveMatch/Pitch.svelte";
-import ConfirmDialog from "$lib/components/ui/ConfirmDialog.svelte";
-import { getTeamByName } from "$lib/services/teams.services.js";
+import EventFooter from "#lib/components/liveMatch/EventFooter.svelte";
+import GoalTypeDialog from "#lib/components/liveMatch/GoalTypeDialog.svelte";
+import MatchHeader from "#lib/components/liveMatch/MatchHeader.svelte";
+import Pitch from "#lib/components/liveMatch/Pitch.svelte";
+import ConfirmDialog from "#lib/components/ui/ConfirmDialog.svelte";
+import { getTeamByName } from "#lib/services/teams.services.js";
 import {
 	cancelEntry,
 	confirmEntry,
@@ -18,7 +18,7 @@ import {
 	setStoppage,
 	toggleCardMode,
 	togglePenaltyMissMode,
-} from "$lib/utils/liveMatchState.utils.js";
+} from "#lib/utils/liveMatchState.utils.js";
 
 /**
  * Live-match wizard step. Hosts the state-machine for event entry and
@@ -66,9 +66,9 @@ let showGoalDialog = $state(false);
 /** Index of the event the user is currently confirming a delete for. */
 let pendingDeleteIndex = $state(null);
 
-/** @type {import('$lib/services/teams.services.js').TeamData|null} */
+/** @type {import('#lib/services/teams.services.js').TeamData|null} */
 let homeTeamData = $state(null);
-/** @type {import('$lib/services/teams.services.js').TeamData|null} */
+/** @type {import('#lib/services/teams.services.js').TeamData|null} */
 let awayTeamData = $state(null);
 
 $effect(() => {

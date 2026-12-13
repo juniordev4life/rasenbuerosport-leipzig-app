@@ -23,13 +23,13 @@ vi.mock("@tolgee/svelte", async () => {
 	};
 });
 
-vi.mock("$lib/services/teams.services.js", () => ({
+vi.mock("#lib/services/teams.services.js", () => ({
 	getAllTeams: vi.fn().mockResolvedValue([]),
 	getTeamByName: vi.fn().mockResolvedValue(null),
 	searchTeams: vi.fn().mockResolvedValue([]),
 }));
 
-vi.mock("$lib/utils/randomTeams.utils.js", () => ({
+vi.mock("#lib/utils/randomTeams.utils.js", () => ({
 	rollRandomTeams: vi.fn().mockResolvedValue(null),
 }));
 

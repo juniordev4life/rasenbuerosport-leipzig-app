@@ -1,9 +1,9 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
+import { ROUTES } from "#lib/constants/routes.constants.js";
+import { get } from "#lib/services/api.services.js";
+import { loginWithGoogle, logout } from "#lib/services/auth.services.js";
 import { goto } from "$app/navigation";
-import { ROUTES } from "$lib/constants/routes.constants.js";
-import { get } from "$lib/services/api.services.js";
-import { loginWithGoogle, logout } from "$lib/services/auth.services.js";
 
 /**
  * Google sign-in button plus its error line. A user without a profile

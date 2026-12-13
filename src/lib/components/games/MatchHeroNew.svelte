@@ -1,7 +1,7 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import TeamLogo from "$lib/components/ui/TeamLogo.svelte";
-import { getMatchCharacterTags } from "$lib/utils/matchCharacterTags.utils.js";
+import TeamLogo from "#lib/components/ui/TeamLogo.svelte";
+import { getMatchCharacterTags } from "#lib/utils/matchCharacterTags.utils.js";
 
 /**
  * Top block of the match detail page: mode and date, both clubs with the

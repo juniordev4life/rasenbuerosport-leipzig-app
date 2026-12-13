@@ -8,7 +8,7 @@ import {
 	markRecapSeen,
 	nextSlideIndex,
 	slideProgressRatios,
-} from "$lib/utils/recapStory.utils.js";
+} from "#lib/utils/recapStory.utils.js";
 
 describe("availableSlides", () => {
 	const slides = [

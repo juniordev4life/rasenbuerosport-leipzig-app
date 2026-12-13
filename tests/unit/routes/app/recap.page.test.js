@@ -15,14 +15,14 @@ vi.mock("@tolgee/svelte", () => ({
 }));
 vi.mock("$app/navigation", () => ({ goto: vi.fn() }));
 vi.mock("$app/state", () => ({ page: { params: { season: "fc26" } } }));
-vi.mock("$lib/services/seasons.services.js", () => ({ getSeasonRecap }));
+vi.mock("#lib/services/seasons.services.js", () => ({ getSeasonRecap }));
 // The story itself is covered by its own tests; only the route's
 // load-and-mark behaviour matters here.
-vi.mock("$lib/components/recap/SeasonRecapStory.svelte", () => ({
+vi.mock("#lib/components/recap/SeasonRecapStory.svelte", () => ({
 	default: vi.fn(),
 }));
 
-import { isRecapSeen } from "$lib/utils/recapStory.utils.js";
+import { isRecapSeen } from "#lib/utils/recapStory.utils.js";
 import RecapPage from "../../../../src/routes/app/recap/[season]/+page.svelte";
 
 describe("/app/recap/[season]", () => {

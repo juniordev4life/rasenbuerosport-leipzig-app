@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import { hasHighlight } from "$lib/utils/highlights.utils.js";
+import { hasHighlight } from "#lib/utils/highlights.utils.js";
 
 /**
  * Dashboard tile listing the most recent games that have a ready

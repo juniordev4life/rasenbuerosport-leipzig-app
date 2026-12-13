@@ -30,7 +30,8 @@ This project follows the same architectural patterns as the RB Leipzig engineeri
 
 - **Framework**: Svelte 5 with SvelteKit (file-based routing)
 - **Language**: Plain JavaScript only — NO TypeScript
-- **Build / Dev**: Vite 7
+- **Framework config**: SvelteKit 3 reads its options from `sveltekit({ … })` in `vite.config.js`; there is no `svelte.config.js`
+- **Build / Dev**: Vite 8 (Rolldown)
 - **Styling**: TailwindCSS 4 (via `@tailwindcss/vite`) + project-local CSS variables in `src/app.css`
 - **Charts**: Chart.js 4 (used directly — no shared chart-component package)
 - **API client**: `apiRequest` helper in `src/lib/services/api.services.js` (uses native `fetch`, never call `fetch` directly)
@@ -49,6 +50,10 @@ npm run preview  # Preview the production build
 ```
 
 Frontend talks to the API at `PUBLIC_API_URL` (default `http://localhost:3001` for local dev). See `DEVELOPMENT.md` for the full local stack setup.
+
+### Environment variables
+
+Every variable is declared in `src/env.js` with `defineEnvVars` (SvelteKit 3) and read from `$app/env/public`, e.g. `import { PUBLIC_API_URL } from "$app/env/public"`. Do not use the deprecated `$env/static/public` or `$env/dynamic/public`. All of them are `public` and `static`: the values are inlined at build time, since this static SPA has no server. A variable without a `schema` is required, and the build (and Vitest) stops with `env_invalid` if it is unset; `schema: optional` lets it be left out. Add new variables to `src/env.js`, `.env.example`, the `DEVELOPMENT.md` table and the `Match Day` build env together. `.env.test` holds dummy values for the required ones, because Vite validates them before any test runs; never put real values there.
 
 ## Svelte 5 Patterns (MANDATORY)
 
@@ -90,7 +95,7 @@ Use Svelte 5 runes exclusively. Never use legacy Svelte 4 syntax.
 
 ```svelte
 <script>
-  import { tolgee } from "$lib/config/i18n.config.js";
+  import { tolgee } from "#lib/config/i18n.config.js";
 
   let currentLanguage = $state(tolgee.getLanguage());
 
@@ -105,10 +110,10 @@ Use Svelte 5 runes exclusively. Never use legacy Svelte 4 syntax.
 
 ## API Communication
 
-Always use `apiRequest` from `$lib/services/api.services.js` — it handles `Authorization: Bearer <id-token>` automatically by reading the current Firebase user.
+Always use `apiRequest` from `#lib/services/api.services.js` — it handles `Authorization: Bearer <id-token>` automatically by reading the current Firebase user.
 
 ```javascript
-import { apiRequest } from "$lib/services/api.services.js";
+import { apiRequest } from "#lib/services/api.services.js";
 
 const { data } = await apiRequest("/v1/games?limit=20");
 const result = await apiRequest("/v1/games", {
@@ -125,7 +130,7 @@ Do **not** call `fetch(...)` directly from components or stores.
 
 Auth is Firebase Authentication via Google Sign-In:
 
-- `signInWithPopup` for login (`$lib/services/auth.services.js`)
+- `signInWithPopup` for login (`#lib/services/auth.services.js`)
 - The current user is exposed via `firebase/auth`'s `auth.currentUser` and via the `auth.stores.js` store
 - Protected routes live under `/app/*` — the layout (`/app/+layout.svelte`) redirects unauthenticated users to `/auth/login`
 - Each API call attaches a fresh ID token (Firebase SDK handles refresh)
@@ -188,6 +193,7 @@ storage.rules                 # Firebase Storage security rules (deployed by han
 docs/DESIGN.md                # Design system: tokens, classes, components, rules
 src/
   app.css                     # Tailwind import, design tokens (A + B), building-block classes
+  env.js                      # Declares every PUBLIC_* env var (required or optional)
   app.html                    # SvelteKit shell
   service-worker.js           # Web push only (push + notificationclick), no caching
   routes/                     # SvelteKit file-based routing
@@ -248,7 +254,7 @@ Vitest runs the unit and component tests, Playwright the end-to-end tests. Vites
 - **Components**: `@testing-library/svelte`. Keep the `svelteTesting()` plugin in `vite.config.js` — it makes tests resolve Svelte's client build; without it, rendering throws `lifecycle_function_unavailable`
 - **E2E**: Playwright specs in `tests/e2e/`, Chromium only. `npm run test:e2e` starts `npm run dev` on port 5173 for the run, or reuses a dev server already running there; set `E2E_BASE_URL` to test a running deployment instead. Install the browser once with `npx playwright install chromium`
 - **Pattern**: AAA (Arrange-Act-Assert)
-- **Mocking**: mock `apiRequest`, Firebase auth and Tolgee — never hit the real API or Firebase in tests. A Tolgee mock must return `t` as a readable store (see `tests/unit/components/trophies/TrophyCard.test.js`). A component that reads the language through the `tolgee` singleton also needs `vi.mock("$lib/config/i18n.config.js", () => ({ tolgee: { getLanguage: () => "en", on: vi.fn() } }))`, because the real config cannot load against a `@tolgee/svelte` mock that only provides `getTranslate` (see `tests/unit/routes/app/history.page.test.js`)
+- **Mocking**: mock `apiRequest`, Firebase auth and Tolgee — never hit the real API or Firebase in tests. A Tolgee mock must return `t` as a readable store (see `tests/unit/components/trophies/TrophyCard.test.js`). A component that reads the language through the `tolgee` singleton also needs `vi.mock("#lib/config/i18n.config.js", () => ({ tolgee: { getLanguage: () => "en", on: vi.fn() } }))`, because the real config cannot load against a `@tolgee/svelte` mock that only provides `getTranslate` (see `tests/unit/routes/app/history.page.test.js`)
 - **Test files**: `{Name}.test.js` for components, `{name}.utils.test.js` for utils, `{name}.services.test.js` for services
 
 ### Tests in CI
@@ -289,7 +295,7 @@ const STATIC_DIR = join(import.meta.dirname, "../../static");
 - Optional chaining (`?.`) and nullish coalescing (`??`) wherever they help
 - ES Modules — `"type": "module"` in package.json
 - Tabs for indentation (Biome config)
-- Use `$lib/...` aliases for imports inside `src/lib/`
+- Import from `src/lib/` through the `#lib/...` subpath import (declared under `imports` in `package.json`) with the full file extension, e.g. `#lib/services/api.services.js`. SvelteKit 3 removed `$lib`
 - JSDoc on ALL exported functions with `@param`, `@returns`, and at least one `@example` for non-trivial logic
 - Run `npm run check` before committing — Biome handles lint + format
 

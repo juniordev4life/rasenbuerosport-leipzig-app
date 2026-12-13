@@ -1,4 +1,4 @@
-import { ROUTES } from "$lib/constants/routes.constants.js";
+import { ROUTES } from "#lib/constants/routes.constants.js";
 
 /** Bottom-nav tabs: phones show no back button on these pages. */
 const MOBILE_ROOTS = new Set([

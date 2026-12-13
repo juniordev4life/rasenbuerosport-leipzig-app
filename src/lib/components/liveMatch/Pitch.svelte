@@ -1,7 +1,7 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import { MODE } from "$lib/constants/liveMatch.constants.js";
-import { isEntryMode } from "$lib/utils/liveMatchState.utils.js";
+import { MODE } from "#lib/constants/liveMatch.constants.js";
+import { isEntryMode } from "#lib/utils/liveMatchState.utils.js";
 import MinuteEditor from "./MinuteEditor.svelte";
 import PitchPlayer from "./PitchPlayer.svelte";
 
@@ -20,7 +20,7 @@ import PitchPlayer from "./PitchPlayer.svelte";
  *   awayPlayers: Array<{ id: string, name: string, avatar_url?: string|null }>,
  *   homeTeam?: { name: string, logo_url?: string|null }|null,
  *   awayTeam?: { name: string, logo_url?: string|null }|null,
- *   state: import('$lib/utils/liveMatchState.utils.js').LiveMatchState,
+ *   state: import('#lib/utils/liveMatchState.utils.js').LiveMatchState,
  *   saving?: boolean,
  *   onSelectPlayer: (playerId: string, side: "home"|"away") => void,
  *   onLongPressPlayer: (playerId: string, side: "home"|"away") => void,

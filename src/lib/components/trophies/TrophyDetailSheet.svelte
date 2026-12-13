@@ -1,10 +1,10 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import CheckIcon from "$lib/components/icons/CheckIcon.svelte";
-import PadlockIcon from "$lib/components/icons/PadlockIcon.svelte";
-import Button from "$lib/components/ui/Button.svelte";
-import Sheet from "$lib/components/ui/Sheet.svelte";
-import { CATEGORY_META } from "$lib/constants/trophies.constants.js";
+import CheckIcon from "#lib/components/icons/CheckIcon.svelte";
+import PadlockIcon from "#lib/components/icons/PadlockIcon.svelte";
+import Button from "#lib/components/ui/Button.svelte";
+import Sheet from "#lib/components/ui/Sheet.svelte";
+import { CATEGORY_META } from "#lib/constants/trophies.constants.js";
 import TrophyMedal from "./TrophyMedal.svelte";
 import TrophyRarityChip from "./TrophyRarityChip.svelte";
 

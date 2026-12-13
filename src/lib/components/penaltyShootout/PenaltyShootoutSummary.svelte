@@ -1,8 +1,8 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import TargetIcon from "$lib/components/icons/TargetIcon.svelte";
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
-import Section from "$lib/components/ui/Section.svelte";
+import TargetIcon from "#lib/components/icons/TargetIcon.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
+import Section from "#lib/components/ui/Section.svelte";
 
 /**
  * Read-only summary of a finished penalty shootout ("Elferkrimi") on the

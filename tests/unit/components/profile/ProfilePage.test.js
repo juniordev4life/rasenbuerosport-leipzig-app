@@ -14,14 +14,14 @@ const { ProfileSpiderSection } = vi.hoisted(() => ({
 vi.mock("@tolgee/svelte", () => ({
 	getTranslate: () => ({ t: readable((key) => key) }),
 }));
-vi.mock("$lib/config/i18n.config.js", () => ({
+vi.mock("#lib/config/i18n.config.js", () => ({
 	tolgee: { getLanguage: () => "en", on: vi.fn() },
 }));
 vi.mock("$app/navigation", () => ({ goto: vi.fn() }));
-vi.mock("$lib/services/api.services.js", () => ({
+vi.mock("#lib/services/api.services.js", () => ({
 	get: vi.fn().mockResolvedValue({ data: [] }),
 }));
-vi.mock("$lib/services/playerProfile.services.js", () => ({
+vi.mock("#lib/services/playerProfile.services.js", () => ({
 	getPlayerProfile: vi.fn().mockResolvedValue({
 		player: { id: "p1", name: "Anna" },
 		axes: {
@@ -35,15 +35,15 @@ vi.mock("$lib/services/playerProfile.services.js", () => ({
 	}),
 	getPlayerCareerStats: vi.fn().mockResolvedValue(null),
 }));
-vi.mock("$lib/services/trophies.services.js", () => ({
+vi.mock("#lib/services/trophies.services.js", () => ({
 	getPlayerTrophies: vi.fn().mockResolvedValue(null),
 }));
 // The section renders its tags from these props; only the props matter here.
-vi.mock("$lib/components/profile/ProfileSpiderSection.svelte", () => ({
+vi.mock("#lib/components/profile/ProfileSpiderSection.svelte", () => ({
 	default: ProfileSpiderSection,
 }));
 
-import ProfilePage from "$lib/components/profile/ProfilePage.svelte";
+import ProfilePage from "#lib/components/profile/ProfilePage.svelte";
 
 describe("ProfilePage", () => {
 	it("hands the UI language to the player-character section", async () => {

@@ -6,7 +6,7 @@ import {
 	getCurrentRound,
 	getNextShootingTeam,
 	isPenaltyShootoutDecided,
-} from "$lib/utils/penaltyShootout.utils.js";
+} from "#lib/utils/penaltyShootout.utils.js";
 
 const goalHome = { team: "home", result: "goal" };
 const missHome = { team: "home", result: "missed" };

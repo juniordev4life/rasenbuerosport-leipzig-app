@@ -11,7 +11,7 @@
  * @property {string} country - Country code (ISO 3166-1 alpha-2 or subdivision like GB-ENG)
  */
 
-import teamsData from "$lib/data/teams.json";
+import teamsData from "#lib/data/teams.json";
 
 /**
  * League names that appear in multiple countries — qualified for clarity.

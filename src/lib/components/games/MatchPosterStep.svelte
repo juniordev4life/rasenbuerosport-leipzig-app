@@ -1,12 +1,12 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import OvrBadge from "$lib/components/ui/OvrBadge.svelte";
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
-import Sheet from "$lib/components/ui/Sheet.svelte";
-import StarRating from "$lib/components/ui/StarRating.svelte";
-import TeamLogo from "$lib/components/ui/TeamLogo.svelte";
-import { getTeamByName } from "$lib/services/teams.services.js";
-import { rollRandomTeams } from "$lib/utils/randomTeams.utils.js";
+import OvrBadge from "#lib/components/ui/OvrBadge.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
+import Sheet from "#lib/components/ui/Sheet.svelte";
+import StarRating from "#lib/components/ui/StarRating.svelte";
+import TeamLogo from "#lib/components/ui/TeamLogo.svelte";
+import { getTeamByName } from "#lib/services/teams.services.js";
+import { rollRandomTeams } from "#lib/utils/randomTeams.utils.js";
 import RandomTeamPicker from "./RandomTeamPicker.svelte";
 import TeamAutocomplete from "./TeamAutocomplete.svelte";
 
@@ -53,9 +53,9 @@ const DEFAULT_MAX = 5;
 let minStars = $state(DEFAULT_MIN);
 let maxStars = $state(DEFAULT_MAX);
 
-/** @type {import('$lib/services/teams.services.js').TeamData|null} */
+/** @type {import('#lib/services/teams.services.js').TeamData|null} */
 let homeTeamData = $state(null);
-/** @type {import('$lib/services/teams.services.js').TeamData|null} */
+/** @type {import('#lib/services/teams.services.js').TeamData|null} */
 let awayTeamData = $state(null);
 
 /**

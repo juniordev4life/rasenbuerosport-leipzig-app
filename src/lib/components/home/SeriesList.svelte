@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import { designVariant } from "$lib/stores/designVariant.stores.js";
+import { designVariant } from "#lib/stores/designVariant.stores.js";
 
 /**
  * The signed-in player's running series (win / loss streaks, scoring,

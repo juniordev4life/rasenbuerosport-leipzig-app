@@ -22,12 +22,12 @@ vi.mock("@tolgee/svelte", async () => {
 		}),
 	};
 });
-vi.mock("$lib/config/i18n.config.js", () => ({
+vi.mock("#lib/config/i18n.config.js", () => ({
 	tolgee: { getLanguage: () => i18n.language, on: vi.fn() },
 }));
 vi.mock("$app/navigation", () => ({ goto: vi.fn() }));
 
-import SeasonRecapStory from "$lib/components/recap/SeasonRecapStory.svelte";
+import SeasonRecapStory from "#lib/components/recap/SeasonRecapStory.svelte";
 import { buildSeasonRecapFixture } from "../../../fixtures/seasonRecap.fixture.js";
 
 /** Headline of each slide of the full fixture, in story order. */

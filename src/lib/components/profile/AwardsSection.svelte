@@ -1,11 +1,11 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import PadlockIcon from "$lib/components/icons/PadlockIcon.svelte";
-import TrophyIcon from "$lib/components/icons/TrophyIcon.svelte";
-import TrophyMedal from "$lib/components/trophies/TrophyMedal.svelte";
-import TrophyRarityChip from "$lib/components/trophies/TrophyRarityChip.svelte";
-import InfoTip from "$lib/components/ui/InfoTip.svelte";
-import Section from "$lib/components/ui/Section.svelte";
+import PadlockIcon from "#lib/components/icons/PadlockIcon.svelte";
+import TrophyIcon from "#lib/components/icons/TrophyIcon.svelte";
+import TrophyMedal from "#lib/components/trophies/TrophyMedal.svelte";
+import TrophyRarityChip from "#lib/components/trophies/TrophyRarityChip.svelte";
+import InfoTip from "#lib/components/ui/InfoTip.svelte";
+import Section from "#lib/components/ui/Section.svelte";
 
 /**
  * "Top-Auszeichnungen": the player's best trophies with the same medal

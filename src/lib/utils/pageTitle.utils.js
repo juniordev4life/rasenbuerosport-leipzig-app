@@ -1,4 +1,4 @@
-import { ROUTES } from "$lib/constants/routes.constants.js";
+import { ROUTES } from "#lib/constants/routes.constants.js";
 
 /**
  * Prefix → Tolgee title key, consulted longest-prefix-first so detail

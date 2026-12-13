@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import CheckIcon from "$lib/components/icons/CheckIcon.svelte";
+import CheckIcon from "#lib/components/icons/CheckIcon.svelte";
 
 /**
  * One past week on the History tab: the date range, an "X / Y" chip with

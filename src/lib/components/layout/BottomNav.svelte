@@ -1,13 +1,13 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
+import FootballIcon from "#lib/components/icons/FootballIcon.svelte";
+import HistoryIcon from "#lib/components/icons/HistoryIcon.svelte";
+import HomeIcon from "#lib/components/icons/HomeIcon.svelte";
+import TrophyIcon from "#lib/components/icons/TrophyIcon.svelte";
+import UserIcon from "#lib/components/icons/UserIcon.svelte";
+import { ROUTES } from "#lib/constants/routes.constants.js";
 import { goto } from "$app/navigation";
 import { page } from "$app/state";
-import FootballIcon from "$lib/components/icons/FootballIcon.svelte";
-import HistoryIcon from "$lib/components/icons/HistoryIcon.svelte";
-import HomeIcon from "$lib/components/icons/HomeIcon.svelte";
-import TrophyIcon from "$lib/components/icons/TrophyIcon.svelte";
-import UserIcon from "$lib/components/icons/UserIcon.svelte";
-import { ROUTES } from "$lib/constants/routes.constants.js";
 
 /**
  * Mobile bottom navigation: four tabs around a raised "new match" button

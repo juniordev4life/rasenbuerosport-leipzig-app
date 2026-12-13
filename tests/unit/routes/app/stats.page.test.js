@@ -15,10 +15,10 @@ const { GamesPerMonthChart, WeekdayDistributionChart } = vi.hoisted(() => ({
 vi.mock("@tolgee/svelte", () => ({
 	getTranslate: () => ({ t: readable((key) => key) }),
 }));
-vi.mock("$lib/config/i18n.config.js", () => ({
+vi.mock("#lib/config/i18n.config.js", () => ({
 	tolgee: { getLanguage: () => "en", on: vi.fn() },
 }));
-vi.mock("$lib/services/api.services.js", () => ({
+vi.mock("#lib/services/api.services.js", () => ({
 	get: vi.fn((url) =>
 		Promise.resolve({
 			data: url.startsWith("/v1/stats/dashboard")
@@ -31,10 +31,10 @@ vi.mock("$lib/services/api.services.js", () => ({
 	),
 }));
 // The chart wrappers draw on a canvas jsdom lacks; only their props matter.
-vi.mock("$lib/components/stats/GamesPerMonthChart.svelte", () => ({
+vi.mock("#lib/components/stats/GamesPerMonthChart.svelte", () => ({
 	default: GamesPerMonthChart,
 }));
-vi.mock("$lib/components/stats/WeekdayDistributionChart.svelte", () => ({
+vi.mock("#lib/components/stats/WeekdayDistributionChart.svelte", () => ({
 	default: WeekdayDistributionChart,
 }));
 

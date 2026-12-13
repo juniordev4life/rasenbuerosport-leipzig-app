@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
 
 /**
  * Hero card for the Wrapped page's Match-of-the-Week slot.

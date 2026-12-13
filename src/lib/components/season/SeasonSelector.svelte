@@ -1,12 +1,12 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import { tolgee } from "$lib/config/i18n.config.js";
-import { selectedSeason } from "$lib/stores/season.stores.js";
+import { tolgee } from "#lib/config/i18n.config.js";
+import { selectedSeason } from "#lib/stores/season.stores.js";
 import {
 	getCurrentSeason,
 	getSeasonLabel,
 	listAllSeasons,
-} from "$lib/utils/season.utils.js";
+} from "#lib/utils/season.utils.js";
 
 /**
  * Season filter for season-scoped pages (all time or one quarter), bound

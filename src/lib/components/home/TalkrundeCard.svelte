@@ -1,8 +1,8 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import MatchAudioPlayer from "$lib/components/games/MatchAudioPlayer.svelte";
-import MicIcon from "$lib/components/icons/MicIcon.svelte";
-import { REPORTERS } from "$lib/constants/reporters.constants.js";
+import MatchAudioPlayer from "#lib/components/games/MatchAudioPlayer.svelte";
+import MicIcon from "#lib/components/icons/MicIcon.svelte";
+import { REPORTERS } from "#lib/constants/reporters.constants.js";
 
 /**
  * Friday talk-show card: episode title and week, the three reporters and

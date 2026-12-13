@@ -1,8 +1,8 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import SpiderChart from "$lib/components/charts/SpiderChart.svelte";
-import TargetIcon from "$lib/components/icons/TargetIcon.svelte";
-import Section from "$lib/components/ui/Section.svelte";
+import SpiderChart from "#lib/components/charts/SpiderChart.svelte";
+import TargetIcon from "#lib/components/icons/TargetIcon.svelte";
+import Section from "#lib/components/ui/Section.svelte";
 
 /**
  * Both players' character radars overlaid in one chart: player A in

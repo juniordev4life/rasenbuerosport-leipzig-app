@@ -15,7 +15,7 @@ import {
 	CARD_COLOR,
 	GOAL_TYPE,
 	MODE,
-} from "$lib/constants/liveMatch.constants.js";
+} from "#lib/constants/liveMatch.constants.js";
 
 /** @typedef {"home"|"away"} Side */
 

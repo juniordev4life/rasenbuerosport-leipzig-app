@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isoWeek } from "$lib/utils/isoWeek.utils.js";
+import { isoWeek } from "#lib/utils/isoWeek.utils.js";
 
 describe("isoWeek", () => {
 	it("returns the ISO calendar week", () => {

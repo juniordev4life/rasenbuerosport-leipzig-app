@@ -5,7 +5,7 @@ import {
 	POOL_GUEST_IDS,
 	SIDE_GUEST_IDS,
 	toPoolIds,
-} from "$lib/utils/randomLineup.utils.js";
+} from "#lib/utils/randomLineup.utils.js";
 
 const players = (n) => Array.from({ length: n }, (_, i) => `p${i + 1}`);
 

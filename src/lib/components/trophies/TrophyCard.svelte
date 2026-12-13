@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import { RARITY_META } from "$lib/constants/trophies.constants.js";
+import { RARITY_META } from "#lib/constants/trophies.constants.js";
 import TrophyMedal from "./TrophyMedal.svelte";
 import TrophyRarityChip from "./TrophyRarityChip.svelte";
 

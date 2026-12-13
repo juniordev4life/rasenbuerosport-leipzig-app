@@ -1,8 +1,8 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
+import { ROUTES } from "#lib/constants/routes.constants.js";
+import { isLoading, user } from "#lib/stores/auth.stores.js";
 import { goto } from "$app/navigation";
-import { ROUTES } from "$lib/constants/routes.constants.js";
-import { isLoading, user } from "$lib/stores/auth.stores.js";
 
 const { t } = getTranslate();
 

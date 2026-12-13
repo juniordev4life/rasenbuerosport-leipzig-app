@@ -1,5 +1,5 @@
 <script>
-import { REPORTERS } from "$lib/constants/reporters.constants.js";
+import { REPORTERS } from "#lib/constants/reporters.constants.js";
 
 /**
  * Sophie's verdict: her photo, the quote and her name. Used in the duo

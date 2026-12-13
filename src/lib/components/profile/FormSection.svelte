@@ -1,7 +1,7 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import HistoryIcon from "$lib/components/icons/HistoryIcon.svelte";
-import Section from "$lib/components/ui/Section.svelte";
+import HistoryIcon from "#lib/components/icons/HistoryIcon.svelte";
+import Section from "#lib/components/ui/Section.svelte";
 import MarcelCard from "./MarcelCard.svelte";
 
 /**

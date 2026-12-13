@@ -1,20 +1,20 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import ActiveChallengeCard from "$lib/components/challenges/ActiveChallengeCard.svelte";
-import ChallengesHero from "$lib/components/challenges/ChallengesHero.svelte";
-import StreakBanner from "$lib/components/challenges/StreakBanner.svelte";
-import WeekCard from "$lib/components/challenges/WeekCard.svelte";
-import SegmentedControl from "$lib/components/ui/SegmentedControl.svelte";
-import { tolgee } from "$lib/config/i18n.config.js";
+import ActiveChallengeCard from "#lib/components/challenges/ActiveChallengeCard.svelte";
+import ChallengesHero from "#lib/components/challenges/ChallengesHero.svelte";
+import StreakBanner from "#lib/components/challenges/StreakBanner.svelte";
+import WeekCard from "#lib/components/challenges/WeekCard.svelte";
+import SegmentedControl from "#lib/components/ui/SegmentedControl.svelte";
+import { tolgee } from "#lib/config/i18n.config.js";
 import {
 	fetchActiveChallenges,
 	fetchChallengeHistory,
-} from "$lib/services/challenges.services.js";
+} from "#lib/services/challenges.services.js";
 import {
 	challengeStatusKey,
 	formatCountdown,
 	streakBannerKey,
-} from "$lib/utils/challengeStatus.utils.js";
+} from "#lib/utils/challengeStatus.utils.js";
 
 const { t } = getTranslate();
 

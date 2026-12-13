@@ -1,8 +1,8 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import LightningIcon from "$lib/components/icons/LightningIcon.svelte";
-import TrophyIcon from "$lib/components/icons/TrophyIcon.svelte";
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
+import LightningIcon from "#lib/components/icons/LightningIcon.svelte";
+import TrophyIcon from "#lib/components/icons/TrophyIcon.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
 import Sparkline from "./Sparkline.svelte";
 import TrendPill from "./TrendPill.svelte";
 

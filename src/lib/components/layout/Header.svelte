@@ -1,12 +1,12 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
+import AccountMenu from "#lib/components/layout/AccountMenu.svelte";
+import FeedbackSheet from "#lib/components/ui/FeedbackSheet.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
+import { user } from "#lib/stores/auth.stores.js";
+import { goBack, hasBackButton } from "#lib/utils/backNavigation.utils.js";
+import { isoWeek } from "#lib/utils/isoWeek.utils.js";
 import { page } from "$app/state";
-import AccountMenu from "$lib/components/layout/AccountMenu.svelte";
-import FeedbackSheet from "$lib/components/ui/FeedbackSheet.svelte";
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
-import { user } from "$lib/stores/auth.stores.js";
-import { goBack, hasBackButton } from "$lib/utils/backNavigation.utils.js";
-import { isoWeek } from "$lib/utils/isoWeek.utils.js";
 
 /**
  * Mobile top bar (hidden from `lg`, where Sidebar + Topbar take over).

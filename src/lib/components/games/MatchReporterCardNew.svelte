@@ -1,10 +1,10 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import { env as publicEnv } from "$env/dynamic/public";
-import ReporterBioModal from "$lib/components/games/ReporterBioModal.svelte";
-import InfoTip from "$lib/components/ui/InfoTip.svelte";
-import { getReporter } from "$lib/constants/reporters.constants.js";
-import { post } from "$lib/services/api.services.js";
+import ReporterBioModal from "#lib/components/games/ReporterBioModal.svelte";
+import InfoTip from "#lib/components/ui/InfoTip.svelte";
+import { getReporter } from "#lib/constants/reporters.constants.js";
+import { post } from "#lib/services/api.services.js";
+import { PUBLIC_AUDIO_REPORT_ENABLED } from "$app/env/public";
 import MatchAudioPlayer from "./MatchAudioPlayer.svelte";
 
 /**
@@ -13,10 +13,10 @@ import MatchAudioPlayer from "./MatchAudioPlayer.svelte";
  * in `.env` (or as a Firebase Hosting build env) to bring the
  * auto-generation + player back.
  *
- * Read via `$env/dynamic/public` so a missing var at build time
- * doesn't crash the build — defaults to disabled.
+ * Declared optional in `src/env.js`, so a missing var does not fail the
+ * build — it defaults to disabled.
  */
-const AUDIO_ENABLED = publicEnv.PUBLIC_AUDIO_REPORT_ENABLED === "true";
+const AUDIO_ENABLED = PUBLIC_AUDIO_REPORT_ENABLED === "true";
 
 /**
  * The AI match report: the reporter's photo (opens their bio) with a

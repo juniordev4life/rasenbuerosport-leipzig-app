@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import { CATEGORY_META } from "$lib/constants/trophies.constants.js";
+import { CATEGORY_META } from "#lib/constants/trophies.constants.js";
 import TrophyCard from "./TrophyCard.svelte";
 import TrophyCategoryIcon from "./TrophyCategoryIcon.svelte";
 import TrophySectionHead from "./TrophySectionHead.svelte";

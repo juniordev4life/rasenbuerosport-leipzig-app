@@ -1,7 +1,7 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import BarChartIcon from "$lib/components/icons/BarChartIcon.svelte";
-import Section from "$lib/components/ui/Section.svelte";
+import BarChartIcon from "#lib/components/icons/BarChartIcon.svelte";
+import Section from "#lib/components/ui/Section.svelte";
 
 /**
  * Mini chart of the ELO gap (player A − player B) after each direct

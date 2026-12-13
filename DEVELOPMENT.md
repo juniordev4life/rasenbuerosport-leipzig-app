@@ -143,6 +143,10 @@ cp .env.example .env
 | `PUBLIC_API_URL` | `http://localhost:3001` | Backend API URL (local) |
 | `PUBLIC_TOLGEE_API_KEY` | *(optional)* | Tolgee API key for i18n (only needed for translation editing) |
 | `PUBLIC_TOLGEE_API_URL` | `https://app.tolgee.io` | Tolgee API URL |
+| `PUBLIC_VAPID_KEY` | `B...` | Public VAPID key for web push (required, but may stay empty as in `.env.example` if you do not test push) |
+| `PUBLIC_AUDIO_REPORT_ENABLED` | `false` | *(optional)* `true` enables audio match reports |
+
+The variables are declared in `src/env.js`. Leaving a required one unset (not even an empty `KEY=` line) stops `npm run build` and the unit tests with `env_invalid`.
 
 > **Tip:** Get the Firebase config values from the [Firebase Console](https://console.firebase.google.com/project/rasenbuerosport-leipzig-9d54f/settings/general) under Project Settings → Your apps → Web app.
 

@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import SegmentedControl from "$lib/components/ui/SegmentedControl.svelte";
+import SegmentedControl from "#lib/components/ui/SegmentedControl.svelte";
 
 /**
  * Season tabs of the Rangliste — one per league season (an EA FC

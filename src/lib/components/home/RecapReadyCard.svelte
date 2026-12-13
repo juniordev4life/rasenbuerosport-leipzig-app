@@ -1,7 +1,7 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import TrophyIcon from "$lib/components/icons/TrophyIcon.svelte";
-import { designVariant } from "$lib/stores/designVariant.stores.js";
+import TrophyIcon from "#lib/components/icons/TrophyIcon.svelte";
+import { designVariant } from "#lib/stores/designVariant.stores.js";
 
 /**
  * "Your recap is ready" banner shown on the dashboard while a closed

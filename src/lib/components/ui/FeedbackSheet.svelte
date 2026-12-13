@@ -1,7 +1,7 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
+import { post } from "#lib/services/api.services.js";
 import { page } from "$app/state";
-import { post } from "$lib/services/api.services.js";
 import SegmentedControl from "./SegmentedControl.svelte";
 import Sheet from "./Sheet.svelte";
 

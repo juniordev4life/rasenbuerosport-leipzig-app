@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import Sparkline from "$lib/components/leaderboard/Sparkline.svelte";
+import Sparkline from "#lib/components/leaderboard/Sparkline.svelte";
 import RecapCard from "../RecapCard.svelte";
 import RecapHeroNumber from "../RecapHeroNumber.svelte";
 import RecapSlide from "../RecapSlide.svelte";

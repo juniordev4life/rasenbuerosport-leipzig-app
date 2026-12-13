@@ -1,6 +1,6 @@
 <script>
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
-import { designVariant } from "$lib/stores/designVariant.stores.js";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
+import { designVariant } from "#lib/stores/designVariant.stores.js";
 
 /**
  * Top three of the running season. Design A: a ranked list with red

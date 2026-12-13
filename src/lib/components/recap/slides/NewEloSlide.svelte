@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import CheckIcon from "$lib/components/icons/CheckIcon.svelte";
+import CheckIcon from "#lib/components/icons/CheckIcon.svelte";
 import RecapCard from "../RecapCard.svelte";
 import RecapHeroNumber from "../RecapHeroNumber.svelte";
 import RecapSlide from "../RecapSlide.svelte";

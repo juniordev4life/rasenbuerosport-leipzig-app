@@ -1,5 +1,5 @@
-import { PUBLIC_API_URL } from "$env/static/public";
-import { auth } from "$lib/config/firebase.config.js";
+import { auth } from "#lib/config/firebase.config.js";
+import { PUBLIC_API_URL } from "$app/env/public";
 
 /**
  * Makes an authenticated API request to the backend

@@ -1,7 +1,7 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import ClockIcon from "$lib/components/icons/ClockIcon.svelte";
-import Section from "$lib/components/ui/Section.svelte";
+import ClockIcon from "#lib/components/icons/ClockIcon.svelte";
+import Section from "#lib/components/ui/Section.svelte";
 
 /**
  * "Spielverlauf": the goals on a centred time axis, newest first —

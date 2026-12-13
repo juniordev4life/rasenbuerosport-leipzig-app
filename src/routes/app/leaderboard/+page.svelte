@@ -1,34 +1,34 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
 import { untrack } from "svelte";
-import { goto, replaceState } from "$app/navigation";
-import UserIcon from "$lib/components/icons/UserIcon.svelte";
-import UsersIcon from "$lib/components/icons/UsersIcon.svelte";
-import AwardsStrip from "$lib/components/leaderboard/AwardsStrip.svelte";
-import DuoRow from "$lib/components/leaderboard/DuoRow.svelte";
-import PlayerRow from "$lib/components/leaderboard/PlayerRow.svelte";
-import RanglisteHero from "$lib/components/leaderboard/RanglisteHero.svelte";
-import SeasonSwitch from "$lib/components/leaderboard/SeasonSwitch.svelte";
-import SeasonTalkrundeCard from "$lib/components/leaderboard/SeasonTalkrundeCard.svelte";
-import InfoTip from "$lib/components/ui/InfoTip.svelte";
-import Section from "$lib/components/ui/Section.svelte";
-import SegmentedControl from "$lib/components/ui/SegmentedControl.svelte";
-import { tolgee } from "$lib/config/i18n.config.js";
-import { ROUTES } from "$lib/constants/routes.constants.js";
+import UserIcon from "#lib/components/icons/UserIcon.svelte";
+import UsersIcon from "#lib/components/icons/UsersIcon.svelte";
+import AwardsStrip from "#lib/components/leaderboard/AwardsStrip.svelte";
+import DuoRow from "#lib/components/leaderboard/DuoRow.svelte";
+import PlayerRow from "#lib/components/leaderboard/PlayerRow.svelte";
+import RanglisteHero from "#lib/components/leaderboard/RanglisteHero.svelte";
+import SeasonSwitch from "#lib/components/leaderboard/SeasonSwitch.svelte";
+import SeasonTalkrundeCard from "#lib/components/leaderboard/SeasonTalkrundeCard.svelte";
+import InfoTip from "#lib/components/ui/InfoTip.svelte";
+import Section from "#lib/components/ui/Section.svelte";
+import SegmentedControl from "#lib/components/ui/SegmentedControl.svelte";
+import { tolgee } from "#lib/config/i18n.config.js";
+import { ROUTES } from "#lib/constants/routes.constants.js";
 import {
 	getLeagueSeasons,
 	getSeasonAwards,
 	getSeasonRating,
 	getSeasonRecap,
-} from "$lib/services/seasons.services.js";
-import { user } from "$lib/stores/auth.stores.js";
-import { selectedLeagueSeason } from "$lib/stores/leagueSeason.stores.js";
+} from "#lib/services/seasons.services.js";
+import { user } from "#lib/stores/auth.stores.js";
+import { selectedLeagueSeason } from "#lib/stores/leagueSeason.stores.js";
 import {
 	buildDuoId,
 	findSeasonLeader,
 	firstUnqualifiedIndex,
 	sortPlayers,
-} from "$lib/utils/leaderboard.utils.js";
+} from "#lib/utils/leaderboard.utils.js";
+import { goto } from "$app/navigation";
 
 const { t } = getTranslate();
 
@@ -85,7 +85,7 @@ function syncUrl() {
 	for (const [key, value] of Object.entries(params)) {
 		url.searchParams.set(key, value);
 	}
-	replaceState(url, {});
+	goto(url, { shallow: true, replace: true, state: {} });
 }
 
 $effect(() => {

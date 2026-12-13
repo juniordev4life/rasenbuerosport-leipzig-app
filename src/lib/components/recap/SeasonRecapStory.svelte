@@ -1,15 +1,15 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
 import { fly } from "svelte/transition";
-import PitchBackground from "$lib/components/layout/PitchBackground.svelte";
-import { tolgee } from "$lib/config/i18n.config.js";
+import PitchBackground from "#lib/components/layout/PitchBackground.svelte";
+import { tolgee } from "#lib/config/i18n.config.js";
 import {
 	availableSlides,
 	isLastSlide,
 	nextSlideIndex,
 	RECAP_SLIDE_DEFS,
 	slideProgressRatios,
-} from "$lib/utils/recapStory.utils.js";
+} from "#lib/utils/recapStory.utils.js";
 import RecapProgressBars from "./RecapProgressBars.svelte";
 import AwardsSlide from "./slides/AwardsSlide.svelte";
 import EloJourneySlide from "./slides/EloJourneySlide.svelte";

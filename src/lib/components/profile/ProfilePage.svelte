@@ -1,21 +1,21 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import { goto } from "$app/navigation";
-import AxisInfoModal from "$lib/components/playerProfile/AxisInfoModal.svelte";
-import { tolgee } from "$lib/config/i18n.config.js";
-import { get } from "$lib/services/api.services.js";
+import AxisInfoModal from "#lib/components/playerProfile/AxisInfoModal.svelte";
+import { tolgee } from "#lib/config/i18n.config.js";
+import { get } from "#lib/services/api.services.js";
 import {
 	getPlayerCareerStats,
 	getPlayerProfile,
-} from "$lib/services/playerProfile.services.js";
-import { getPlayerTrophies } from "$lib/services/trophies.services.js";
-import { buildEloHistory } from "$lib/utils/eloHistory.utils.js";
+} from "#lib/services/playerProfile.services.js";
+import { getPlayerTrophies } from "#lib/services/trophies.services.js";
+import { buildEloHistory } from "#lib/utils/eloHistory.utils.js";
 import {
 	isOnboardingDone,
 	ONBOARDING_KEYS,
 	runOnboardingTour,
-} from "$lib/utils/onboarding.utils.js";
-import { relationCardWinRatePercent } from "$lib/utils/winRate.utils.js";
+} from "#lib/utils/onboarding.utils.js";
+import { relationCardWinRatePercent } from "#lib/utils/winRate.utils.js";
+import { goto } from "$app/navigation";
 import AwardsSection from "./AwardsSection.svelte";
 import FormSection from "./FormSection.svelte";
 import LifetimeStatsSection from "./LifetimeStatsSection.svelte";

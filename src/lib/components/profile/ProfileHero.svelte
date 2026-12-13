@@ -1,9 +1,9 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import Sparkline from "$lib/components/leaderboard/Sparkline.svelte";
-import InfoTip from "$lib/components/ui/InfoTip.svelte";
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
-import { designVariant } from "$lib/stores/designVariant.stores.js";
+import Sparkline from "#lib/components/leaderboard/Sparkline.svelte";
+import InfoTip from "#lib/components/ui/InfoTip.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
+import { designVariant } from "#lib/stores/designVariant.stores.js";
 import MarcelCard from "./MarcelCard.svelte";
 
 /**

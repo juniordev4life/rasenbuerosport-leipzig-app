@@ -1,7 +1,7 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import TrophyIcon from "$lib/components/icons/TrophyIcon.svelte";
-import { RARITY_META } from "$lib/constants/trophies.constants.js";
+import TrophyIcon from "#lib/components/icons/TrophyIcon.svelte";
+import { RARITY_META } from "#lib/constants/trophies.constants.js";
 import TrophyMedal from "./TrophyMedal.svelte";
 
 /**

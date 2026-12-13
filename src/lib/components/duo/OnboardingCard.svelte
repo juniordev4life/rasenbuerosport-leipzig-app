@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import FootballIcon from "$lib/components/icons/FootballIcon.svelte";
+import FootballIcon from "#lib/components/icons/FootballIcon.svelte";
 
 /**
  * Shown while a duo is "fresh" (fewer than 5 matches): how many more

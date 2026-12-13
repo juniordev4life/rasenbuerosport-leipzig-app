@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import { CARD_COLOR, MODE } from "$lib/constants/liveMatch.constants.js";
+import { CARD_COLOR, MODE } from "#lib/constants/liveMatch.constants.js";
 
 /**
  * Action strip under the live pitch: the red-card toggle, the

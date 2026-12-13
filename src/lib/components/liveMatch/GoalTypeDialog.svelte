@@ -1,7 +1,7 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import Sheet from "$lib/components/ui/Sheet.svelte";
-import { GOAL_TYPE } from "$lib/constants/liveMatch.constants.js";
+import Sheet from "#lib/components/ui/Sheet.svelte";
+import { GOAL_TYPE } from "#lib/constants/liveMatch.constants.js";
 
 /**
  * 2×2 sheet letting the user pick how a goal was scored. Default is

@@ -4,7 +4,7 @@ import {
 	getBoardCellCount,
 	getCurrentRound,
 	PENALTY_REGULAR_ROUNDS,
-} from "$lib/utils/penaltyShootout.utils.js";
+} from "#lib/utils/penaltyShootout.utils.js";
 import SequenceCell from "./SequenceCell.svelte";
 
 /**

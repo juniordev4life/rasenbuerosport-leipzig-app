@@ -1,15 +1,15 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import MatchHeader from "$lib/components/liveMatch/MatchHeader.svelte";
-import ConfirmDialog from "$lib/components/ui/ConfirmDialog.svelte";
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
-import { getTeamByName } from "$lib/services/teams.services.js";
+import MatchHeader from "#lib/components/liveMatch/MatchHeader.svelte";
+import ConfirmDialog from "#lib/components/ui/ConfirmDialog.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
+import { getTeamByName } from "#lib/services/teams.services.js";
 import {
 	computeRunningScore,
 	getCurrentRound,
 	getNextShootingTeam,
 	isPenaltyShootoutDecided,
-} from "$lib/utils/penaltyShootout.utils.js";
+} from "#lib/utils/penaltyShootout.utils.js";
 import SequenceBoard from "./SequenceBoard.svelte";
 
 /**
@@ -111,9 +111,9 @@ const pendingShooter = $derived.by(() => {
 	return pool.find((p) => p.id === pendingShooterId) ?? null;
 });
 
-/** @type {import('$lib/services/teams.services.js').TeamData|null} */
+/** @type {import('#lib/services/teams.services.js').TeamData|null} */
 let homeTeamData = $state(null);
-/** @type {import('$lib/services/teams.services.js').TeamData|null} */
+/** @type {import('#lib/services/teams.services.js').TeamData|null} */
 let awayTeamData = $state(null);
 
 // Crests for the scoreboard; the live step already filled the cache.

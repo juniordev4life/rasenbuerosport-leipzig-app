@@ -1,3 +1,4 @@
+import adapter from "@sveltejs/adapter-static";
 import { sveltekit } from "@sveltejs/kit/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { svelteTesting } from "@testing-library/svelte/vite";
@@ -5,6 +6,10 @@ import { defineConfig } from "vitest/config";
 
 /**
  * Vite + Vitest configuration for the Striker app.
+ *
+ * SvelteKit 3 reads its options from the `sveltekit()` plugin here (there is
+ * no `svelte.config.js`): adapter-static builds a SPA with `index.html` as the
+ * fallback for every route, and the version poll is off.
  *
  * Coverage thresholds: 60% for lines, functions, statements and branches,
  * applied globally to all covered `src/` files (no per-directory overrides).
@@ -17,7 +22,16 @@ import { defineConfig } from "vitest/config";
  * throw `lifecycle_function_unavailable`).
  */
 export default defineConfig({
-	plugins: [tailwindcss(), sveltekit(), svelteTesting()],
+	plugins: [
+		tailwindcss(),
+		sveltekit({
+			adapter: adapter({ fallback: "index.html" }),
+			// Kit 3 polls `_app/version.json` hourly by default; nothing reads
+			// `updated`, so keep the Kit 2 behaviour (no polling).
+			version: { pollInterval: 0 },
+		}),
+		svelteTesting(),
+	],
 	test: {
 		environment: "jsdom",
 		globals: false,

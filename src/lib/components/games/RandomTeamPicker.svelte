@@ -1,11 +1,11 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import StepScroller from "$lib/components/games/StepScroller.svelte";
-import OvrBadge from "$lib/components/ui/OvrBadge.svelte";
-import Sheet from "$lib/components/ui/Sheet.svelte";
-import StarRating from "$lib/components/ui/StarRating.svelte";
-import TeamLogo from "$lib/components/ui/TeamLogo.svelte";
-import { getAllTeams } from "$lib/services/teams.services.js";
+import StepScroller from "#lib/components/games/StepScroller.svelte";
+import OvrBadge from "#lib/components/ui/OvrBadge.svelte";
+import Sheet from "#lib/components/ui/Sheet.svelte";
+import StarRating from "#lib/components/ui/StarRating.svelte";
+import TeamLogo from "#lib/components/ui/TeamLogo.svelte";
+import { getAllTeams } from "#lib/services/teams.services.js";
 
 /**
  * RandomTeamPicker - Sheet for picking two random teams of equal star rating
@@ -39,7 +39,7 @@ function starsValueText(stars) {
 /**
  * Gets teams whose star rating equals exactly the given value
  * @param {number} starRating
- * @returns {Promise<import("$lib/services/teams.services.js").TeamData[]>}
+ * @returns {Promise<import("#lib/services/teams.services.js").TeamData[]>}
  */
 async function getTeamsByExactRating(starRating) {
 	const teams = await getAllTeams();

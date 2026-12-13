@@ -14,7 +14,7 @@ import {
 	startOfDay,
 	startOfMonth,
 	startOfWeek,
-} from "$lib/utils/dateGrouping.utils.js";
+} from "#lib/utils/dateGrouping.utils.js";
 
 const WINDOW_START = {
 	today: startOfDay,

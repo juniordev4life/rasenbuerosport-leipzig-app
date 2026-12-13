@@ -1,11 +1,11 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
+import LogoutIcon from "#lib/components/icons/LogoutIcon.svelte";
+import MessageIcon from "#lib/components/icons/MessageIcon.svelte";
+import SettingsIcon from "#lib/components/icons/SettingsIcon.svelte";
+import { ROUTES } from "#lib/constants/routes.constants.js";
+import { logout } from "#lib/services/auth.services.js";
 import { goto } from "$app/navigation";
-import LogoutIcon from "$lib/components/icons/LogoutIcon.svelte";
-import MessageIcon from "$lib/components/icons/MessageIcon.svelte";
-import SettingsIcon from "$lib/components/icons/SettingsIcon.svelte";
-import { ROUTES } from "$lib/constants/routes.constants.js";
-import { logout } from "$lib/services/auth.services.js";
 
 /**
  * Bottom sheet (mobile) / popover (desktop) opened from the avatar in the

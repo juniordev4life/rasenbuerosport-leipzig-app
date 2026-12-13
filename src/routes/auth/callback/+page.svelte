@@ -1,10 +1,10 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
 import { getRedirectResult } from "firebase/auth";
-import { browser } from "$app/environment";
+import { auth } from "#lib/config/firebase.config.js";
+import { ROUTES } from "#lib/constants/routes.constants.js";
+import { browser } from "$app/env";
 import { goto } from "$app/navigation";
-import { auth } from "$lib/config/firebase.config.js";
-import { ROUTES } from "$lib/constants/routes.constants.js";
 
 const { t } = getTranslate();
 

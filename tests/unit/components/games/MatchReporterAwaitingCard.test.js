@@ -27,10 +27,10 @@ vi.mock("@tolgee/svelte", async () => {
 	};
 });
 vi.mock("firebase/storage", () => ({ getDownloadURL, ref, uploadBytes }));
-vi.mock("$lib/config/firebase.config.js", () => ({ storage: {} }));
-vi.mock("$lib/services/api.services.js", () => ({ post }));
+vi.mock("#lib/config/firebase.config.js", () => ({ storage: {} }));
+vi.mock("#lib/services/api.services.js", () => ({ post }));
 // Keep the real type check; jsdom cannot decode images for resizeImage.
-vi.mock("$lib/utils/image.utils.js", async (importOriginal) => ({
+vi.mock("#lib/utils/image.utils.js", async (importOriginal) => ({
 	...(await importOriginal()),
 	resizeImage,
 }));

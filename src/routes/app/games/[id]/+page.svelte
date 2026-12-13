@@ -1,30 +1,30 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
+import MatchDetailStatsNew from "#lib/components/games/MatchDetailStatsNew.svelte";
+import MatchHeroNew from "#lib/components/games/MatchHeroNew.svelte";
+import MatchHighlightReel from "#lib/components/games/MatchHighlightReel.svelte";
+import MatchKeyStatsNew from "#lib/components/games/MatchKeyStatsNew.svelte";
+import MatchLineupsNew from "#lib/components/games/MatchLineupsNew.svelte";
+import MatchPassCharacterCard from "#lib/components/games/MatchPassCharacterCard.svelte";
+import MatchReporterAwaitingCard from "#lib/components/games/MatchReporterAwaitingCard.svelte";
+import MatchReporterCardNew from "#lib/components/games/MatchReporterCardNew.svelte";
+import MatchTeaserPlaceholder from "#lib/components/games/MatchTeaserPlaceholder.svelte";
+import MatchTimelineNew from "#lib/components/games/MatchTimelineNew.svelte";
+import MicIcon from "#lib/components/icons/MicIcon.svelte";
+import ShieldIcon from "#lib/components/icons/ShieldIcon.svelte";
+import PenaltyShootoutSummary from "#lib/components/penaltyShootout/PenaltyShootoutSummary.svelte";
+import Button from "#lib/components/ui/Button.svelte";
+import Section from "#lib/components/ui/Section.svelte";
+import Sheet from "#lib/components/ui/Sheet.svelte";
+import { ROUTES } from "#lib/constants/routes.constants.js";
+import { del, get } from "#lib/services/api.services.js";
+import { getTeamByName } from "#lib/services/teams.services.js";
+import { user } from "#lib/stores/auth.stores.js";
+import { hasHighlight } from "#lib/utils/highlights.utils.js";
+import { isReportBlocked } from "#lib/utils/matchReport.utils.js";
+import { buildRematchUrl } from "#lib/utils/rematch.utils.js";
 import { goto } from "$app/navigation";
 import { page } from "$app/state";
-import MatchDetailStatsNew from "$lib/components/games/MatchDetailStatsNew.svelte";
-import MatchHeroNew from "$lib/components/games/MatchHeroNew.svelte";
-import MatchHighlightReel from "$lib/components/games/MatchHighlightReel.svelte";
-import MatchKeyStatsNew from "$lib/components/games/MatchKeyStatsNew.svelte";
-import MatchLineupsNew from "$lib/components/games/MatchLineupsNew.svelte";
-import MatchPassCharacterCard from "$lib/components/games/MatchPassCharacterCard.svelte";
-import MatchReporterAwaitingCard from "$lib/components/games/MatchReporterAwaitingCard.svelte";
-import MatchReporterCardNew from "$lib/components/games/MatchReporterCardNew.svelte";
-import MatchTeaserPlaceholder from "$lib/components/games/MatchTeaserPlaceholder.svelte";
-import MatchTimelineNew from "$lib/components/games/MatchTimelineNew.svelte";
-import MicIcon from "$lib/components/icons/MicIcon.svelte";
-import ShieldIcon from "$lib/components/icons/ShieldIcon.svelte";
-import PenaltyShootoutSummary from "$lib/components/penaltyShootout/PenaltyShootoutSummary.svelte";
-import Button from "$lib/components/ui/Button.svelte";
-import Section from "$lib/components/ui/Section.svelte";
-import Sheet from "$lib/components/ui/Sheet.svelte";
-import { ROUTES } from "$lib/constants/routes.constants.js";
-import { del, get } from "$lib/services/api.services.js";
-import { getTeamByName } from "$lib/services/teams.services.js";
-import { user } from "$lib/stores/auth.stores.js";
-import { hasHighlight } from "$lib/utils/highlights.utils.js";
-import { isReportBlocked } from "$lib/utils/matchReport.utils.js";
-import { buildRematchUrl } from "$lib/utils/rematch.utils.js";
 
 const { t } = getTranslate();
 
@@ -109,9 +109,9 @@ const rematchUrl = $derived(
 		: "#",
 );
 
-/** @type {import('$lib/services/teams.services.js').TeamData|null} */
+/** @type {import('#lib/services/teams.services.js').TeamData|null} */
 let homeTeamData = $state(null);
-/** @type {import('$lib/services/teams.services.js').TeamData|null} */
+/** @type {import('#lib/services/teams.services.js').TeamData|null} */
 let awayTeamData = $state(null);
 
 $effect(() => {

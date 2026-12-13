@@ -1,11 +1,11 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
 import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
-import CheckIcon from "$lib/components/icons/CheckIcon.svelte";
-import { storage } from "$lib/config/firebase.config.js";
-import { MATCH_STATS_MAX_BYTES } from "$lib/constants/upload.constants.js";
-import { post } from "$lib/services/api.services.js";
-import { isUploadableImageType, resizeImage } from "$lib/utils/image.utils.js";
+import CheckIcon from "#lib/components/icons/CheckIcon.svelte";
+import { storage } from "#lib/config/firebase.config.js";
+import { MATCH_STATS_MAX_BYTES } from "#lib/constants/upload.constants.js";
+import { post } from "#lib/services/api.services.js";
+import { isUploadableImageType, resizeImage } from "#lib/utils/image.utils.js";
 
 /**
  * Sophie's awaiting / processing card. Replaces the previous

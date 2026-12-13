@@ -1,13 +1,13 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import LobbyAvatarStrip from "$lib/components/games/LobbyAvatarStrip.svelte";
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
+import LobbyAvatarStrip from "#lib/components/games/LobbyAvatarStrip.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
 import {
 	drawRandomSides,
 	LOBBY_MAX_PARTICIPANTS,
 	lineupSizes,
 	POOL_GUEST_IDS,
-} from "$lib/utils/randomLineup.utils.js";
+} from "#lib/utils/randomLineup.utils.js";
 
 /**
  * The lobby's "Zufall" mode: players only say who is in, then a draw

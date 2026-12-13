@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import TeamLogo from "$lib/components/ui/TeamLogo.svelte";
+import TeamLogo from "#lib/components/ui/TeamLogo.svelte";
 
 /**
  * Scoreboard at the top of the live match (and of the penalty

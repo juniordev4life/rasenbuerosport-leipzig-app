@@ -9,12 +9,12 @@
  * then picks two distinct teams from a uniformly-chosen rating bucket.
  */
 
-import { getAllTeams } from "$lib/services/teams.services.js";
+import { getAllTeams } from "#lib/services/teams.services.js";
 
 /**
  * @typedef {object} RandomTeamPair
- * @property {import('$lib/services/teams.services.js').TeamData} home
- * @property {import('$lib/services/teams.services.js').TeamData} away
+ * @property {import('#lib/services/teams.services.js').TeamData} home
+ * @property {import('#lib/services/teams.services.js').TeamData} away
  */
 
 /**

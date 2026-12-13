@@ -1,9 +1,9 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
+import MatchAudioPlayer from "#lib/components/games/MatchAudioPlayer.svelte";
+import { getReporter } from "#lib/constants/reporters.constants.js";
+import { ROUTES } from "#lib/constants/routes.constants.js";
 import { goto } from "$app/navigation";
-import MatchAudioPlayer from "$lib/components/games/MatchAudioPlayer.svelte";
-import { getReporter } from "$lib/constants/reporters.constants.js";
-import { ROUTES } from "$lib/constants/routes.constants.js";
 import RecapCard from "../RecapCard.svelte";
 import RecapSlide from "../RecapSlide.svelte";
 

@@ -1,7 +1,7 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
+import TrophyRoom from "#lib/components/trophies/TrophyRoom.svelte";
 import { page } from "$app/state";
-import TrophyRoom from "$lib/components/trophies/TrophyRoom.svelte";
 
 const { t } = getTranslate();
 

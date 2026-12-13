@@ -1,5 +1,5 @@
 <script>
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
 
 /**
  * The lobby's avatar picker: two rows of tiles that fill column by

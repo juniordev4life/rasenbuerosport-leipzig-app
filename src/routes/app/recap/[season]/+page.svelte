@@ -1,11 +1,11 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
+import SeasonRecapStory from "#lib/components/recap/SeasonRecapStory.svelte";
+import { ROUTES } from "#lib/constants/routes.constants.js";
+import { getSeasonRecap } from "#lib/services/seasons.services.js";
+import { markRecapSeen } from "#lib/utils/recapStory.utils.js";
 import { goto } from "$app/navigation";
 import { page } from "$app/state";
-import SeasonRecapStory from "$lib/components/recap/SeasonRecapStory.svelte";
-import { ROUTES } from "$lib/constants/routes.constants.js";
-import { getSeasonRecap } from "$lib/services/seasons.services.js";
-import { markRecapSeen } from "$lib/utils/recapStory.utils.js";
 
 const { t } = getTranslate();
 

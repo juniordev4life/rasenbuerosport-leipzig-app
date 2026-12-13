@@ -22,12 +22,12 @@ vi.mock("@tolgee/svelte", () => ({
 		),
 	}),
 }));
-vi.mock("$lib/config/i18n.config.js", () => ({
+vi.mock("#lib/config/i18n.config.js", () => ({
 	tolgee: { getLanguage: () => uiLanguage.value, on: vi.fn() },
 }));
-vi.mock("$app/navigation", () => ({ replaceState: vi.fn() }));
-vi.mock("$lib/services/api.services.js", () => ({ get }));
-vi.mock("$lib/stores/auth.stores.js", () => ({
+vi.mock("$app/navigation", () => ({ goto: vi.fn() }));
+vi.mock("#lib/services/api.services.js", () => ({ get }));
+vi.mock("#lib/stores/auth.stores.js", () => ({
 	user: readable({ uid: "me" }),
 }));
 

@@ -1,21 +1,21 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import BallIcon from "$lib/components/icons/BallIcon.svelte";
-import GiftIcon from "$lib/components/icons/GiftIcon.svelte";
-import LightningIcon from "$lib/components/icons/LightningIcon.svelte";
-import MicIcon from "$lib/components/icons/MicIcon.svelte";
-import TrophyIcon from "$lib/components/icons/TrophyIcon.svelte";
-import UsersIcon from "$lib/components/icons/UsersIcon.svelte";
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
-import Section from "$lib/components/ui/Section.svelte";
-import MatchOfTheWeekCard from "$lib/components/wrapped/MatchOfTheWeekCard.svelte";
-import TalkrundePending from "$lib/components/wrapped/TalkrundePending.svelte";
-import TalkrundePlayer from "$lib/components/wrapped/TalkrundePlayer.svelte";
-import WrappedCompactCard from "$lib/components/wrapped/WrappedCompactCard.svelte";
-import WrappedHighlightCard from "$lib/components/wrapped/WrappedHighlightCard.svelte";
-import WrappedStatsHero from "$lib/components/wrapped/WrappedStatsHero.svelte";
-import WrappedWeekNav from "$lib/components/wrapped/WrappedWeekNav.svelte";
-import { listWrapped } from "$lib/services/wrapped.services.js";
+import BallIcon from "#lib/components/icons/BallIcon.svelte";
+import GiftIcon from "#lib/components/icons/GiftIcon.svelte";
+import LightningIcon from "#lib/components/icons/LightningIcon.svelte";
+import MicIcon from "#lib/components/icons/MicIcon.svelte";
+import TrophyIcon from "#lib/components/icons/TrophyIcon.svelte";
+import UsersIcon from "#lib/components/icons/UsersIcon.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
+import Section from "#lib/components/ui/Section.svelte";
+import MatchOfTheWeekCard from "#lib/components/wrapped/MatchOfTheWeekCard.svelte";
+import TalkrundePending from "#lib/components/wrapped/TalkrundePending.svelte";
+import TalkrundePlayer from "#lib/components/wrapped/TalkrundePlayer.svelte";
+import WrappedCompactCard from "#lib/components/wrapped/WrappedCompactCard.svelte";
+import WrappedHighlightCard from "#lib/components/wrapped/WrappedHighlightCard.svelte";
+import WrappedStatsHero from "#lib/components/wrapped/WrappedStatsHero.svelte";
+import WrappedWeekNav from "#lib/components/wrapped/WrappedWeekNav.svelte";
+import { listWrapped } from "#lib/services/wrapped.services.js";
 
 const { t } = getTranslate();
 

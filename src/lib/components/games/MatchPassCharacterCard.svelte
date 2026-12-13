@@ -1,13 +1,13 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import ausgewogen from "$lib/assets/passCharacter/pass-character-ausgewogen.svg?raw";
-import fluegelspiel from "$lib/assets/passCharacter/pass-character-fluegelspiel.svg?raw";
-import linkslastig from "$lib/assets/passCharacter/pass-character-linkslastig.svg?raw";
-import rechtslastig from "$lib/assets/passCharacter/pass-character-rechtslastig.svg?raw";
-import zentral from "$lib/assets/passCharacter/pass-character-zentral.svg?raw";
-import FootballIcon from "$lib/components/icons/FootballIcon.svelte";
-import InfoTip from "$lib/components/ui/InfoTip.svelte";
-import Section from "$lib/components/ui/Section.svelte";
+import ausgewogen from "#lib/assets/passCharacter/pass-character-ausgewogen.svg?raw";
+import fluegelspiel from "#lib/assets/passCharacter/pass-character-fluegelspiel.svg?raw";
+import linkslastig from "#lib/assets/passCharacter/pass-character-linkslastig.svg?raw";
+import rechtslastig from "#lib/assets/passCharacter/pass-character-rechtslastig.svg?raw";
+import zentral from "#lib/assets/passCharacter/pass-character-zentral.svg?raw";
+import FootballIcon from "#lib/components/icons/FootballIcon.svelte";
+import InfoTip from "#lib/components/ui/InfoTip.svelte";
+import Section from "#lib/components/ui/Section.svelte";
 
 /**
  * "Pass-Charakter": one mini pitch per team from the prebuilt SVG

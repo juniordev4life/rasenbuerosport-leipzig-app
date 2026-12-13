@@ -1,14 +1,14 @@
 <script>
-import { goto } from "$app/navigation";
-import { page } from "$app/state";
 import {
 	getLeagueSeasons,
 	getSeasonRecap,
-} from "$lib/services/seasons.services.js";
+} from "#lib/services/seasons.services.js";
 import {
 	findClosedSeasonWithRecap,
 	isRecapSeen,
-} from "$lib/utils/recapStory.utils.js";
+} from "#lib/utils/recapStory.utils.js";
+import { goto } from "$app/navigation";
+import { page } from "$app/state";
 
 /**
  * Invisible auto-launcher for the season recap story. Mounted once,

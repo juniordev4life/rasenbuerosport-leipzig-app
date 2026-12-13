@@ -1,10 +1,10 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import SpiderChart from "$lib/components/charts/SpiderChart.svelte";
-import ClockIcon from "$lib/components/icons/ClockIcon.svelte";
-import TargetIcon from "$lib/components/icons/TargetIcon.svelte";
-import TagsList from "$lib/components/profile/TagsList.svelte";
-import Section from "$lib/components/ui/Section.svelte";
+import SpiderChart from "#lib/components/charts/SpiderChart.svelte";
+import ClockIcon from "#lib/components/icons/ClockIcon.svelte";
+import TargetIcon from "#lib/components/icons/TargetIcon.svelte";
+import TagsList from "#lib/components/profile/TagsList.svelte";
+import Section from "#lib/components/ui/Section.svelte";
 
 /**
  * The duo's play style: a six-axis radar of the duo (red) over the

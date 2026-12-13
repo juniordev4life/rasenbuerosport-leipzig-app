@@ -1,6 +1,6 @@
 <script>
+import TrophyIcon from "#lib/components/icons/TrophyIcon.svelte";
 import { goto } from "$app/navigation";
-import TrophyIcon from "$lib/components/icons/TrophyIcon.svelte";
 
 /**
  * Large highlight card used for the MVP block on the wrapped page: a

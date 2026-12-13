@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import FootballIcon from "$lib/components/icons/FootballIcon.svelte";
+import FootballIcon from "#lib/components/icons/FootballIcon.svelte";
 
 /**
  * Shown when two players have never faced each other directly: a

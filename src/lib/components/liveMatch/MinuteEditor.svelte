@@ -1,13 +1,13 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
 import { untrack } from "svelte";
-import { GOAL_TYPE } from "$lib/constants/liveMatch.constants.js";
+import { GOAL_TYPE } from "#lib/constants/liveMatch.constants.js";
 import {
 	getEventTimeError,
 	MAX_MINUTE,
 	MAX_STOPPAGE,
 	STOPPAGE_TRIGGER_MINUTES,
-} from "$lib/utils/liveMatchState.utils.js";
+} from "#lib/utils/liveMatchState.utils.js";
 
 /**
  * Compact 4-row event editor that fits inside a 50 % pitch half:
