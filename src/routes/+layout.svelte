@@ -2,19 +2,19 @@
 import "../app.css";
 import { TolgeeProvider } from "@tolgee/svelte";
 import { onAuthStateChanged } from "firebase/auth";
-import { browser } from "$app/environment";
-import { goto } from "$app/navigation";
-import { page } from "$app/state";
-import PitchBackground from "$lib/components/layout/PitchBackground.svelte";
-import { auth } from "$lib/config/firebase.config.js";
-import { tolgee } from "$lib/config/i18n.config.js";
-import { ROUTES } from "$lib/constants/routes.constants.js";
-import { get as apiGet } from "$lib/services/api.services.js";
-import { isLoading, user } from "$lib/stores/auth.stores.js";
+import PitchBackground from "#lib/components/layout/PitchBackground.svelte";
+import { auth } from "#lib/config/firebase.config.js";
+import { tolgee } from "#lib/config/i18n.config.js";
+import { ROUTES } from "#lib/constants/routes.constants.js";
+import { get as apiGet } from "#lib/services/api.services.js";
+import { isLoading, user } from "#lib/stores/auth.stores.js";
 import {
 	applyDesignVariant,
 	designVariant,
-} from "$lib/stores/designVariant.stores.js";
+} from "#lib/stores/designVariant.stores.js";
+import { browser } from "$app/env";
+import { goto } from "$app/navigation";
+import { page } from "$app/state";
 
 let { children } = $props();
 

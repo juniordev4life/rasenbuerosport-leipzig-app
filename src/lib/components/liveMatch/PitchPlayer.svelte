@@ -1,8 +1,8 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
 import { MediaQuery } from "svelte/reactivity";
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
-import { LIVE_MATCH } from "$lib/constants/liveMatch.constants.js";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
+import { LIVE_MATCH } from "#lib/constants/liveMatch.constants.js";
 
 /**
  * Live-match player avatar. Single tap dispatches `onSelect`; a press

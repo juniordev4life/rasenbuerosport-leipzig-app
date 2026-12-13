@@ -1,13 +1,13 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
 import { onMount } from "svelte";
-import PushBellIcon from "$lib/components/icons/PushBellIcon.svelte";
+import PushBellIcon from "#lib/components/icons/PushBellIcon.svelte";
 import {
 	getPermissionState,
 	isIOSStandalone,
 	isPushSupported,
 	subscribeForPushNotifications,
-} from "$lib/services/push.services.js";
+} from "#lib/services/push.services.js";
 
 /**
  * Soft-prompt bottom-sheet that asks the user whether they want push

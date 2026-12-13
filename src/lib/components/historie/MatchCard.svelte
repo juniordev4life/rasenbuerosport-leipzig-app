@@ -1,7 +1,7 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import { primaryMarker } from "$lib/utils/matchMarkers.utils.js";
-import { relativeTime } from "$lib/utils/relativeTime.utils.js";
+import { primaryMarker } from "#lib/utils/matchMarkers.utils.js";
+import { relativeTime } from "#lib/utils/relativeTime.utils.js";
 
 /**
  * One match in the Historie list, linking to its detail page.

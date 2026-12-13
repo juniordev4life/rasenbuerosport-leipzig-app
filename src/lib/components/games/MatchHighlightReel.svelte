@@ -1,7 +1,7 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import PlayIcon from "$lib/components/icons/PlayIcon.svelte";
-import Section from "$lib/components/ui/Section.svelte";
+import PlayIcon from "#lib/components/icons/PlayIcon.svelte";
+import Section from "#lib/components/ui/Section.svelte";
 
 /**
  * "Highlights" section on the match detail page. Renders the office

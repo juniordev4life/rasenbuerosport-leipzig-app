@@ -1,7 +1,7 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import SeasonPodium from "$lib/components/season/SeasonPodium.svelte";
-import { get } from "$lib/services/api.services.js";
+import SeasonPodium from "#lib/components/season/SeasonPodium.svelte";
+import { get } from "#lib/services/api.services.js";
 
 const { t } = getTranslate();
 

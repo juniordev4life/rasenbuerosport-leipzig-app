@@ -1,7 +1,7 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import { designVariant } from "$lib/stores/designVariant.stores.js";
-import { getBaseChartOptions, getChartTheme } from "$lib/utils/chart.utils.js";
+import { designVariant } from "#lib/stores/designVariant.stores.js";
+import { getBaseChartOptions, getChartTheme } from "#lib/utils/chart.utils.js";
 import ChartCanvas from "./ChartCanvas.svelte";
 import ChartCard from "./ChartCard.svelte";
 

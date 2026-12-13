@@ -1,13 +1,13 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import BarChartIcon from "$lib/components/icons/BarChartIcon.svelte";
-import Section from "$lib/components/ui/Section.svelte";
+import BarChartIcon from "#lib/components/icons/BarChartIcon.svelte";
+import Section from "#lib/components/ui/Section.svelte";
 import {
 	formatStatValue,
 	getHeadlineKpis,
 	statBarShares,
 	statWinner,
-} from "$lib/utils/matchKpis.utils.js";
+} from "#lib/utils/matchKpis.utils.js";
 
 /**
  * "Wichtigste Zahlen": the four headline KPIs as a 2×2 grid of tiles.

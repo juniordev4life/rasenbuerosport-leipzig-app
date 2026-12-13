@@ -4,7 +4,7 @@ import {
 	loadLobbyMode,
 	saveLobbyMode,
 	switchLobbyMode,
-} from "$lib/utils/lobbyMode.utils.js";
+} from "#lib/utils/lobbyMode.utils.js";
 
 afterEach(() => {
 	window.localStorage.clear();

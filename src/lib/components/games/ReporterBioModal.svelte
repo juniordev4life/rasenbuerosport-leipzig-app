@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import Sheet from "$lib/components/ui/Sheet.svelte";
+import Sheet from "#lib/components/ui/Sheet.svelte";
 
 /**
  * A reporter's full biography on the shared Sheet: photo with a ring in
@@ -9,7 +9,7 @@ import Sheet from "$lib/components/ui/Sheet.svelte";
  * on Frank's home card; closes on the scrim, Escape or the close button.
  *
  * @type {{
- *   reporter: import('$lib/constants/reporters.constants.js').ReporterPersona,
+ *   reporter: import('#lib/constants/reporters.constants.js').ReporterPersona,
  *   onClose: () => void,
  * }}
  */

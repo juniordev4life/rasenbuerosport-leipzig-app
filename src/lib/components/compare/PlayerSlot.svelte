@@ -1,7 +1,7 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import PlusIcon from "$lib/components/icons/PlusIcon.svelte";
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
+import PlusIcon from "#lib/components/icons/PlusIcon.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
 
 /**
  * One side of the compare pairing. Three states:

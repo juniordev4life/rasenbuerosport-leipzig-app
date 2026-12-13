@@ -18,7 +18,7 @@ vi.mock("@tolgee/svelte", async () => {
 	};
 });
 
-vi.mock("$lib/services/teams.services.js", () => ({ getAllTeams: vi.fn() }));
+vi.mock("#lib/services/teams.services.js", () => ({ getAllTeams: vi.fn() }));
 
 import RandomTeamPicker from "../../../../src/lib/components/games/RandomTeamPicker.svelte";
 import { getAllTeams } from "../../../../src/lib/services/teams.services.js";

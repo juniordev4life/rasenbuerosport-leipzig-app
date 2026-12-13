@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import {
 	availableSlides,
 	RECAP_SLIDE_DEFS,
-} from "$lib/utils/recapStory.utils.js";
+} from "#lib/utils/recapStory.utils.js";
 import { buildSeasonRecapFixture } from "../../fixtures/seasonRecap.fixture.js";
 
 const ALL_SLIDE_IDS = [

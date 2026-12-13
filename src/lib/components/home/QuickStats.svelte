@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import InfoTip from "$lib/components/ui/InfoTip.svelte";
+import InfoTip from "#lib/components/ui/InfoTip.svelte";
 
 /**
  * "Dein Stand": the signed-in player's ELO, this week's change and the

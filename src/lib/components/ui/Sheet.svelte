@@ -2,7 +2,7 @@
 import { getTranslate } from "@tolgee/svelte";
 import { cubicOut } from "svelte/easing";
 import { fade, fly } from "svelte/transition";
-import { portal } from "$lib/utils/portal.utils.js";
+import { portal } from "#lib/utils/portal.utils.js";
 
 /**
  * Modal sheet: slides up from the bottom on phones, a centred card from

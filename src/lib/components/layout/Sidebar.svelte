@@ -1,16 +1,16 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
+import BarChartIcon from "#lib/components/icons/BarChartIcon.svelte";
+import FootballIcon from "#lib/components/icons/FootballIcon.svelte";
+import GiftIcon from "#lib/components/icons/GiftIcon.svelte";
+import HistoryIcon from "#lib/components/icons/HistoryIcon.svelte";
+import HomeIcon from "#lib/components/icons/HomeIcon.svelte";
+import TrophyIcon from "#lib/components/icons/TrophyIcon.svelte";
+import UsersIcon from "#lib/components/icons/UsersIcon.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
+import { ROUTES } from "#lib/constants/routes.constants.js";
+import { user } from "#lib/stores/auth.stores.js";
 import { page } from "$app/state";
-import BarChartIcon from "$lib/components/icons/BarChartIcon.svelte";
-import FootballIcon from "$lib/components/icons/FootballIcon.svelte";
-import GiftIcon from "$lib/components/icons/GiftIcon.svelte";
-import HistoryIcon from "$lib/components/icons/HistoryIcon.svelte";
-import HomeIcon from "$lib/components/icons/HomeIcon.svelte";
-import TrophyIcon from "$lib/components/icons/TrophyIcon.svelte";
-import UsersIcon from "$lib/components/icons/UsersIcon.svelte";
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
-import { ROUTES } from "$lib/constants/routes.constants.js";
-import { user } from "$lib/stores/auth.stores.js";
 
 const { t } = getTranslate();
 

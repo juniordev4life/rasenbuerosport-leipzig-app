@@ -5,7 +5,7 @@ import {
 	getMinMinuteForNextEvent,
 	getPeriod,
 	validateMinuteAgainstTimeline,
-} from "$lib/utils/minute.utils.js";
+} from "#lib/utils/minute.utils.js";
 
 describe("formatMinute", () => {
 	it("renders plain minute when stoppage is zero", () => {

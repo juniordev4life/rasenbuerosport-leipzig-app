@@ -1,6 +1,6 @@
 <script>
 import { Chart, registerables } from "chart.js";
-import { getChartTheme } from "$lib/utils/chart.utils.js";
+import { getChartTheme } from "#lib/utils/chart.utils.js";
 
 Chart.register(...registerables);
 

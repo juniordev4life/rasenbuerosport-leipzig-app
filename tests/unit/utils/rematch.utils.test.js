@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { buildRematchUrl, parseRematchParams } from "$lib/utils/rematch.utils.js";
+import { buildRematchUrl, parseRematchParams } from "#lib/utils/rematch.utils.js";
 
 describe("buildRematchUrl", () => {
 	it("builds correct URL for 1v1 rematch", () => {

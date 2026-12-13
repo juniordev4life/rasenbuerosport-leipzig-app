@@ -1,42 +1,42 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import ActiveChallengesCard from "$lib/components/challenges/ActiveChallengesCard.svelte";
-import RecentMatchesList from "$lib/components/historie/RecentMatchesList.svelte";
-import FrankCard from "$lib/components/home/FrankCard.svelte";
-import QuickStats from "$lib/components/home/QuickStats.svelte";
-import RecapReadyCard from "$lib/components/home/RecapReadyCard.svelte";
-import RecentHighlightsCard from "$lib/components/home/RecentHighlightsCard.svelte";
-import SeriesList from "$lib/components/home/SeriesList.svelte";
-import TalkrundeCard from "$lib/components/home/TalkrundeCard.svelte";
-import Top3List from "$lib/components/home/Top3List.svelte";
-import CheckIcon from "$lib/components/icons/CheckIcon.svelte";
-import ClockIcon from "$lib/components/icons/ClockIcon.svelte";
-import HistoryIcon from "$lib/components/icons/HistoryIcon.svelte";
-import LightningIcon from "$lib/components/icons/LightningIcon.svelte";
-import MicIcon from "$lib/components/icons/MicIcon.svelte";
-import PlayIcon from "$lib/components/icons/PlayIcon.svelte";
-import TrophyIcon from "$lib/components/icons/TrophyIcon.svelte";
-import Section from "$lib/components/ui/Section.svelte";
-import { ROUTES } from "$lib/constants/routes.constants.js";
-import { get } from "$lib/services/api.services.js";
+import ActiveChallengesCard from "#lib/components/challenges/ActiveChallengesCard.svelte";
+import RecentMatchesList from "#lib/components/historie/RecentMatchesList.svelte";
+import FrankCard from "#lib/components/home/FrankCard.svelte";
+import QuickStats from "#lib/components/home/QuickStats.svelte";
+import RecapReadyCard from "#lib/components/home/RecapReadyCard.svelte";
+import RecentHighlightsCard from "#lib/components/home/RecentHighlightsCard.svelte";
+import SeriesList from "#lib/components/home/SeriesList.svelte";
+import TalkrundeCard from "#lib/components/home/TalkrundeCard.svelte";
+import Top3List from "#lib/components/home/Top3List.svelte";
+import CheckIcon from "#lib/components/icons/CheckIcon.svelte";
+import ClockIcon from "#lib/components/icons/ClockIcon.svelte";
+import HistoryIcon from "#lib/components/icons/HistoryIcon.svelte";
+import LightningIcon from "#lib/components/icons/LightningIcon.svelte";
+import MicIcon from "#lib/components/icons/MicIcon.svelte";
+import PlayIcon from "#lib/components/icons/PlayIcon.svelte";
+import TrophyIcon from "#lib/components/icons/TrophyIcon.svelte";
+import Section from "#lib/components/ui/Section.svelte";
+import { ROUTES } from "#lib/constants/routes.constants.js";
+import { get } from "#lib/services/api.services.js";
 import {
 	getLeagueSeasons,
 	getSeasonRating,
 	getSeasonRecap,
-} from "$lib/services/seasons.services.js";
-import { getLatestTalkshowEpisode } from "$lib/services/talkshow.services.js";
-import { user } from "$lib/stores/auth.stores.js";
-import { isoWeek } from "$lib/utils/isoWeek.utils.js";
+} from "#lib/services/seasons.services.js";
+import { getLatestTalkshowEpisode } from "#lib/services/talkshow.services.js";
+import { user } from "#lib/stores/auth.stores.js";
+import { isoWeek } from "#lib/utils/isoWeek.utils.js";
 import {
 	isOnboardingDone,
 	ONBOARDING_KEYS,
 	runOnboardingTour,
-} from "$lib/utils/onboarding.utils.js";
+} from "#lib/utils/onboarding.utils.js";
 import {
 	findClosedSeasonWithRecap,
 	isRecentlyGenerated,
-} from "$lib/utils/recapStory.utils.js";
-import { detectUserSeries } from "$lib/utils/series.utils.js";
+} from "#lib/utils/recapStory.utils.js";
+import { detectUserSeries } from "#lib/utils/series.utils.js";
 
 const { t } = getTranslate();
 

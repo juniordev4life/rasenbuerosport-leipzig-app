@@ -2,14 +2,14 @@
 import { getTranslate } from "@tolgee/svelte";
 import { updateProfile } from "firebase/auth";
 import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
-import CheckIcon from "$lib/components/icons/CheckIcon.svelte";
-import Button from "$lib/components/ui/Button.svelte";
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
-import { auth, storage } from "$lib/config/firebase.config.js";
-import { AVATAR_MAX_BYTES } from "$lib/constants/upload.constants.js";
-import { patch } from "$lib/services/api.services.js";
-import { user } from "$lib/stores/auth.stores.js";
-import { isUploadableImageType } from "$lib/utils/image.utils.js";
+import CheckIcon from "#lib/components/icons/CheckIcon.svelte";
+import Button from "#lib/components/ui/Button.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
+import { auth, storage } from "#lib/config/firebase.config.js";
+import { AVATAR_MAX_BYTES } from "#lib/constants/upload.constants.js";
+import { patch } from "#lib/services/api.services.js";
+import { user } from "#lib/stores/auth.stores.js";
+import { isUploadableImageType } from "#lib/utils/image.utils.js";
 
 /**
  * ProfileEditor - Inline edit form for username and avatar, as a card.

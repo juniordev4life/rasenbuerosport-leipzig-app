@@ -1,13 +1,13 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
 import { untrack } from "svelte";
-import { goto, replaceState } from "$app/navigation";
-import ModeTabs from "$lib/components/compare/ModeTabs.svelte";
-import PlayerSlot from "$lib/components/compare/PlayerSlot.svelte";
-import SelectionGrid from "$lib/components/compare/SelectionGrid.svelte";
-import { get } from "$lib/services/api.services.js";
-import { user } from "$lib/stores/auth.stores.js";
-import { buildEloHistory } from "$lib/utils/eloHistory.utils.js";
+import ModeTabs from "#lib/components/compare/ModeTabs.svelte";
+import PlayerSlot from "#lib/components/compare/PlayerSlot.svelte";
+import SelectionGrid from "#lib/components/compare/SelectionGrid.svelte";
+import { get } from "#lib/services/api.services.js";
+import { user } from "#lib/stores/auth.stores.js";
+import { buildEloHistory } from "#lib/utils/eloHistory.utils.js";
+import { goto } from "$app/navigation";
 
 const { t } = getTranslate();
 
@@ -55,7 +55,8 @@ $effect(() => {
 		const url = new URL(window.location.href);
 		if (id) url.searchParams.set("opp", id);
 		else url.searchParams.delete("opp");
-		if (url.search !== window.location.search) replaceState(url, {});
+		if (url.search !== window.location.search)
+			goto(url, { shallow: true, replace: true, state: {} });
 	});
 });
 

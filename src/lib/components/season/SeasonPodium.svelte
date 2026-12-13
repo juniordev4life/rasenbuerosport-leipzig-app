@@ -1,10 +1,10 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import TrophyIcon from "$lib/components/icons/TrophyIcon.svelte";
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
-import Section from "$lib/components/ui/Section.svelte";
-import { tolgee } from "$lib/config/i18n.config.js";
-import { designVariant } from "$lib/stores/designVariant.stores.js";
+import TrophyIcon from "#lib/components/icons/TrophyIcon.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
+import Section from "#lib/components/ui/Section.svelte";
+import { tolgee } from "#lib/config/i18n.config.js";
+import { designVariant } from "#lib/stores/designVariant.stores.js";
 
 /**
  * The top three of one finished season, as a titled section. Design A:

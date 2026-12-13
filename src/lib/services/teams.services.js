@@ -5,7 +5,7 @@
  *
  * Replaces the static teams.json approach with live API data.
  */
-import { get } from "$lib/services/api.services.js";
+import { get } from "#lib/services/api.services.js";
 
 /** @type {TeamData[]|null} */
 let teamsCache = null;

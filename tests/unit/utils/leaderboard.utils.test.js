@@ -4,7 +4,7 @@ import {
 	findSeasonLeader,
 	firstUnqualifiedIndex,
 	sortPlayers,
-} from "$lib/utils/leaderboard.utils.js";
+} from "#lib/utils/leaderboard.utils.js";
 
 describe("sortPlayers", () => {
 	it("sorts by rating desc for the 'current' view", () => {

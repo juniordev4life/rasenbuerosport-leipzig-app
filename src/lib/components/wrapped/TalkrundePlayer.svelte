@@ -1,7 +1,7 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import MatchAudioPlayer from "$lib/components/games/MatchAudioPlayer.svelte";
-import { REPORTERS } from "$lib/constants/reporters.constants.js";
+import MatchAudioPlayer from "#lib/components/games/MatchAudioPlayer.svelte";
+import { REPORTERS } from "#lib/constants/reporters.constants.js";
 
 /**
  * Talkrunde block on the wrapped page — the three reporters, the

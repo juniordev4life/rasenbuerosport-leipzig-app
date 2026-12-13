@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import Sheet from "$lib/components/ui/Sheet.svelte";
+import Sheet from "#lib/components/ui/Sheet.svelte";
 
 /**
  * Axis info sheet — explains what a spider-chart axis means and shows

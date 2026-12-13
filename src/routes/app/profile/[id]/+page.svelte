@@ -1,8 +1,8 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
+import ProfilePage from "#lib/components/profile/ProfilePage.svelte";
 import { goto } from "$app/navigation";
 import { page } from "$app/state";
-import ProfilePage from "$lib/components/profile/ProfilePage.svelte";
 
 const { t } = getTranslate();
 

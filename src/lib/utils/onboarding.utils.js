@@ -7,7 +7,7 @@
  * selectors, titles and tip bodies live in the tour table below.
  */
 
-import { tolgee } from "$lib/config/i18n.config.js";
+import { tolgee } from "#lib/config/i18n.config.js";
 
 const STORAGE_PREFIX = "rbl:onboarding:";
 

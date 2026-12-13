@@ -1,5 +1,5 @@
 <script>
-import LightningIcon from "$lib/components/icons/LightningIcon.svelte";
+import LightningIcon from "#lib/components/icons/LightningIcon.svelte";
 
 /**
  * Banner on top of the History tab: how the last weeks went, as a

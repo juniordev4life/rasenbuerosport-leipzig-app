@@ -19,26 +19,26 @@ const { deleteAccount, get, goto, logout } = vi.hoisted(() => ({
 vi.mock("@tolgee/svelte", () => ({
 	getTranslate: () => ({ t: readable((key) => key) }),
 }));
-vi.mock("$app/environment", () => ({ browser: true }));
+vi.mock("$app/env", () => ({ browser: true }));
 vi.mock("$app/navigation", () => ({ goto }));
 vi.mock("$app/state", () => ({
 	page: { url: new URL("http://localhost/app/dashboard") },
 }));
-vi.mock("$lib/services/api.services.js", () => ({ get }));
-vi.mock("$lib/services/auth.services.js", () => ({ logout }));
-vi.mock("$lib/config/firebase.config.js", () => ({
+vi.mock("#lib/services/api.services.js", () => ({ get }));
+vi.mock("#lib/services/auth.services.js", () => ({ logout }));
+vi.mock("#lib/config/firebase.config.js", () => ({
 	auth: { currentUser: { delete: deleteAccount } },
 }));
 // The app chrome is never rendered on the rejection path; stub it so the
 // test does not pull in the stores and services those components use.
-vi.mock("$lib/components/layout/BottomNav.svelte", () => ({ default: vi.fn() }));
-vi.mock("$lib/components/layout/Header.svelte", () => ({ default: vi.fn() }));
-vi.mock("$lib/components/layout/Sidebar.svelte", () => ({ default: vi.fn() }));
-vi.mock("$lib/components/layout/Topbar.svelte", () => ({ default: vi.fn() }));
-vi.mock("$lib/components/profile/PushSoftPrompt.svelte", () => ({
+vi.mock("#lib/components/layout/BottomNav.svelte", () => ({ default: vi.fn() }));
+vi.mock("#lib/components/layout/Header.svelte", () => ({ default: vi.fn() }));
+vi.mock("#lib/components/layout/Sidebar.svelte", () => ({ default: vi.fn() }));
+vi.mock("#lib/components/layout/Topbar.svelte", () => ({ default: vi.fn() }));
+vi.mock("#lib/components/profile/PushSoftPrompt.svelte", () => ({
 	default: vi.fn(),
 }));
-vi.mock("$lib/components/recap/SeasonRecapLauncher.svelte", () => ({
+vi.mock("#lib/components/recap/SeasonRecapLauncher.svelte", () => ({
 	default: vi.fn(),
 }));
 

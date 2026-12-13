@@ -1,5 +1,5 @@
 <script>
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
 
 /**
  * The two players of a duo as overlapping avatars with an "&" badge

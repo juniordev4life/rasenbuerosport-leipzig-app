@@ -1,9 +1,9 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import CheckIcon from "$lib/components/icons/CheckIcon.svelte";
-import UsersIcon from "$lib/components/icons/UsersIcon.svelte";
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
-import Section from "$lib/components/ui/Section.svelte";
+import CheckIcon from "#lib/components/icons/CheckIcon.svelte";
+import UsersIcon from "#lib/components/icons/UsersIcon.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
+import Section from "#lib/components/ui/Section.svelte";
 
 /**
  * The opponent picker: every other player, sorted by ELO descending,

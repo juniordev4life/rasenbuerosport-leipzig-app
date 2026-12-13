@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import LoginForm from "$lib/components/auth/LoginForm.svelte";
+import LoginForm from "#lib/components/auth/LoginForm.svelte";
 
 const { t } = getTranslate();
 </script>

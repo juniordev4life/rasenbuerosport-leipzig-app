@@ -1,16 +1,16 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
+import EloDeltaChart from "#lib/components/compare/EloDeltaChart.svelte";
+import H2HEmptyState from "#lib/components/compare/H2HEmptyState.svelte";
+import H2HHero from "#lib/components/compare/H2HHero.svelte";
+import H2HMatchList from "#lib/components/compare/H2HMatchList.svelte";
+import OverlaidSpiderSection from "#lib/components/compare/OverlaidSpiderSection.svelte";
+import StatComparisonSection from "#lib/components/compare/StatComparisonSection.svelte";
+import { get } from "#lib/services/api.services.js";
+import { getPlayerProfile } from "#lib/services/playerProfile.services.js";
+import { buildEloHistory } from "#lib/utils/eloHistory.utils.js";
 import { goto } from "$app/navigation";
 import { page } from "$app/state";
-import EloDeltaChart from "$lib/components/compare/EloDeltaChart.svelte";
-import H2HEmptyState from "$lib/components/compare/H2HEmptyState.svelte";
-import H2HHero from "$lib/components/compare/H2HHero.svelte";
-import H2HMatchList from "$lib/components/compare/H2HMatchList.svelte";
-import OverlaidSpiderSection from "$lib/components/compare/OverlaidSpiderSection.svelte";
-import StatComparisonSection from "$lib/components/compare/StatComparisonSection.svelte";
-import { get } from "$lib/services/api.services.js";
-import { getPlayerProfile } from "$lib/services/playerProfile.services.js";
-import { buildEloHistory } from "$lib/utils/eloHistory.utils.js";
 
 const { t } = getTranslate();
 

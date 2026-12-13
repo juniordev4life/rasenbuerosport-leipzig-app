@@ -1,7 +1,7 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import BarChartIcon from "$lib/components/icons/BarChartIcon.svelte";
-import Section from "$lib/components/ui/Section.svelte";
+import BarChartIcon from "#lib/components/icons/BarChartIcon.svelte";
+import Section from "#lib/components/ui/Section.svelte";
 
 /**
  * "Karriere-Statistiken": six career-wide numbers in a 2 × 3 grid —

@@ -160,7 +160,7 @@ Use this to translate a hex value from the design canvas.
    2. scoped CSS keyed on the attribute:
       `:global([data-variant="b"]) .thing { … }`;
    3. a markup branch on `$designVariant` (import from
-      `$lib/stores/designVariant.stores.js`) only when the structure
+      `#lib/stores/designVariant.stores.js`) only when the structure
       differs, e.g. B's podium or the fanned series cards.
 4. **Component `<style>` beats Tailwind utilities.** Svelte styles are
    unlayered, Tailwind's are layered. Never set the same property through a
@@ -187,7 +187,7 @@ Use this to translate a hex value from the design canvas.
 8. **Focus ring:** navy everywhere (it reads on white, grey and the
    pitch). On a dark surface set `--focus-ring: var(--color-white)`;
    `.hero` (A's red band), `.bg-navy` and `.bg-brand` already do.
-9. **Icons:** the line icons in `$lib/components/icons`, no emoji as UI
+9. **Icons:** the line icons in `#lib/components/icons`, no emoji as UI
    icons, no RB Leipzig pictograms.
 10. **Desktop (`lg`, ≥ 1024 px):** Sidebar + Topbar replace Header +
    BottomNav. Pages use the width: a 12-column grid for dashboards, two

@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import MicIcon from "$lib/components/icons/MicIcon.svelte";
+import MicIcon from "#lib/components/icons/MicIcon.svelte";
 
 /**
  * Talkrunde-slot fallback. Rendered when `wrapped.talkrunde.status`

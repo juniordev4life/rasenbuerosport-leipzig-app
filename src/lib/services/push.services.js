@@ -15,7 +15,7 @@
  *   5. `isIOSStandalone()` flags the iOS PWA-or-bust constraint
  */
 
-import { PUBLIC_VAPID_KEY } from "$env/static/public";
+import { PUBLIC_VAPID_KEY } from "$app/env/public";
 import { del, post } from "./api.services.js";
 
 /** True iff the browser exposes the APIs we need. */

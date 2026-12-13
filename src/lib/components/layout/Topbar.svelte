@@ -1,15 +1,15 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
+import FootballIcon from "#lib/components/icons/FootballIcon.svelte";
+import AccountMenu from "#lib/components/layout/AccountMenu.svelte";
+import FeedbackSheet from "#lib/components/ui/FeedbackSheet.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
+import { ROUTES } from "#lib/constants/routes.constants.js";
+import { user } from "#lib/stores/auth.stores.js";
+import { goBack, hasBackButton } from "#lib/utils/backNavigation.utils.js";
+import { isoWeek } from "#lib/utils/isoWeek.utils.js";
+import { getPageTitleKey } from "#lib/utils/pageTitle.utils.js";
 import { page } from "$app/state";
-import FootballIcon from "$lib/components/icons/FootballIcon.svelte";
-import AccountMenu from "$lib/components/layout/AccountMenu.svelte";
-import FeedbackSheet from "$lib/components/ui/FeedbackSheet.svelte";
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
-import { ROUTES } from "$lib/constants/routes.constants.js";
-import { user } from "$lib/stores/auth.stores.js";
-import { goBack, hasBackButton } from "$lib/utils/backNavigation.utils.js";
-import { isoWeek } from "$lib/utils/isoWeek.utils.js";
-import { getPageTitleKey } from "$lib/utils/pageTitle.utils.js";
 
 /**
  * Desktop top bar (from `lg`; the mobile Header covers smaller screens).

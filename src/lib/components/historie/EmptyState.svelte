@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import FootballIcon from "$lib/components/icons/FootballIcon.svelte";
+import FootballIcon from "#lib/components/icons/FootballIcon.svelte";
 
 /**
  * Empty state for the Historie page: a card (the shared `.notice`) with a

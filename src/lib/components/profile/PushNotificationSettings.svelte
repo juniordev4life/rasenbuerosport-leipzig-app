@@ -1,16 +1,16 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
 import { onMount } from "svelte";
-import CheckIcon from "$lib/components/icons/CheckIcon.svelte";
-import PushBellIcon from "$lib/components/icons/PushBellIcon.svelte";
-import { get } from "$lib/services/api.services.js";
+import CheckIcon from "#lib/components/icons/CheckIcon.svelte";
+import PushBellIcon from "#lib/components/icons/PushBellIcon.svelte";
+import { get } from "#lib/services/api.services.js";
 import {
 	getPermissionState,
 	isIOSStandalone,
 	isPushSupported,
 	subscribeForPushNotifications,
 	unsubscribeFromPushNotifications,
-} from "$lib/services/push.services.js";
+} from "#lib/services/push.services.js";
 
 /**
  * Settings card for managing push-notification opt-in. The heading comes

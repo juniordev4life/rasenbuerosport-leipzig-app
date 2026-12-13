@@ -1,23 +1,23 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import BallIcon from "$lib/components/icons/BallIcon.svelte";
-import ClockIcon from "$lib/components/icons/ClockIcon.svelte";
-import LightningIcon from "$lib/components/icons/LightningIcon.svelte";
-import ShieldIcon from "$lib/components/icons/ShieldIcon.svelte";
-import TargetIcon from "$lib/components/icons/TargetIcon.svelte";
-import SeasonSelector from "$lib/components/season/SeasonSelector.svelte";
-import CommonScoresChart from "$lib/components/stats/CommonScoresChart.svelte";
-import GamesPerMonthChart from "$lib/components/stats/GamesPerMonthChart.svelte";
-import GoalsDistributionChart from "$lib/components/stats/GoalsDistributionChart.svelte";
-import PlayerRadarChart from "$lib/components/stats/PlayerRadarChart.svelte";
-import RollingWinRateChart from "$lib/components/stats/RollingWinRateChart.svelte";
-import TeamStatsChart from "$lib/components/stats/TeamStatsChart.svelte";
-import WeekdayDistributionChart from "$lib/components/stats/WeekdayDistributionChart.svelte";
-import XgVsGoalsChart from "$lib/components/stats/XgVsGoalsChart.svelte";
-import Section from "$lib/components/ui/Section.svelte";
-import { tolgee } from "$lib/config/i18n.config.js";
-import { get } from "$lib/services/api.services.js";
-import { selectedSeason } from "$lib/stores/season.stores.js";
+import BallIcon from "#lib/components/icons/BallIcon.svelte";
+import ClockIcon from "#lib/components/icons/ClockIcon.svelte";
+import LightningIcon from "#lib/components/icons/LightningIcon.svelte";
+import ShieldIcon from "#lib/components/icons/ShieldIcon.svelte";
+import TargetIcon from "#lib/components/icons/TargetIcon.svelte";
+import SeasonSelector from "#lib/components/season/SeasonSelector.svelte";
+import CommonScoresChart from "#lib/components/stats/CommonScoresChart.svelte";
+import GamesPerMonthChart from "#lib/components/stats/GamesPerMonthChart.svelte";
+import GoalsDistributionChart from "#lib/components/stats/GoalsDistributionChart.svelte";
+import PlayerRadarChart from "#lib/components/stats/PlayerRadarChart.svelte";
+import RollingWinRateChart from "#lib/components/stats/RollingWinRateChart.svelte";
+import TeamStatsChart from "#lib/components/stats/TeamStatsChart.svelte";
+import WeekdayDistributionChart from "#lib/components/stats/WeekdayDistributionChart.svelte";
+import XgVsGoalsChart from "#lib/components/stats/XgVsGoalsChart.svelte";
+import Section from "#lib/components/ui/Section.svelte";
+import { tolgee } from "#lib/config/i18n.config.js";
+import { get } from "#lib/services/api.services.js";
+import { selectedSeason } from "#lib/stores/season.stores.js";
 
 const { t } = getTranslate();
 

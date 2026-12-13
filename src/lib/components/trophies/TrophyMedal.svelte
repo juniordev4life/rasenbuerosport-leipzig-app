@@ -1,6 +1,6 @@
 <script>
-import PadlockIcon from "$lib/components/icons/PadlockIcon.svelte";
-import { RARITY_META } from "$lib/constants/trophies.constants.js";
+import PadlockIcon from "#lib/components/icons/PadlockIcon.svelte";
+import { RARITY_META } from "#lib/constants/trophies.constants.js";
 import TrophyCategoryIcon from "./TrophyCategoryIcon.svelte";
 
 /**

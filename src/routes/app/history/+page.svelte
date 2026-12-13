@@ -1,26 +1,26 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
 import { untrack } from "svelte";
-import { replaceState } from "$app/navigation";
-import DateGroupHeader from "$lib/components/historie/DateGroupHeader.svelte";
-import EmptyState from "$lib/components/historie/EmptyState.svelte";
-import FilterChip from "$lib/components/historie/FilterChip.svelte";
-import FilterSheet from "$lib/components/historie/FilterSheet.svelte";
-import LoadMoreCard from "$lib/components/historie/LoadMoreCard.svelte";
-import MatchCard from "$lib/components/historie/MatchCard.svelte";
-import { tolgee } from "$lib/config/i18n.config.js";
-import { get } from "$lib/services/api.services.js";
-import { user } from "$lib/stores/auth.stores.js";
+import DateGroupHeader from "#lib/components/historie/DateGroupHeader.svelte";
+import EmptyState from "#lib/components/historie/EmptyState.svelte";
+import FilterChip from "#lib/components/historie/FilterChip.svelte";
+import FilterSheet from "#lib/components/historie/FilterSheet.svelte";
+import LoadMoreCard from "#lib/components/historie/LoadMoreCard.svelte";
+import MatchCard from "#lib/components/historie/MatchCard.svelte";
+import { tolgee } from "#lib/config/i18n.config.js";
+import { get } from "#lib/services/api.services.js";
+import { user } from "#lib/stores/auth.stores.js";
 import {
 	computeGroupEloDelta,
 	groupMatchesByDate,
-} from "$lib/utils/dateGrouping.utils.js";
+} from "#lib/utils/dateGrouping.utils.js";
 import {
 	getWindowStart,
 	isHistoryComplete,
 	matchesHistoryFilters,
 	ownGamesOnly,
-} from "$lib/utils/historyFilters.utils.js";
+} from "#lib/utils/historyFilters.utils.js";
+import { goto } from "$app/navigation";
 
 const { t } = getTranslate();
 
@@ -62,7 +62,8 @@ $effect(() => {
 		setOrDelete(url, "who", who, "all");
 		setOrDelete(url, "zeit", zeit, "thisweek");
 		setOrDelete(url, "erg", erg, "all");
-		if (url.search !== window.location.search) replaceState(url, {});
+		if (url.search !== window.location.search)
+			goto(url, { shallow: true, replace: true, state: {} });
 	});
 	void who;
 	void zeit;

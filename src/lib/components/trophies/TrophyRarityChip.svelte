@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import { RARITY_META } from "$lib/constants/trophies.constants.js";
+import { RARITY_META } from "#lib/constants/trophies.constants.js";
 
 /**
  * A trophy's rarity named in text ("Bronze", "Gold", …), so the tier

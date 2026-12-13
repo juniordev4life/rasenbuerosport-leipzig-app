@@ -1,9 +1,9 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import UsersIcon from "$lib/components/icons/UsersIcon.svelte";
-import InfoTip from "$lib/components/ui/InfoTip.svelte";
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
-import Section from "$lib/components/ui/Section.svelte";
+import UsersIcon from "#lib/components/icons/UsersIcon.svelte";
+import InfoTip from "#lib/components/ui/InfoTip.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
+import Section from "#lib/components/ui/Section.svelte";
 
 /**
  * "Lieblingsgegner & Co" — up to three relation rows (favourite

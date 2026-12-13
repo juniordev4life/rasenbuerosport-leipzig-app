@@ -36,11 +36,11 @@ vi.mock("firebase/storage", () => ({
 	ref: vi.fn(() => ({})),
 	uploadBytes,
 }));
-vi.mock("$lib/config/firebase.config.js", () => ({
+vi.mock("#lib/config/firebase.config.js", () => ({
 	auth: { currentUser: { uid: "uid-1" } },
 	storage: {},
 }));
-vi.mock("$lib/services/api.services.js", () => ({ patch }));
+vi.mock("#lib/services/api.services.js", () => ({ patch }));
 
 import ProfileEditor from "../../../../src/lib/components/profile/ProfileEditor.svelte";
 

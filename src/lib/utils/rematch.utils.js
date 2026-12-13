@@ -1,4 +1,4 @@
-import { ROUTES } from "$lib/constants/routes.constants.js";
+import { ROUTES } from "#lib/constants/routes.constants.js";
 
 /**
  * Build a rematch URL from game data

@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
 
 /**
  * One cell in the penalty-shootout sequence board.

@@ -2,7 +2,7 @@
 /**
  * Instagram-story-style progress bars at the top of the recap story —
  * one segment per slide, filled according to
- * {@link import('$lib/utils/recapStory.utils.js').slideProgressRatios}.
+ * {@link import('#lib/utils/recapStory.utils.js').slideProgressRatios}.
  * They take the text colour of the story frame (white on red, navy and
  * the pitch); square in design A, rounded in design B.
  *

@@ -1,9 +1,9 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import SophieCard from "$lib/components/duo/SophieCard.svelte";
-import LightningIcon from "$lib/components/icons/LightningIcon.svelte";
-import TrophyIcon from "$lib/components/icons/TrophyIcon.svelte";
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
+import SophieCard from "#lib/components/duo/SophieCard.svelte";
+import LightningIcon from "#lib/components/icons/LightningIcon.svelte";
+import TrophyIcon from "#lib/components/icons/TrophyIcon.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
 
 /**
  * Top of the H2H detail: both players face to face (avatar, name,

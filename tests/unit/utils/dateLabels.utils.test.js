@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import {
 	monthShortLabel,
 	weekdayShortLabels,
-} from "$lib/utils/dateLabels.utils.js";
+} from "#lib/utils/dateLabels.utils.js";
 
 describe("monthShortLabel", () => {
 	it.each([

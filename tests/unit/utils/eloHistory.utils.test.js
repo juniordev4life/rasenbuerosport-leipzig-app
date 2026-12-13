@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildEloHistory } from "$lib/utils/eloHistory.utils.js";
+import { buildEloHistory } from "#lib/utils/eloHistory.utils.js";
 
 /**
  * Build one newest-first game (the shape `/v1/games` returns) for a single

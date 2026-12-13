@@ -3,7 +3,7 @@ import {
 	cancelEntry,
 	getEventTimeError,
 	initialLiveMatchState,
-} from "$lib/utils/liveMatchState.utils.js";
+} from "#lib/utils/liveMatchState.utils.js";
 
 describe("getEventTimeError", () => {
 	it.each([

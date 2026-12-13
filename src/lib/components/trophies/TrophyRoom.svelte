@@ -1,8 +1,8 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import { tolgee } from "$lib/config/i18n.config.js";
-import { orderedCategories } from "$lib/constants/trophies.constants.js";
-import { getPlayerTrophies } from "$lib/services/trophies.services.js";
+import { tolgee } from "#lib/config/i18n.config.js";
+import { orderedCategories } from "#lib/constants/trophies.constants.js";
+import { getPlayerTrophies } from "#lib/services/trophies.services.js";
 import FeaturedTrophy from "./FeaturedTrophy.svelte";
 import TrophyDetailSheet from "./TrophyDetailSheet.svelte";
 import TrophyHero from "./TrophyHero.svelte";

@@ -18,18 +18,18 @@ const { getLeagueSeasons, getSeasonRecap, goto, isRecapSeen, pageState } =
 
 vi.mock("$app/navigation", () => ({ goto }));
 vi.mock("$app/state", () => ({ page: pageState }));
-vi.mock("$lib/services/seasons.services.js", () => ({
+vi.mock("#lib/services/seasons.services.js", () => ({
 	getLeagueSeasons,
 	getSeasonRecap,
 }));
 // findClosedSeasonWithRecap is pure and already covered by its own unit
 // tests — keep the real implementation here and only stub isRecapSeen.
-vi.mock("$lib/utils/recapStory.utils.js", async (importOriginal) => {
+vi.mock("#lib/utils/recapStory.utils.js", async (importOriginal) => {
 	const actual = await importOriginal();
 	return { ...actual, isRecapSeen };
 });
 
-import SeasonRecapLauncher from "$lib/components/recap/SeasonRecapLauncher.svelte";
+import SeasonRecapLauncher from "#lib/components/recap/SeasonRecapLauncher.svelte";
 
 const seasons = [
 	{ id: "fc27", is_current: true, has_recap: false },

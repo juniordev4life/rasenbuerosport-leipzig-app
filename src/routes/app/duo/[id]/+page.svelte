@@ -1,21 +1,21 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import { page } from "$app/state";
-import DuoHero from "$lib/components/duo/DuoHero.svelte";
-import DuoSpiderSection from "$lib/components/duo/DuoSpiderSection.svelte";
-import KpiRow from "$lib/components/duo/KpiRow.svelte";
-import OnboardingCard from "$lib/components/duo/OnboardingCard.svelte";
-import RecentMatchesList from "$lib/components/historie/RecentMatchesList.svelte";
-import HistoryIcon from "$lib/components/icons/HistoryIcon.svelte";
-import Section from "$lib/components/ui/Section.svelte";
-import { get } from "$lib/services/api.services.js";
+import DuoHero from "#lib/components/duo/DuoHero.svelte";
+import DuoSpiderSection from "#lib/components/duo/DuoSpiderSection.svelte";
+import KpiRow from "#lib/components/duo/KpiRow.svelte";
+import OnboardingCard from "#lib/components/duo/OnboardingCard.svelte";
+import RecentMatchesList from "#lib/components/historie/RecentMatchesList.svelte";
+import HistoryIcon from "#lib/components/icons/HistoryIcon.svelte";
+import Section from "#lib/components/ui/Section.svelte";
+import { get } from "#lib/services/api.services.js";
 import {
 	computeLifecycle,
 	deriveChemistry,
 	deriveSophieHeroQuote,
 	deriveSpiderValues,
 	generateDuoTags,
-} from "$lib/utils/duoProfile.utils.js";
+} from "#lib/utils/duoProfile.utils.js";
+import { page } from "$app/state";
 
 const { t } = getTranslate();
 

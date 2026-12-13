@@ -1,8 +1,8 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import UsersIcon from "$lib/components/icons/UsersIcon.svelte";
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
-import Section from "$lib/components/ui/Section.svelte";
+import UsersIcon from "#lib/components/icons/UsersIcon.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
+import Section from "#lib/components/ui/Section.svelte";
 
 /**
  * "Aufstellungen & Performance": one lineup per side (Heim / Auswärts)

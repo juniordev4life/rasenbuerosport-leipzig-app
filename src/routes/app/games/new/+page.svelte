@@ -2,34 +2,34 @@
 import { getTranslate } from "@tolgee/svelte";
 import { tick } from "svelte";
 import { fade } from "svelte/transition";
-import { goto } from "$app/navigation";
-import { page } from "$app/state";
-import MatchPosterStep from "$lib/components/games/MatchPosterStep.svelte";
-import PlayerLobbyStep from "$lib/components/games/PlayerLobbyStep.svelte";
-import LiveMatchStep from "$lib/components/liveMatch/LiveMatchStep.svelte";
-import PenaltyStep from "$lib/components/penaltyShootout/PenaltyStep.svelte";
-import ConfirmDialog from "$lib/components/ui/ConfirmDialog.svelte";
-import SegmentedControl from "$lib/components/ui/SegmentedControl.svelte";
-import { ROUTES } from "$lib/constants/routes.constants.js";
-import { get, post } from "$lib/services/api.services.js";
+import MatchPosterStep from "#lib/components/games/MatchPosterStep.svelte";
+import PlayerLobbyStep from "#lib/components/games/PlayerLobbyStep.svelte";
+import LiveMatchStep from "#lib/components/liveMatch/LiveMatchStep.svelte";
+import PenaltyStep from "#lib/components/penaltyShootout/PenaltyStep.svelte";
+import ConfirmDialog from "#lib/components/ui/ConfirmDialog.svelte";
+import SegmentedControl from "#lib/components/ui/SegmentedControl.svelte";
+import { ROUTES } from "#lib/constants/routes.constants.js";
+import { get, post } from "#lib/services/api.services.js";
 import {
 	fetchRecordingStatus,
 	requestRecordingAbort,
 	requestRecordingStart,
 	requestRecordingStop,
-} from "$lib/services/recording.services.js";
+} from "#lib/services/recording.services.js";
 import {
 	LOBBY_MODES,
 	loadLobbyMode,
 	saveLobbyMode,
 	switchLobbyMode,
-} from "$lib/utils/lobbyMode.utils.js";
+} from "#lib/utils/lobbyMode.utils.js";
 import {
 	isOnboardingDone,
 	ONBOARDING_KEYS,
 	runOnboardingTour,
-} from "$lib/utils/onboarding.utils.js";
-import { parseRematchParams } from "$lib/utils/rematch.utils.js";
+} from "#lib/utils/onboarding.utils.js";
+import { parseRematchParams } from "#lib/utils/rematch.utils.js";
+import { goto } from "$app/navigation";
+import { page } from "$app/state";
 
 const { t } = getTranslate();
 

@@ -1,20 +1,20 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
+import DesignPaletteIcon from "#lib/components/icons/DesignPaletteIcon.svelte";
+import LogoutIcon from "#lib/components/icons/LogoutIcon.svelte";
+import MessageIcon from "#lib/components/icons/MessageIcon.svelte";
+import PushBellIcon from "#lib/components/icons/PushBellIcon.svelte";
+import UserIcon from "#lib/components/icons/UserIcon.svelte";
+import DesignVariantSelector from "#lib/components/profile/DesignVariantSelector.svelte";
+import ProfileEditor from "#lib/components/profile/ProfileEditor.svelte";
+import PushNotificationSettings from "#lib/components/profile/PushNotificationSettings.svelte";
+import Button from "#lib/components/ui/Button.svelte";
+import FeedbackSheet from "#lib/components/ui/FeedbackSheet.svelte";
+import Section from "#lib/components/ui/Section.svelte";
+import { ROUTES } from "#lib/constants/routes.constants.js";
+import { logout } from "#lib/services/auth.services.js";
+import { user } from "#lib/stores/auth.stores.js";
 import { goto } from "$app/navigation";
-import DesignPaletteIcon from "$lib/components/icons/DesignPaletteIcon.svelte";
-import LogoutIcon from "$lib/components/icons/LogoutIcon.svelte";
-import MessageIcon from "$lib/components/icons/MessageIcon.svelte";
-import PushBellIcon from "$lib/components/icons/PushBellIcon.svelte";
-import UserIcon from "$lib/components/icons/UserIcon.svelte";
-import DesignVariantSelector from "$lib/components/profile/DesignVariantSelector.svelte";
-import ProfileEditor from "$lib/components/profile/ProfileEditor.svelte";
-import PushNotificationSettings from "$lib/components/profile/PushNotificationSettings.svelte";
-import Button from "$lib/components/ui/Button.svelte";
-import FeedbackSheet from "$lib/components/ui/FeedbackSheet.svelte";
-import Section from "$lib/components/ui/Section.svelte";
-import { ROUTES } from "$lib/constants/routes.constants.js";
-import { logout } from "$lib/services/auth.services.js";
-import { user } from "$lib/stores/auth.stores.js";
 
 const { t } = getTranslate();
 

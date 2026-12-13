@@ -10,11 +10,11 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("@tolgee/svelte", () => ({
 	getTranslate: () => ({ t: readable((key) => key) }),
 }));
-vi.mock("$lib/config/i18n.config.js", () => ({
+vi.mock("#lib/config/i18n.config.js", () => ({
 	tolgee: { getLanguage: () => "en", on: vi.fn() },
 }));
-vi.mock("$app/navigation", () => ({ goto: vi.fn(), replaceState: vi.fn() }));
-vi.mock("$lib/services/seasons.services.js", () => ({
+vi.mock("$app/navigation", () => ({ goto: vi.fn() }));
+vi.mock("#lib/services/seasons.services.js", () => ({
 	getLeagueSeasons: vi.fn().mockResolvedValue([]),
 	getSeasonRating: vi.fn().mockResolvedValue({
 		season: { id: "fc26", is_current: false },

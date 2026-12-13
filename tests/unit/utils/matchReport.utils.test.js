@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
 	ANALYSIS_GRACE_MINUTES,
 	isReportBlocked,
-} from "$lib/utils/matchReport.utils.js";
+} from "#lib/utils/matchReport.utils.js";
 
 const NOW = Date.parse("2026-08-20T18:00:00.000Z");
 const minutesAgo = (m) => new Date(NOW - m * 60_000).toISOString();

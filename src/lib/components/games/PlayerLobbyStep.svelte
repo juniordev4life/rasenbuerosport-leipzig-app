@@ -1,13 +1,13 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import LobbyAvatarStrip from "$lib/components/games/LobbyAvatarStrip.svelte";
-import RandomLineupPanel from "$lib/components/games/RandomLineupPanel.svelte";
-import { LOBBY_MODES } from "$lib/utils/lobbyMode.utils.js";
-import { sortPlayersByGamesPlayed } from "$lib/utils/lobbyPlayers.utils.js";
+import LobbyAvatarStrip from "#lib/components/games/LobbyAvatarStrip.svelte";
+import RandomLineupPanel from "#lib/components/games/RandomLineupPanel.svelte";
+import { LOBBY_MODES } from "#lib/utils/lobbyMode.utils.js";
+import { sortPlayersByGamesPlayed } from "#lib/utils/lobbyPlayers.utils.js";
 import {
 	LOBBY_MAX_PER_SIDE,
 	SIDE_GUEST_IDS,
-} from "$lib/utils/randomLineup.utils.js";
+} from "#lib/utils/randomLineup.utils.js";
 
 /**
  * Step 1 of the new-game wizard, in one of two modes (picked in the

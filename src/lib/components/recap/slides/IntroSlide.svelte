@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import PlayerAvatar from "$lib/components/ui/PlayerAvatar.svelte";
+import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
 import RecapCard from "../RecapCard.svelte";
 import RecapHeroNumber from "../RecapHeroNumber.svelte";
 import RecapSlide from "../RecapSlide.svelte";

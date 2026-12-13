@@ -1,6 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import { formatEloDelta } from "$lib/utils/matchEloSnapshot.utils.js";
+import { formatEloDelta } from "#lib/utils/matchEloSnapshot.utils.js";
 
 /**
  * A short list of recent matches, each row linking to the match: the

@@ -1,7 +1,7 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import ClockIcon from "$lib/components/icons/ClockIcon.svelte";
-import TargetIcon from "$lib/components/icons/TargetIcon.svelte";
+import ClockIcon from "#lib/components/icons/ClockIcon.svelte";
+import TargetIcon from "#lib/components/icons/TargetIcon.svelte";
 import ProgressDonut from "./ProgressDonut.svelte";
 
 /**

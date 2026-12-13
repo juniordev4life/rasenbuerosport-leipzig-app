@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const { get } = vi.hoisted(() => ({ get: vi.fn() }));
 
-vi.mock("$lib/services/api.services.js", () => ({ get }));
+vi.mock("#lib/services/api.services.js", () => ({ get }));
 
 import {
 	getAllTeams,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sortPlayersByGamesPlayed } from "$lib/utils/lobbyPlayers.utils.js";
+import { sortPlayersByGamesPlayed } from "#lib/utils/lobbyPlayers.utils.js";
 
 const ids = (players) => players.map((p) => p.id);
 

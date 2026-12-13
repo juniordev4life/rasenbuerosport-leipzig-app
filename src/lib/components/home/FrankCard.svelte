@@ -1,7 +1,7 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import ReporterBioModal from "$lib/components/games/ReporterBioModal.svelte";
-import { getReporter } from "$lib/constants/reporters.constants.js";
+import ReporterBioModal from "#lib/components/games/ReporterBioModal.svelte";
+import { getReporter } from "#lib/constants/reporters.constants.js";
 
 /**
  * Frank's take on the signed-in player's week: a verdict picked from the

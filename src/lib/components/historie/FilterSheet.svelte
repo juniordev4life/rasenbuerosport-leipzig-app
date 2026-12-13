@@ -1,6 +1,6 @@
 <script>
-import CheckIcon from "$lib/components/icons/CheckIcon.svelte";
-import Sheet from "$lib/components/ui/Sheet.svelte";
+import CheckIcon from "#lib/components/icons/CheckIcon.svelte";
+import Sheet from "#lib/components/ui/Sheet.svelte";
 
 /**
  * Picker for one Historie filter (Wer / Zeitraum / Ergebnis) on the

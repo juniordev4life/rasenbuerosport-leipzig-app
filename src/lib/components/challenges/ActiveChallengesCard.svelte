@@ -1,9 +1,9 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import FootballIcon from "$lib/components/icons/FootballIcon.svelte";
-import TrophyIcon from "$lib/components/icons/TrophyIcon.svelte";
-import { tolgee } from "$lib/config/i18n.config.js";
-import { fetchActiveChallenges } from "$lib/services/challenges.services.js";
+import FootballIcon from "#lib/components/icons/FootballIcon.svelte";
+import TrophyIcon from "#lib/components/icons/TrophyIcon.svelte";
+import { tolgee } from "#lib/config/i18n.config.js";
+import { fetchActiveChallenges } from "#lib/services/challenges.services.js";
 
 /**
  * Home card for the active weekly challenges: a summary line ("X von Y

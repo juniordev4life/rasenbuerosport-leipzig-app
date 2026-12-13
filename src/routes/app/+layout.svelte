@@ -1,17 +1,17 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import { browser } from "$app/environment";
+import BottomNav from "#lib/components/layout/BottomNav.svelte";
+import Header from "#lib/components/layout/Header.svelte";
+import Sidebar from "#lib/components/layout/Sidebar.svelte";
+import Topbar from "#lib/components/layout/Topbar.svelte";
+import PushSoftPrompt from "#lib/components/profile/PushSoftPrompt.svelte";
+import SeasonRecapLauncher from "#lib/components/recap/SeasonRecapLauncher.svelte";
+import { ROUTES } from "#lib/constants/routes.constants.js";
+import { get } from "#lib/services/api.services.js";
+import { logout } from "#lib/services/auth.services.js";
+import { browser } from "$app/env";
 import { goto } from "$app/navigation";
 import { page } from "$app/state";
-import BottomNav from "$lib/components/layout/BottomNav.svelte";
-import Header from "$lib/components/layout/Header.svelte";
-import Sidebar from "$lib/components/layout/Sidebar.svelte";
-import Topbar from "$lib/components/layout/Topbar.svelte";
-import PushSoftPrompt from "$lib/components/profile/PushSoftPrompt.svelte";
-import SeasonRecapLauncher from "$lib/components/recap/SeasonRecapLauncher.svelte";
-import { ROUTES } from "$lib/constants/routes.constants.js";
-import { get } from "$lib/services/api.services.js";
-import { logout } from "$lib/services/auth.services.js";
 
 let { children } = $props();
 

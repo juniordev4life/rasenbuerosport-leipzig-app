@@ -1,12 +1,12 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import BarChartIcon from "$lib/components/icons/BarChartIcon.svelte";
-import Section from "$lib/components/ui/Section.svelte";
+import BarChartIcon from "#lib/components/icons/BarChartIcon.svelte";
+import Section from "#lib/components/ui/Section.svelte";
 import {
 	formatStatValue,
 	getTopDetailStats,
 	statWinner,
-} from "$lib/utils/matchKpis.utils.js";
+} from "#lib/utils/matchKpis.utils.js";
 
 /**
  * "Detail-Statistiken": the Top N detail stats as a three-column table —

@@ -2,7 +2,7 @@
 import {
 	avatarColorClass,
 	avatarInitials,
-} from "$lib/utils/avatarColor.utils.js";
+} from "#lib/utils/avatarColor.utils.js";
 
 /**
  * A player's picture, or their initials on a per-player colour when there

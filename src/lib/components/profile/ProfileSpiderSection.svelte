@@ -1,9 +1,9 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import SpiderChart from "$lib/components/charts/SpiderChart.svelte";
-import TargetIcon from "$lib/components/icons/TargetIcon.svelte";
-import Section from "$lib/components/ui/Section.svelte";
-import { generatePlayerTags } from "$lib/utils/profileTags.utils.js";
+import SpiderChart from "#lib/components/charts/SpiderChart.svelte";
+import TargetIcon from "#lib/components/icons/TargetIcon.svelte";
+import Section from "#lib/components/ui/Section.svelte";
+import { generatePlayerTags } from "#lib/utils/profileTags.utils.js";
 import TagsList from "./TagsList.svelte";
 
 /**

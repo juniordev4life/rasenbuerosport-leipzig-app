@@ -4,7 +4,7 @@
  * the sides). The last choice is remembered per device.
  */
 
-import { toPoolIds } from "$lib/utils/randomLineup.utils.js";
+import { toPoolIds } from "#lib/utils/randomLineup.utils.js";
 
 export const LOBBY_MODES = Object.freeze({
 	MANUAL: "manual",

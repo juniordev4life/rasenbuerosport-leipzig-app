@@ -4,7 +4,7 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { formatAwardValue } from "$lib/constants/seasonAwards.constants.js";
+import { formatAwardValue } from "#lib/constants/seasonAwards.constants.js";
 
 describe("formatAwardValue", () => {
 	it.each([
