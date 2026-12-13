@@ -891,6 +891,45 @@
 			"page_title": "Ergebnis eintragen",
 			"page_subtitle": "Trag das Endergebnis und Highlights ein"
 		},
+		"odds": {
+			"title": "Siegchance",
+			"source": "aus dem ELO",
+			"bar_label": "Siegchance: Heim {home} Prozent, Auswärts {away} Prozent",
+			"underdog_one": "{names} ist Außenseiter.",
+			"underdog_many": "{names} sind Außenseiter.",
+			"balanced": "Ausgeglichenes Spiel. Kein Außenseiter, also kein Joker."
+		},
+		"joker": {
+			"title": "Joker für den Außenseiter",
+			"subtitle": "{names} · {percent} % Siegchance",
+			"explain": "Gewinnt ihr, gibt es doppeltes ELO. Verliert ihr, verliert ihr doppelt. Das gilt für beide Teams.",
+			"preview_win": "Sieg",
+			"preview_loss": "Niederlage (1 Tor)",
+			"preview_instead": "statt {value}",
+			"remaining": "noch {left} von {max} diese Woche",
+			"draw": "Joker ziehen",
+			"who_title": "Wer zieht den Joker?",
+			"who_hint": "Er wird bei dieser Person abgezogen. Die andere bestätigt danach.",
+			"who_option": "{name} · noch {left}",
+			"who_option_none": "{name} · keiner mehr",
+			"confirm_title": "{name}, bist du dabei?",
+			"confirm_hint": "{drawer} zieht den Joker. Für dich zählt das Spiel auch doppelt.",
+			"confirm_yes": "Bin dabei",
+			"confirm_no": "Lieber nicht",
+			"drawn_title": "Joker gezogen",
+			"drawn_text_one": "{names} fordert {opponents} heraus. Das Spiel zählt doppelt.",
+			"drawn_text_many": "{names} fordern {opponents} heraus. Das Spiel zählt doppelt.",
+			"drawn_stats": "Sieg {win} · Niederlage ab {loss}",
+			"drawn_left": "{name}: {left, plural, =0 {kein Joker} one {# Joker} other {# Joker}} diese Woche übrig.",
+			"undo": "Zurücknehmen (bis zum Anpfiff)",
+			"used_up_title": "Joker diese Woche aufgebraucht",
+			"used_up_hint": "{names}: keine Joker mehr. Montag gibt es neue.",
+			"kickoff": "Anpfiff · Joker-Spiel ×2",
+			"badge": "Joker-Spiel ×2",
+			"marker": "×2 Joker",
+			"sheet_title": "Joker vor dem Anpfiff",
+			"refused": "Der Joker konnte nicht gewertet werden. Das Spiel wurde ohne Joker gespeichert."
+		},
 		"banner": {
 			"step_1": "1 · Mannschaftswahl",
 			"step_2": "2 · Anpfiff bereit",
@@ -969,7 +1008,9 @@
 				"tip_2_title": "Würfeln, Anpassen, Manuell",
 				"tip_2_body": "„Würfeln\" rollt ein neues Paar im gleichen Bereich, „Anpassen\" öffnet die Sterne-Range, „Manuell\" lässt dich beide Team-Namen frei eintippen.",
 				"tip_3_title": "Anpfiff",
-				"tip_3_body": "Mit dem großen roten Button startet das Live-Tracking — dort werden Tore, Karten und Elfmeter direkt auf dem Spielfeld erfasst."
+				"tip_3_body": "Mit dem großen roten Button startet das Live-Tracking — dort werden Tore, Karten und Elfmeter direkt auf dem Spielfeld erfasst.",
+				"tip_4_title": "Joker für den Außenseiter",
+				"tip_4_body": "Hat eine Seite höchstens 40 % Siegchance, kann sie einen Joker ziehen: Das Spiel zählt dann für beide Teams doppelt. Pro Person gibt es 2 Joker pro Woche, bis zum Anpfiff lässt sich der Joker zurücknehmen."
 			},
 			"live": {
 				"tip_1_title": "Dein Spielfeld",

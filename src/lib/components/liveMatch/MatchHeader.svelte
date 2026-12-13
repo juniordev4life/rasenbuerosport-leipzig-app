@@ -1,5 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
+import JokerIcon from "#lib/components/icons/JokerIcon.svelte";
 import TeamLogo from "#lib/components/ui/TeamLogo.svelte";
 
 /**
@@ -11,6 +12,7 @@ import TeamLogo from "#lib/components/ui/TeamLogo.svelte";
  *
  * `badge` replaces the default "LIVE" chip; `subtitle` adds a line
  * under the score (the shootout shows the score after extra time).
+ * `jokerGame` adds the gold "Joker-Spiel ×2" badge next to the chip.
  *
  * @type {{
  *   homeTeam: { name: string, logo_url?: string|null }|null,
@@ -19,6 +21,7 @@ import TeamLogo from "#lib/components/ui/TeamLogo.svelte";
  *   scoreAway: number,
  *   badge?: import('svelte').Snippet,
  *   subtitle?: string,
+ *   jokerGame?: boolean,
  * }}
  */
 let {
@@ -28,6 +31,7 @@ let {
 	scoreAway,
 	badge,
 	subtitle = "",
+	jokerGame = false,
 } = $props();
 
 const { t } = getTranslate();
@@ -50,6 +54,12 @@ const { t } = getTranslate();
 			<span class="chip live-chip">
 				<span class="live-dot" aria-hidden="true"></span>
 				{$t("live_match.live_pill")}
+			</span>
+		{/if}
+		{#if jokerGame}
+			<span class="chip chip-gold joker-chip">
+				<JokerIcon size={14} strokeWidth={2.4} />
+				{$t("new_game.joker.badge")}
 			</span>
 		{/if}
 	</div>
@@ -85,7 +95,17 @@ const { t } = getTranslate();
 
 .badge-row {
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: center;
+	gap: 8px;
+}
+
+.joker-chip {
+	gap: 6px;
+	padding: 3px 10px;
+	font-family: var(--font-cond);
+	font-size: 13px;
+	letter-spacing: 0.03em;
 }
 
 .live-chip {

@@ -1,5 +1,7 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
+import JokerCard from "#lib/components/games/JokerCard.svelte";
+import WinChanceBar from "#lib/components/games/WinChanceBar.svelte";
 import OvrBadge from "#lib/components/ui/OvrBadge.svelte";
 import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
 import Sheet from "#lib/components/ui/Sheet.svelte";
@@ -23,12 +25,18 @@ import TeamAutocomplete from "./TeamAutocomplete.svelte";
  * from `lg`). Design B: the teams stand on a small chalked pitch with
  * the "VS" badge on the halfway line.
  *
+ * Below the teams: the win chance bar and, when a side is the clear
+ * underdog, the joker card (`odds` comes from the wizard and is null for
+ * unrated lineups or while the API cannot be reached, which hides both).
+ *
  * @type {{
  *   homePlayers: string[],
  *   awayPlayers: string[],
  *   allPlayers: Array<{ id: string, username: string, avatar_url?: string|null }>,
  *   homeTeam: string,
  *   awayTeam: string,
+ *   odds?: object|null,
+ *   joker?: { side: "home"|"away", playerId: string }|null,
  *   onAnpfiff: () => void,
  *   onBack: () => void,
  * }}
@@ -39,6 +47,8 @@ let {
 	allPlayers = [],
 	homeTeam = $bindable(""),
 	awayTeam = $bindable(""),
+	odds = null,
+	joker = $bindable(null),
 	onAnpfiff,
 	onBack,
 } = $props();
@@ -192,6 +202,13 @@ function getPlayer(id) {
 	);
 }
 
+/** @param {string[]} ids */
+function realNames(ids) {
+	return ids
+		.filter((id) => !id.startsWith(GUEST_ID))
+		.map((id) => getPlayer(id).username);
+}
+
 /** "vs." → "vs": the badge sets it in capitals without the dot. */
 const versus = $derived($t("new_game.random_vs").replace(/\.$/, ""));
 </script>
@@ -254,6 +271,11 @@ const versus = $derived($t("new_game.random_vs").replace(/\.$/, ""));
 		{@render teamBlock(awayTeamData, awayTeam, awayPlayers, "away")}
 	</div>
 
+	{#if odds}
+		<WinChanceBar {odds} homeNames={realNames(homePlayers)} awayNames={realNames(awayPlayers)} />
+		<JokerCard {odds} {homePlayers} {awayPlayers} {allPlayers} bind:joker />
+	{/if}
+
 	{#if pairInfo}
 		<p class="gen-info">
 			<span class="gen-dot" aria-hidden="true"></span>
@@ -274,7 +296,7 @@ const versus = $derived($t("new_game.random_vs").replace(/\.$/, ""));
 				<path d="M3 13a6 6 0 1 0 12 0 6 6 0 0 0-1-3.3L21 7V4h-9.5A6 6 0 0 0 3 13z" />
 				<circle cx="9" cy="13" r="2" />
 			</svg>
-			<span>{$t("new_game.poster.anpfiff_cta")}</span>
+			<span>{joker ? $t("new_game.joker.kickoff") : $t("new_game.poster.anpfiff_cta")}</span>
 		</button>
 
 		<div class="actions" data-onboarding="poster-actions">

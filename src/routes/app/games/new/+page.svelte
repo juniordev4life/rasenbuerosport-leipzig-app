@@ -1,21 +1,24 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
-import { tick } from "svelte";
+import { tick, untrack } from "svelte";
 import { fade } from "svelte/transition";
 import MatchPosterStep from "#lib/components/games/MatchPosterStep.svelte";
 import PlayerLobbyStep from "#lib/components/games/PlayerLobbyStep.svelte";
+import RematchJokerSheet from "#lib/components/games/RematchJokerSheet.svelte";
 import LiveMatchStep from "#lib/components/liveMatch/LiveMatchStep.svelte";
 import PenaltyStep from "#lib/components/penaltyShootout/PenaltyStep.svelte";
 import ConfirmDialog from "#lib/components/ui/ConfirmDialog.svelte";
 import SegmentedControl from "#lib/components/ui/SegmentedControl.svelte";
 import { ROUTES } from "#lib/constants/routes.constants.js";
-import { get, post } from "#lib/services/api.services.js";
+import { get } from "#lib/services/api.services.js";
+import { loadOdds, saveGameWithJoker } from "#lib/services/odds.services.js";
 import {
 	fetchRecordingStatus,
 	requestRecordingAbort,
 	requestRecordingStart,
 	requestRecordingStop,
 } from "#lib/services/recording.services.js";
+import { jokerOffer } from "#lib/utils/joker.utils.js";
 import {
 	LOBBY_MODES,
 	loadLobbyMode,
@@ -55,6 +58,15 @@ let homeTeam = $state("");
 let awayTeam = $state("");
 
 let saving = $state(false);
+
+// Win chance of the current lineup (poster step, rematch decision) and the
+// underdog joker drawn on it: `{ side, playerId }` or null. The joker is
+// cleared whenever the lineup changes or the user goes back to the lobby,
+// can be undone on the poster, and is locked once the live step starts.
+let odds = $state(null);
+let joker = $state(null);
+// Rematch only: the live step waits until the joker decision is made.
+let rematchPending = $state(false);
 
 // Office capture: provisional recording id, generated once on kickoff.
 // The real game id only exists after saving (see saveGame). Plain lets —
@@ -112,9 +124,46 @@ $effect(() => {
 		homeTeam = rematch.homeTeam;
 		awayTeam = rematch.awayTeam;
 		step = 3;
+		rematchPending = true;
 	}
 	loadData();
 });
+
+const lineupKey = $derived(`${homePlayers.join(",")}|${awayPlayers.join(",")}`);
+
+// A different lineup means different odds and different joker holders.
+$effect(() => {
+	void lineupKey;
+	untrack(() => {
+		joker = null;
+	});
+});
+
+// Poster step: (re)request the odds for the lineup. The cleanup drops the
+// answer of a request the lineup has outrun; a failure leaves `odds` null.
+$effect(() => {
+	if (step !== 2) return;
+	odds = null;
+	return loadOdds(homePlayers, awayPlayers, (o) => (odds = o));
+});
+
+// Rematch path: ask for the odds once; the sheet below shows only when the
+// lineup is joker-eligible, otherwise the match starts as before.
+$effect(() => {
+	if (!rematchPending) return;
+	odds = null;
+	return loadOdds(homePlayers, awayPlayers, (o) => {
+		odds = o;
+		const offer = jokerOffer(o, homePlayers, awayPlayers);
+		if (!offer || offer.usedUp) rematchPending = false;
+	});
+});
+
+const showRematchSheet = $derived(
+	rematchPending &&
+		odds != null &&
+		jokerOffer(odds, homePlayers, awayPlayers) != null,
+);
 
 async function loadData() {
 	try {
@@ -166,6 +215,8 @@ function goToStep(n) {
 }
 
 function goBack() {
+	// Back to the lobby: the lineup may change, so the joker goes.
+	if (step === 2) joker = null;
 	step = Math.max(1, step - 1);
 }
 
@@ -265,7 +316,7 @@ function playWithoutRecording() {
 // Kickoff trigger: fires on every path into the live step — "Anpfiff"
 // from the poster, the rematch shortcut, and the penalty-abort return.
 $effect(() => {
-	if (step === 3) ensureRecordingStarted();
+	if (step === 3 && !rematchPending) ensureRecordingStarted();
 });
 
 // Abandon cleanup: the user left /games/new without saving (back to
@@ -448,25 +499,28 @@ async function saveGame({
 				})),
 		];
 
-		const res = await post("/v1/games", {
-			mode,
-			score_home: scoreHome,
-			score_away: scoreAway,
-			players,
-			score_timeline: scoreTimeline.length > 0 ? scoreTimeline : undefined,
-			result_type: effectiveResultType,
-			...(penaltyShootout && { penalty_shootout: penaltyShootout }),
-			...(recordingId && { recording_id: recordingId }),
-			// Zero-tracking: nobody tapped, but a recording ran — save as
-			// PENDING (0:0, no ELO). The capture pipeline extracts the real
-			// timeline from the recording and finalizes the game.
-			...(recordingId && scoreTimeline.length === 0 && { pending: true }),
-			// Both poster-step teams travel with the game — the only carrier
-			// for sides without players (CPU opponents), where
-			// game_players.team_name does not exist.
-			...(homeTeam && { home_team_name: homeTeam }),
-			...(awayTeam && { away_team_name: awayTeam }),
-		});
+		const { res, jokerDropped } = await saveGameWithJoker(
+			{
+				mode,
+				score_home: scoreHome,
+				score_away: scoreAway,
+				players,
+				score_timeline: scoreTimeline.length > 0 ? scoreTimeline : undefined,
+				result_type: effectiveResultType,
+				...(penaltyShootout && { penalty_shootout: penaltyShootout }),
+				...(recordingId && { recording_id: recordingId }),
+				// Zero-tracking: nobody tapped, but a recording ran — save as
+				// PENDING (0:0, no ELO). The capture pipeline extracts the real
+				// timeline from the recording and finalizes the game.
+				...(recordingId && scoreTimeline.length === 0 && { pending: true }),
+				// Both poster-step teams travel with the game — the only carrier
+				// for sides without players (CPU opponents), where
+				// game_players.team_name does not exist.
+				...(homeTeam && { home_team_name: homeTeam }),
+				...(awayTeam && { away_team_name: awayTeam }),
+			},
+			joker,
+		);
 
 		const gameId = res.data?.id;
 
@@ -480,7 +534,8 @@ async function saveGame({
 		}
 
 		if (gameId) {
-			goto(`/app/games/${gameId}`);
+			// The detail page tells the user the joker did not count.
+			goto(`/app/games/${gameId}${jokerDropped ? "?joker=refused" : ""}`);
 		} else {
 			goto(ROUTES.DASHBOARD);
 		}
@@ -510,7 +565,7 @@ const ONBOARDING_BY_STEP = {
 const triggeredTours = new Set();
 
 $effect(() => {
-	if (loading) return;
+	if (loading || rematchPending) return;
 	const key = ONBOARDING_BY_STEP[step];
 	if (!key || triggeredTours.has(key) || isOnboardingDone(key)) return;
 	triggeredTours.add(key);
@@ -642,7 +697,7 @@ async function replayTourForCurrentStep() {
 	{/if}
 
 	<div class="wizard-body">
-		{#if loading}
+		{#if loading || rematchPending}
 			<div class="flex justify-center py-10">
 				<span class="spinner" role="status" aria-label={$t("common.loading")}></span>
 			</div>
@@ -664,6 +719,8 @@ async function replayTourForCurrentStep() {
 				{allPlayers}
 				bind:homeTeam
 				bind:awayTeam
+				{odds}
+				bind:joker
 				onAnpfiff={() => goToStep(3)}
 				onBack={goBack}
 			/>
@@ -674,6 +731,7 @@ async function replayTourForCurrentStep() {
 				{allPlayers}
 				{homeTeam}
 				{awayTeam}
+				jokerGame={joker != null}
 				ending={saving}
 				onEndMatch={saveGame}
 				onStartPenaltyShootout={handleStartPenaltyShootout}
@@ -712,6 +770,18 @@ async function replayTourForCurrentStep() {
 				</button>
 			</div>
 		</div>
+	{/if}
+
+	{#if showRematchSheet}
+		<RematchJokerSheet
+			{odds}
+			{homePlayers}
+			{awayPlayers}
+			{allPlayers}
+			bind:joker
+			onAnpfiff={() => (rematchPending = false)}
+			onCancel={cancel}
+		/>
 	{/if}
 
 	<ConfirmDialog

@@ -20,7 +20,9 @@ export const ONBOARDING_KEYS = Object.freeze({
 	// v2: the lobby got its "Selbst wählen / Zufall" switch, so returning
 	// users see the tour (with the new first tip) once more.
 	NEW_GAME_LOBBY: "new-game-lobby:v2",
-	NEW_GAME_POSTER: "new-game-poster:v1",
+	// v2: the poster got the win chance and the underdog joker, so returning
+	// users see the tour (with the new joker tip) once more.
+	NEW_GAME_POSTER: "new-game-poster:v2",
 	NEW_GAME_LIVE: "new-game-live:v1",
 	DASHBOARD: "dashboard:v1",
 	PROFILE: "profile:v1",
@@ -135,6 +137,9 @@ const TOUR_DEFINITIONS = {
 				tip: 2,
 				position: "top",
 			},
+			// The joker card only exists for a clear underdog (and once the
+			// odds arrived), so this tip floats instead of pointing at it.
+			{ selector: null, tip: 4 },
 			{
 				selector: '[data-onboarding="poster-anpfiff"]',
 				tip: 3,
