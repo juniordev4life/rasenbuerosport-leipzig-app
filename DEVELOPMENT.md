@@ -10,7 +10,7 @@ The recommended local DB setup is a **Docker Postgres 16 seeded from a PROD snap
 
 | Tool | Version | Install |
 |------|---------|---------|
-| **Node.js** | >= 24.0.0 | [nodejs.org](https://nodejs.org/) |
+| **Node.js** | >= 26.0.0 | [nodejs.org](https://nodejs.org/) |
 | **gcloud CLI** | latest | [cloud.google.com/sdk](https://cloud.google.com/sdk/docs/install) |
 | **Cloud SQL Auth Proxy** | latest | [cloud.google.com/sql/docs/postgres/connect-auth-proxy](https://cloud.google.com/sql/docs/postgres/connect-auth-proxy) |
 | **Docker Desktop** | latest | [docker.com](https://www.docker.com/products/docker-desktop/) |
