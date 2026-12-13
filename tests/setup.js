@@ -34,6 +34,29 @@ if (!window.matchMedia) {
 	});
 }
 
+// Node 25+ ships its own `localStorage` global, which is undefined without
+// `--localstorage-file` and shadows jsdom's. Swap in an in-memory Storage
+// so code reading `window.localStorage` behaves as in the browser.
+if (!window.localStorage) {
+	const entries = new Map();
+	const storage = {
+		get length() {
+			return entries.size;
+		},
+		key: (index) => [...entries.keys()][index] ?? null,
+		getItem: (key) => (entries.has(key) ? entries.get(key) : null),
+		setItem: (key, value) => entries.set(String(key), String(value)),
+		removeItem: (key) => entries.delete(key),
+		clear: () => entries.clear(),
+	};
+	for (const target of [window, globalThis]) {
+		Object.defineProperty(target, "localStorage", {
+			value: storage,
+			configurable: true,
+		});
+	}
+}
+
 // ResizeObserver is used by chart components.
 if (!window.ResizeObserver) {
 	window.ResizeObserver = class {
