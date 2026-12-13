@@ -20,6 +20,12 @@ import { defineConfig } from "vitest/config";
  * test runs so `@testing-library/svelte`'s `mount(...)` resolves the
  * client-side build of Svelte 5 instead of the server build (which would
  * throw `lifecycle_function_unavailable`).
+ *
+ * Vitest gets its own Kit `outDir`. Kit writes the env modules to
+ * `<outDir>/generated/dev/env` in dev and in test runs alike, and the dev
+ * server serves them from there. Sharing `.svelte-kit` let a test run replace
+ * the real `.env` values of a running dev server with the dummies from
+ * `.env.test`, which broke sign-in with `auth/api-key-not-valid`.
  */
 export default defineConfig({
 	plugins: [
@@ -29,6 +35,7 @@ export default defineConfig({
 			// Kit 3 polls `_app/version.json` hourly by default; nothing reads
 			// `updated`, so keep the Kit 2 behaviour (no polling).
 			version: { pollInterval: 0 },
+			outDir: process.env.VITEST ? ".svelte-kit-vitest" : ".svelte-kit",
 		}),
 		svelteTesting(),
 	],
@@ -37,7 +44,13 @@ export default defineConfig({
 		globals: false,
 		setupFiles: ["./tests/setup.js"],
 		include: ["tests/unit/**/*.test.js", "src/**/*.test.js"],
-		exclude: ["tests/e2e/**", "node_modules/**", "build/**", ".svelte-kit/**"],
+		exclude: [
+			"tests/e2e/**",
+			"node_modules/**",
+			"build/**",
+			".svelte-kit/**",
+			".svelte-kit-vitest/**",
+		],
 		coverage: {
 			provider: "v8",
 			reporter: ["text", "html", "lcov"],
