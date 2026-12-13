@@ -263,7 +263,9 @@ Vitest runs the unit and component tests, Playwright the end-to-end tests. Vites
 
 ### Storage rules tests
 
-`tests/rules/storage.rules.test.js` checks `storage.rules` in the Firebase Storage emulator with `@firebase/rules-unit-testing`. `npm run test:rules` wraps `tests/rules/vitest.config.js` (Node environment) in `npx firebase-tools emulators:exec` for the `demo-rasenbuerosport` project, so it never touches real Firebase resources. The emulator needs Java 21+ and downloads its rules runtime on the first run. On Java 24+ the runtime prints a `sun.misc.Unsafe` deprecation warning that firebase-tools labels "Unexpected rules runtime error"; it is harmless. CI does not run these tests, so run them whenever `storage.rules`, `upload.constants.js` or an upload in `ProfileEditor.svelte`, `MatchReporterAwaitingCard.svelte` or `image.utils.js` changes. The size boundary cases import `AVATAR_MAX_BYTES` and `MATCH_STATS_MAX_BYTES`, so a client limit that drifts from the rules fails the suite. `@firebase/rules-unit-testing` 6.x peers on `firebase` 13; bump both in the same PR on the next `firebase` major, or `npm install` fails with `ERESOLVE`. On Node 26 the `npx firebase-tools` step fails with `EBADENGINE` (its `superstatic` dependency declares Node 20, 22 or 24, and `.npmrc` sets `engine-strict`); run `npm_config_engine_strict=false npm run test:rules` until firebase-tools supports Node 26.
+`tests/rules/storage.rules.test.js` checks `storage.rules` in the Firebase Storage emulator with `@firebase/rules-unit-testing`. `npm run test:rules` wraps `tests/rules/vitest.config.js` (Node environment) in `npx firebase-tools emulators:exec` for the `demo-rasenbuerosport` project, so it never touches real Firebase resources. The emulator needs Java 21+ and downloads its rules runtime on the first run. On Java 24+ the runtime prints a `sun.misc.Unsafe` deprecation warning that firebase-tools labels "Unexpected rules runtime error"; it is harmless. CI does not run these tests, so run them whenever `storage.rules`, `upload.constants.js` or an upload in `ProfileEditor.svelte`, `MatchReporterAwaitingCard.svelte` or `image.utils.js` changes. The size boundary cases import `AVATAR_MAX_BYTES` and `MATCH_STATS_MAX_BYTES`, so a client limit that drifts from the rules fails the suite. `@firebase/rules-unit-testing` 6.x peers on `firebase` 13; bump both in the same PR on the next `firebase` major, or `npm install` fails with `ERESOLVE`.
+
+Every `npx firebase-tools` call (`test:rules`, `deploy`, the commands in these docs) passes `--engine-strict=false`. `.npmrc` sets `engine-strict=true`, and firebase-tools 15 still depends on `superstatic` 10, which declares Node 20, 22 or 24 only, so on Node 26 npx stops with `EBADENGINE` before running anything. The flag only applies to that npx install and turns the error into a warning; `npm ci` stays strict. Drop it once firebase-tools moves to `superstatic` 12 (Node 26 support).
 
 ### File paths in tests
 
@@ -339,7 +341,7 @@ npm run deploy     # build + firebase deploy --only hosting
 
 ```bash
 npm run test:rules
-npx firebase-tools deploy --only storage --project rasenbuerosport-leipzig-9d54f
+npx --engine-strict=false firebase-tools deploy --only storage --project rasenbuerosport-leipzig-9d54f
 ```
 
 Always pass `--project`: `.firebaserc` only holds a placeholder. The Firebase CLI must be signed in with an account that has access to the project.
