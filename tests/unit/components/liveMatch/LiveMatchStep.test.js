@@ -42,13 +42,14 @@ const TOUR_ACTIONS = [
 	"confirm",
 ];
 
-function renderStep({ homePlayers, awayPlayers }) {
+function renderStep({ homePlayers, awayPlayers, jokerGame = false }) {
 	return render(LiveMatchStep, {
 		homePlayers,
 		awayPlayers,
 		allPlayers: ALL_PLAYERS,
 		homeTeam: "",
 		awayTeam: "",
+		jokerGame,
 		onEndMatch: vi.fn(),
 		onBack: vi.fn(),
 	});
@@ -111,5 +112,23 @@ describe("LiveMatchStep onboarding demo", () => {
 		// Assert
 		expect(queryMinuteField()).toBeInTheDocument();
 		expect(screen.getByText("live_match.role.assister")).toBeInTheDocument();
+	});
+});
+
+describe("LiveMatchStep joker badge", () => {
+	it("shows the joker game badge only for a joker game", () => {
+		// Arrange + Act
+		const { unmount } = renderStep({
+			homePlayers: ["anna"],
+			awayPlayers: ["ben"],
+			jokerGame: true,
+		});
+
+		// Assert
+		expect(screen.getByText("new_game.joker.badge")).toBeInTheDocument();
+		unmount();
+
+		renderStep({ homePlayers: ["anna"], awayPlayers: ["ben"] });
+		expect(screen.queryByText("new_game.joker.badge")).not.toBeInTheDocument();
 	});
 });

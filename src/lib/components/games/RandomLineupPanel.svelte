@@ -1,7 +1,9 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
 import LobbyAvatarStrip from "#lib/components/games/LobbyAvatarStrip.svelte";
+import WinChanceBar from "#lib/components/games/WinChanceBar.svelte";
 import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
+import { loadOdds } from "#lib/services/odds.services.js";
 import {
 	drawRandomSides,
 	LOBBY_MAX_PARTICIPANTS,
@@ -107,6 +109,15 @@ function sideMember(id) {
 	};
 }
 
+/** Win chance of the drawn sides (null: unrated, loading or API down). */
+let odds = $state(null);
+
+$effect(() => {
+	odds = null;
+	if (!hasResult || drawing) return;
+	return loadOdds(homePlayers, awayPlayers, (o) => (odds = o));
+});
+
 const homeMembers = $derived(homePlayers.map(sideMember));
 const awayMembers = $derived(awayPlayers.map(sideMember));
 const announcement = $derived(
@@ -210,6 +221,16 @@ function backToPool() {
 				<span class="versus" aria-hidden="true">{$t("new_game.random_vs")}</span>
 				{@render side("away", awayMembers)}
 			</div>
+
+			{#if odds}
+				<div class="odds-wrap">
+					<WinChanceBar
+						{odds}
+						homeNames={homeMembers.filter((m) => !m.guest).map((m) => m.name)}
+						awayNames={awayMembers.filter((m) => !m.guest).map((m) => m.name)}
+					/>
+				</div>
+			{/if}
 
 			<div class="result-actions">
 				<button type="button" onclick={draw} class="btn btn-secondary">
@@ -474,6 +495,16 @@ function backToPool() {
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 10px;
 	padding: 0 14px;
+}
+
+/* The bar is a card of its own; inside the result card it becomes a tile. */
+.odds-wrap {
+	padding: 0 14px;
+}
+
+.odds-wrap :global(.odds) {
+	background: var(--color-sunken);
+	box-shadow: none;
 }
 
 .adjust {

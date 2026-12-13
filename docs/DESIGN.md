@@ -144,6 +144,9 @@ Use this to translate a hex value from the design canvas.
 | `ui/ConfirmDialog.svelte`, `ui/InfoTip.svelte` | Confirm/alert dialog; "?" explainer |
 | `ui/OvrBadge.svelte`, `ui/StarRating.svelte`, `ui/TeamLogo.svelte` | Team strength, stars, crest |
 | `historie/RecentMatchesList.svelte` | Short lists of recent matches (dashboard, duo page): result marker, score, ELO change, each row linking to the match |
+| `games/WinChanceBar.svelte` | The win chance of a rated lineup: both percentages as text, a split bar as `role="img"` with a spoken label, and a line naming the underdog. Poster step and the result of the random draw. Hide it (render nothing) when the odds are missing |
+| `games/JokerCard.svelte` | The underdog joker on the poster: offer with ELO preview and each player's remaining jokers, draw flow (partner confirms), drawn banner with undo, grey used-up card. Gold (`gold`, `gold-soft`, `on-gold`) marks everything joker; the card sits in an `aria-live="polite"` region |
+| `games/RematchJokerSheet.svelte` | The same bar and card in a `Sheet` for the rematch path, which skips the poster |
 | `icons/*` | Line icons (`currentColor`); `FootballIcon` is the two-tone ball |
 | `layout/PitchBackground.svelte` | B's pitch (fixed layer behind everything) |
 

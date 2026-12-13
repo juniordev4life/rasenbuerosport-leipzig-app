@@ -185,6 +185,9 @@ const markerLabel = $derived.by(() => {
 			<span class="mode">{game.mode ?? "—"}</span>
 			<span class="time">{time}</span>
 		</span>
+		{#if game.joker_side && !analyzing}
+			<span class="chip chip-gold tag">{$t("new_game.joker.marker")}</span>
+		{/if}
 		{#if analyzing}
 			<span class="chip chip-gold tag">
 				<span class="pulse" aria-hidden="true"></span>

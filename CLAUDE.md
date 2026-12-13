@@ -224,7 +224,7 @@ src/
       penaltyShootout/  playerProfile/  profile/  recap/  season/
       stats/  trophies/  ui/  wrapped/
     services/                 # {name}.services.js; api = HTTP client wrapper
-      api  auth  challenges  playerProfile  push
+      api  auth  challenges  odds  playerProfile  push
       recording  talkshow  teams  trophies  wrapped
     stores/                   # auth, designVariant, season
     config/                   # firebase.config.js, i18n.config.js

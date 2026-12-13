@@ -15,6 +15,10 @@ vi.mock("@tolgee/svelte", async () => {
 	};
 });
 
+const { post } = vi.hoisted(() => ({ post: vi.fn() }));
+
+vi.mock("#lib/services/api.services.js", () => ({ post }));
+
 import RandomLineupPanel from "../../../../src/lib/components/games/RandomLineupPanel.svelte";
 
 const players = ["Jay", "Lena", "Tobi", "Mo", "Sophie", "Kalle", "Anni", "Deniz", "Paul", "Vic"].map(
@@ -43,7 +47,13 @@ function reduceMotion(reduce) {
 	}));
 }
 
-beforeEach(() => reduceMotion(true));
+beforeEach(() => {
+	reduceMotion(true);
+	// By default the odds endpoint is down, which must change nothing.
+	post.mockReset();
+	post.mockRejectedValue(new Error("offline"));
+	vi.spyOn(console, "error").mockImplementation(() => {});
+});
 afterEach(() => {
 	vi.restoreAllMocks();
 	vi.useRealTimers();
@@ -235,5 +245,61 @@ describe("RandomLineupPanel — after the draw", () => {
 
 		// Assert
 		expect(onNext).toHaveBeenCalledOnce();
+	});
+});
+
+describe("RandomLineupPanel — win chance of the draw", () => {
+	/** Picks four players and draws. */
+	async function drawFour() {
+		renderPanel();
+		for (const name of ["Jay", "Lena", "Tobi", "Mo"]) {
+			await fireEvent.click(screen.getByRole("button", { name }));
+		}
+		await fireEvent.click(drawButton());
+	}
+
+	it("shows the win chance bar under the drawn sides, without a joker card", async () => {
+		// Arrange
+		post.mockResolvedValue({
+			data: {
+				rated: true,
+				chance: { home: 0.35, away: 0.65 },
+				joker: { side: "home", remaining: {}, preview: null },
+			},
+		});
+
+		// Act
+		await drawFour();
+
+		// Assert
+		expect(await screen.findByTestId("win-chance")).toBeInTheDocument();
+		expect(screen.queryByTestId("joker-card")).not.toBeInTheDocument();
+		expect(post).toHaveBeenCalledWith(
+			"/v1/games/odds",
+			expect.objectContaining({ home: expect.any(Array), away: expect.any(Array) }),
+		);
+	});
+
+	it("shows no bar when the odds cannot be loaded, the draw still works", async () => {
+		// Act
+		await drawFour();
+
+		// Assert
+		expect(await screen.findByTestId("random-home")).toBeInTheDocument();
+		expect(screen.queryByTestId("win-chance")).not.toBeInTheDocument();
+	});
+
+	it("asks again for the new sides after a re-draw", async () => {
+		// Arrange
+		await drawFour();
+		await vi.waitFor(() => expect(post).toHaveBeenCalledTimes(1));
+
+		// Act
+		await fireEvent.click(
+			screen.getByRole("button", { name: /new_game.lobby.random.redraw/ }),
+		);
+
+		// Assert
+		await vi.waitFor(() => expect(post).toHaveBeenCalledTimes(2));
 	});
 });

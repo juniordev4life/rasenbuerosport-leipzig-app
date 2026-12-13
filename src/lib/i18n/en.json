@@ -889,6 +889,45 @@
 			"page_title": "Enter the score",
 			"page_subtitle": "Final score and highlights"
 		},
+		"odds": {
+			"title": "Win chance",
+			"source": "from ELO",
+			"bar_label": "Win chance: home {home} percent, away {away} percent",
+			"underdog_one": "{names} is the underdog.",
+			"underdog_many": "{names} are the underdogs.",
+			"balanced": "A balanced game. No underdog, so no joker."
+		},
+		"joker": {
+			"title": "Joker for the underdog",
+			"subtitle": "{names} · {percent} % win chance",
+			"explain": "Win and you get double ELO. Lose and you lose double. This applies to both teams.",
+			"preview_win": "Win",
+			"preview_loss": "Loss (1 goal)",
+			"preview_instead": "instead of {value}",
+			"remaining": "{left} of {max} left this week",
+			"draw": "Play joker",
+			"who_title": "Who plays the joker?",
+			"who_hint": "It is deducted from that person. The other one confirms next.",
+			"who_option": "{name} · {left} left",
+			"who_option_none": "{name} · none left",
+			"confirm_title": "{name}, are you in?",
+			"confirm_hint": "{drawer} plays the joker. The game counts double for you too.",
+			"confirm_yes": "I'm in",
+			"confirm_no": "Rather not",
+			"drawn_title": "Joker played",
+			"drawn_text_one": "{names} challenges {opponents}. The game counts double.",
+			"drawn_text_many": "{names} challenge {opponents}. The game counts double.",
+			"drawn_stats": "Win {win} · loss from {loss}",
+			"drawn_left": "{name}: {left, plural, =0 {no jokers} one {# joker} other {# jokers}} left this week.",
+			"undo": "Take back (until kick-off)",
+			"used_up_title": "No jokers left this week",
+			"used_up_hint": "{names}: no jokers left. New ones arrive on Monday.",
+			"kickoff": "Kick-off · Joker game ×2",
+			"badge": "Joker game ×2",
+			"marker": "×2 joker",
+			"sheet_title": "Joker before kick-off",
+			"refused": "The joker could not be counted. The game was saved without it."
+		},
 		"banner": {
 			"step_1": "1 · Team selection",
 			"step_2": "2 · Ready to kick off",
@@ -967,7 +1006,9 @@
 				"tip_2_title": "Roll, adjust, manual",
 				"tip_2_body": "\"Roll\" rolls a new pair in the same range, \"Adjust\" opens the star-range picker, \"Manual\" lets you type both team names yourself.",
 				"tip_3_title": "Kick-off",
-				"tip_3_body": "The big red button starts live tracking — goals, cards and missed penalties are entered right on the pitch from there."
+				"tip_3_body": "The big red button starts live tracking — goals, cards and missed penalties are entered right on the pitch from there.",
+				"tip_4_title": "Joker for the underdog",
+				"tip_4_body": "If a side has a win chance of 40 % or less, it can play a joker: the game then counts double for both teams. Everyone gets 2 jokers per week, and you can take it back until kick-off."
 			},
 			"live": {
 				"tip_1_title": "Your pitch",

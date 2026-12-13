@@ -41,6 +41,7 @@ import {
  *   homeTeam: string,
  *   awayTeam: string,
  *   ending?: boolean,
+ *   jokerGame?: boolean,
  *   onEndMatch: (payload: { scoreHome: number, scoreAway: number, scoreTimeline: object[] }) => void,
  *   onStartPenaltyShootout?: (payload: { scoreHome: number, scoreAway: number, scoreTimeline: object[] }) => void,
  *   onBack: () => void,
@@ -53,6 +54,7 @@ let {
 	homeTeam,
 	awayTeam,
 	ending = false,
+	jokerGame = false,
 	onEndMatch,
 	onStartPenaltyShootout,
 	onBack,
@@ -249,6 +251,7 @@ $effect(() => {
 			awayTeam={awayTeamView}
 			scoreHome={state.scoreHome}
 			scoreAway={state.scoreAway}
+			{jokerGame}
 		/>
 	</div>
 

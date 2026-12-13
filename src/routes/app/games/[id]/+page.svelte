@@ -36,6 +36,8 @@ let deleting = $state(false);
 
 const gameId = $derived(page.params.id);
 const isAdmin = $derived($user?.role === "admin");
+// The new-game wizard adds ?joker=refused when the API did not count the joker.
+const jokerRefused = $derived(page.url.searchParams.get("joker") === "refused");
 
 $effect(() => {
 	if (gameId) loadGame();
@@ -239,6 +241,10 @@ const reportBlocked = $derived(isReportBlocked(game));
 				{resultSuffix}
 				{rematchUrl}
 			/>
+
+			{#if jokerRefused && game.joker_side == null}
+				<p class="card notice o-pending" role="status">{$t("new_game.joker.refused")}</p>
+			{/if}
 
 			{#if game.penalty_shootout}
 				<PenaltyShootoutSummary

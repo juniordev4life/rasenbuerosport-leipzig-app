@@ -158,6 +158,9 @@ const userInAway = $derived(isUserInTeam(awayPlayers));
 		{#if game.mode}
 			<span class="chip mode">{game.mode}</span>
 		{/if}
+		{#if game.joker_side}
+			<span class="chip chip-gold joker-marker">{$t("new_game.joker.marker")}</span>
+		{/if}
 		<span class="date">{formattedDate} · {formattedTime}</span>
 	</div>
 
@@ -243,6 +246,11 @@ const userInAway = $derived(isUserInTeam(awayPlayers));
 	padding: 3px 8px;
 	background: var(--color-surface);
 	color: var(--color-brand);
+	font-size: 12px;
+}
+
+.joker-marker {
+	padding: 3px 8px;
 	font-size: 12px;
 }
 

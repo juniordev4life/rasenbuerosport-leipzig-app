@@ -16,6 +16,9 @@ vi.mock("@tolgee/svelte", async () => {
 	};
 });
 
+// The random-mode panel loads win chances through the API service.
+vi.mock("#lib/services/api.services.js", () => ({ post: vi.fn() }));
+
 import PlayerLobbyStep from "../../../../src/lib/components/games/PlayerLobbyStep.svelte";
 
 const players = [
