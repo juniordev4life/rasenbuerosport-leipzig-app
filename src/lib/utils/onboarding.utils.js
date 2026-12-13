@@ -17,7 +17,9 @@ const STORAGE_PREFIX = "rbl:onboarding:";
  * orphan keys via typos in call sites.
  */
 export const ONBOARDING_KEYS = Object.freeze({
-	NEW_GAME_LOBBY: "new-game-lobby:v1",
+	// v2: the lobby got its "Selbst wählen / Zufall" switch, so returning
+	// users see the tour (with the new first tip) once more.
+	NEW_GAME_LOBBY: "new-game-lobby:v2",
 	NEW_GAME_POSTER: "new-game-poster:v1",
 	NEW_GAME_LIVE: "new-game-live:v1",
 	DASHBOARD: "dashboard:v1",
@@ -101,6 +103,11 @@ const TOUR_DEFINITIONS = {
 	[ONBOARDING_KEYS.NEW_GAME_LOBBY]: {
 		nsKey: "lobby",
 		steps: [
+			{
+				selector: '[data-onboarding="lobby-mode"]',
+				tip: 4,
+				position: "bottom",
+			},
 			{
 				selector: '[data-onboarding="lobby-home"]',
 				tip: 1,

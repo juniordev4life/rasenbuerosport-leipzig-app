@@ -844,7 +844,34 @@
 			"helper_mobile": "Tap a player, then send them up or down",
 			"assign_home": "Send to home",
 			"assign_away": "Send to away",
-			"of": "of"
+			"of": "of",
+			"page_subtitle_random": "Pick who's in. The draw makes the teams.",
+			"mode": {
+				"label": "How are the teams made?",
+				"manual": "Pick sides",
+				"manual_sub": "Assign teams",
+				"random": "Random",
+				"random_sub": "Draw teams"
+			},
+			"random": {
+				"pool_title": "Who's in?",
+				"count": "{count} in",
+				"guest_n": "Guest {n}",
+				"format_title": "{count} players → {big} vs {small}",
+				"format_empty": "No match yet",
+				"hint_min": "Pick at least 2 players.",
+				"hint_even": "The draw puts everyone on home or away at random.",
+				"hint_odd": "Odd number: the draw decides which side gets the extra player.",
+				"hint_full": "All 10 places are taken.",
+				"draw": "Draw teams",
+				"drawing": "Drawing lots …",
+				"result_title": "Drawn",
+				"versus": "{home} vs {away}",
+				"redraw": "Draw again",
+				"adjust": "Adjust",
+				"back_to_pool": "Back to players",
+				"announce": "Teams drawn. Home: {home}. Away: {away}."
+			}
 		},
 		"poster": {
 			"page_title": "Kick-off ready",
@@ -930,7 +957,9 @@
 				"tip_2_title": "Away half",
 				"tip_2_body": "The Away card works the same way. Players already on the other side appear dimmed here.",
 				"tip_3_title": "Guest slot",
-				"tip_3_body": "Each side has a guest tile for players without an account. The match doesn't count toward their profile, but the final score is still recorded correctly."
+				"tip_3_body": "Each side has a guest tile for players without an account. The match doesn't count toward their profile, but the final score is still recorded correctly.",
+				"tip_4_title": "Pick sides or random",
+				"tip_4_body": "Choose how the teams are made: assign them yourselves, or just pick who's in and let the app draw home and away."
 			},
 			"poster": {
 				"tip_1_title": "Suggested pairing",

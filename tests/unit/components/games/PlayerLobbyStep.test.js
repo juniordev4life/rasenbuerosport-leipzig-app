@@ -69,3 +69,55 @@ describe("PlayerLobbyStep — tile order", () => {
 		).toHaveLength(2);
 	});
 });
+
+describe("PlayerLobbyStep — modes", () => {
+	it("shows the two team cards by default", () => {
+		// Arrange + Act
+		render(PlayerLobbyStep, {
+			allPlayers: players,
+			onNext: vi.fn(),
+			onCancel: vi.fn(),
+		});
+
+		// Assert
+		expect(document.querySelector('[data-onboarding="lobby-home"]')).not.toBeNull();
+		expect(document.querySelector('[data-onboarding="lobby-pool"]')).toBeNull();
+	});
+
+	it("shows one participant pool, ordered by games played, in random mode", () => {
+		// Arrange + Act
+		render(PlayerLobbyStep, {
+			allPlayers: players,
+			mode: "random",
+			onNext: vi.fn(),
+			onCancel: vi.fn(),
+		});
+
+		// Assert
+		expect(document.querySelector('[data-onboarding="lobby-home"]')).toBeNull();
+		const pool = document.querySelector('[data-onboarding="lobby-pool"]');
+		const labels = within(pool)
+			.getAllByRole("button")
+			.map((button) => button.getAttribute("aria-label"));
+		expect(labels.slice(0, 3)).toEqual(["Jay", "FlorAIn", "AH"]);
+	});
+
+	it("shows a draw handed over from random mode as the manual assignment", () => {
+		// Arrange + Act
+		render(PlayerLobbyStep, {
+			allPlayers: players,
+			mode: "manual",
+			homePlayers: ["jay", "__guest__home"],
+			awayPlayers: ["ah"],
+			onNext: vi.fn(),
+			onCancel: vi.fn(),
+		});
+
+		// Assert
+		const home = document.querySelector('[data-onboarding="lobby-home"]');
+		expect(within(home).getByRole("button", { name: "Jay" })).toHaveAttribute("aria-pressed", "true");
+		expect(within(home).getByRole("button", { name: "new_game.guest" })).toHaveAttribute("aria-pressed", "true");
+		expect(within(home).getByRole("button", { name: "AH" })).toBeDisabled();
+		expect(screen.getByRole("button", { name: /new_game.next/ })).toBeEnabled();
+	});
+});
