@@ -6,6 +6,26 @@ Releases are cut with `npm run release`, which bumps the version, writes this fi
 
 <!-- changelogen entries appear below -->
 
+## v2.5.0
+
+[compare changes](https://github.com/juniordev4life/rasenbuerosport-leipzig-app/compare/v2.4.0...v2.5.0)
+
+### 🚀 Enhancements
+
+- Win chance and underdog joker ([#121](https://github.com/juniordev4life/rasenbuerosport-leipzig-app/pull/121))
+
+### 🏡 Chore
+
+- Update version badge and changelog date for v2.4.0 ([ef88d46](https://github.com/juniordev4life/rasenbuerosport-leipzig-app/commit/ef88d46))
+
+### 🤖 CI
+
+- Relax engine-strict for the Firebase Hosting deploy step ([#120](https://github.com/juniordev4life/rasenbuerosport-leipzig-app/pull/120))
+
+### ❤️ Contributors
+
+- Marco Slusalek ([@juniordev4life](https://github.com/juniordev4life))
+
 ## v2.4.0 (2026-12-13)
 
 [compare changes](https://github.com/juniordev4life/rasenbuerosport-leipzig-app/compare/v2.3.0...v2.4.0)
