@@ -197,7 +197,7 @@ function backToPool() {
 			<p class="drawing-label">{$t("new_game.lobby.random.drawing")}</p>
 		</div>
 	{:else if hasResult}
-		<section class="card result" aria-labelledby="{uid}-result">
+		<section class="card draw-result" aria-labelledby="{uid}-result">
 			<header class="card-head">
 				<h2 id="{uid}-result" class="section-title card-title">{$t("new_game.lobby.random.result_title")}</h2>
 				<span class="chip chip-navy">
@@ -376,7 +376,7 @@ function backToPool() {
 }
 
 /* ── Result ─────────────────────────────────────────────────────────── */
-.result {
+.draw-result {
 	display: flex;
 	flex-direction: column;
 	gap: 14px;
@@ -490,7 +490,7 @@ function backToPool() {
 
 @media (prefers-reduced-motion: reduce) {
 	.shuffle,
-	.result {
+	.draw-result {
 		animation: none;
 	}
 }
