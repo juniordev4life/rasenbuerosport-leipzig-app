@@ -191,6 +191,17 @@ describe("RandomLineupPanel — after the draw", () => {
 		expect(sideNames("away")).toEqual(["Lena"]);
 	});
 
+	it("keeps the result card off the global .result marker class", () => {
+		// Arrange + Act
+		renderPanel({ participants: ["jay", "lena"], homePlayers: ["jay"], awayPlayers: ["lena"] });
+
+		// Assert: app.css sizes `.result` (the S/U/N marker) to 26×26 px,
+		// which squeezed the whole card when it shared the name.
+		const card = screen.getByTestId("random-home").closest("section");
+		expect(card).toHaveClass("draw-result");
+		expect(card).not.toHaveClass("result");
+	});
+
 	it("hands over to manual mode via Anpassen", async () => {
 		// Arrange
 		const { onAdjust } = renderPanel({ participants: ["jay", "lena"], homePlayers: ["jay"], awayPlayers: ["lena"] });
