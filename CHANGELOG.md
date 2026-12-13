@@ -6,6 +6,45 @@ Releases are cut with `npm run release`, which bumps the version, writes this fi
 
 <!-- changelogen entries appear below -->
 
+## v2.4.0
+
+[compare changes](https://github.com/juniordev4life/rasenbuerosport-leipzig-app/compare/v2.3.0...v2.4.0)
+
+### 🚀 Enhancements
+
+- **lobby:** Draw random sides for a new game ([#109](https://github.com/juniordev4life/rasenbuerosport-leipzig-app/pull/109))
+
+### 🩹 Fixes
+
+- **release:** Pass the explicit version to changelogen as -r ([#112](https://github.com/juniordev4life/rasenbuerosport-leipzig-app/pull/112))
+- **scripts:** Run firebase-tools via npx without engine-strict ([#117](https://github.com/juniordev4life/rasenbuerosport-leipzig-app/pull/117))
+- **lobby:** Stop the global .result marker from squeezing the draw result ([#118](https://github.com/juniordev4life/rasenbuerosport-leipzig-app/pull/118))
+- **test:** Give Vitest its own SvelteKit outDir ([#119](https://github.com/juniordev4life/rasenbuerosport-leipzig-app/pull/119))
+
+### 📦 Build
+
+- **deps:** Close npm advisories with non-breaking updates ([#111](https://github.com/juniordev4life/rasenbuerosport-leipzig-app/pull/111))
+- **deps:** Upgrade firebase to 12 and rules-unit-testing to 5 ([#114](https://github.com/juniordev4life/rasenbuerosport-leipzig-app/pull/114))
+- **deps:** Upgrade firebase to 13 and rules-unit-testing to 6 ([#115](https://github.com/juniordev4life/rasenbuerosport-leipzig-app/pull/115))
+- **deps:** ⚠️  Migrate to SvelteKit 3, adapter-static 4 and Vite 8 ([#116](https://github.com/juniordev4life/rasenbuerosport-leipzig-app/pull/116))
+
+### 🏡 Chore
+
+- Update version badge and changelog date for v2.3.0 ([5ec1ea2](https://github.com/juniordev4life/rasenbuerosport-leipzig-app/commit/5ec1ea2))
+- Remove the stale pnpm-lock.yaml ([#113](https://github.com/juniordev4life/rasenbuerosport-leipzig-app/pull/113))
+
+### 🤖 CI
+
+- Run Pre-Match Checks and Match Day on Node 26 LTS ([#110](https://github.com/juniordev4life/rasenbuerosport-leipzig-app/pull/110))
+
+#### ⚠️ Breaking Changes
+
+- **deps:** ⚠️  Migrate to SvelteKit 3, adapter-static 4 and Vite 8 ([#116](https://github.com/juniordev4life/rasenbuerosport-leipzig-app/pull/116))
+
+### ❤️ Contributors
+
+- Marco Slusalek ([@juniordev4life](https://github.com/juniordev4life))
+
 ## v2.3.0 (2026-10-04)
 
 [compare changes](https://github.com/juniordev4life/rasenbuerosport-leipzig-app/compare/v2.2.0...v2.3.0)
