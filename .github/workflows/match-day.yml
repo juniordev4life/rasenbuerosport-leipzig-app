@@ -60,6 +60,13 @@ jobs:
 
       - name: Deploy to Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
+        env:
+          # The action runs `npx firebase-tools@latest`, which reads
+          # engine-strict=true from .npmrc. firebase-tools 15 still depends on
+          # superstatic 10 (Node 20/22/24 only), so on Node 26 npx stops with
+          # EBADENGINE. Relax it for this step only; `npm ci` above stays strict.
+          # Drop it once firebase-tools moves to superstatic 12.
+          npm_config_engine_strict: "false"
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_KEY }}
