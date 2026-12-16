@@ -18,7 +18,14 @@ import {
 	requestRecordingStart,
 	requestRecordingStop,
 } from "#lib/services/recording.services.js";
-import { jokerOffer } from "#lib/utils/joker.utils.js";
+import {
+	colorsForLineup,
+	loadControllerColors,
+	needsControllerColors,
+	prefillControllerColors,
+	saveControllerColors,
+} from "#lib/utils/controllerColors.utils.js";
+import { jokerOffer, realPlayerIds } from "#lib/utils/joker.utils.js";
 import {
 	LOBBY_MODES,
 	loadLobbyMode,
@@ -56,6 +63,12 @@ let participants = $state([]);
 
 let homeTeam = $state("");
 let awayTeam = $state("");
+
+// Controller colour per real player (`{ [playerId]: color }`), picked on the
+// poster in 2v1/2v2 so the capture pipeline can name the scorer behind a
+// marker colour. Prefilled from this device's last game for the current
+// lineup; only lineup members are ever sent.
+let controllerColors = $state({});
 
 let saving = $state(false);
 
@@ -136,6 +149,21 @@ $effect(() => {
 	void lineupKey;
 	untrack(() => {
 		joker = null;
+	});
+});
+
+// Controller colours follow the lineup: picks for players who stay are kept,
+// newcomers get this device's last colour if it is still free. A rematch
+// skips the poster, so it reuses the last game's colours this way.
+$effect(() => {
+	void lineupKey;
+	untrack(() => {
+		const ids = [...realPlayerIds(homePlayers), ...realPlayerIds(awayPlayers)];
+		controllerColors = prefillControllerColors(
+			controllerColors,
+			loadControllerColors(),
+			ids,
+		);
 	});
 });
 
@@ -482,6 +510,12 @@ async function saveGame({
 	const effectiveResultType =
 		resultType ?? deriveResultType(scoreTimeline, penaltyShootout);
 	try {
+		const colors = needsControllerColors(homePlayers, awayPlayers)
+			? colorsForLineup(controllerColors, [
+					...realPlayerIds(homePlayers),
+					...realPlayerIds(awayPlayers),
+				])
+			: {};
 		const players = [
 			...homePlayers
 				.filter((id) => !id.startsWith(GUEST_ID))
@@ -489,6 +523,7 @@ async function saveGame({
 					id,
 					team: "home",
 					team_name: homeTeam || undefined,
+					...(colors[id] && { controller_color: colors[id] }),
 				})),
 			...awayPlayers
 				.filter((id) => !id.startsWith(GUEST_ID))
@@ -496,6 +531,7 @@ async function saveGame({
 					id,
 					team: "away",
 					team_name: awayTeam || undefined,
+					...(colors[id] && { controller_color: colors[id] }),
 				})),
 		];
 
@@ -523,6 +559,7 @@ async function saveGame({
 		);
 
 		const gameId = res.data?.id;
+		saveControllerColors(colors);
 
 		// Stop the office recording under the REAL game id — the agent
 		// uploads and reports video_status against this row. Fire-and-
@@ -721,6 +758,7 @@ async function replayTourForCurrentStep() {
 				bind:awayTeam
 				{odds}
 				bind:joker
+				bind:controllerColors
 				onAnpfiff={() => goToStep(3)}
 				onBack={goBack}
 			/>

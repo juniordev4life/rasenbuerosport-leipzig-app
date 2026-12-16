@@ -1056,6 +1056,22 @@
 				"tip_5_title": "Achievements",
 				"tip_5_body": "Your unlocked badges. There are 15 total — some come from streaks, others from one-off performances."
 			}
+		},
+		"controller": {
+			"title": "Controller colours",
+			"subtitle": "Who has which colour above their player? The recording then credits each goal to the right person.",
+			"row_label": "Controller colour of {name}",
+			"color_yellow": "Yellow",
+			"color_cyan": "Cyan",
+			"color_pink": "Pink",
+			"color_purple": "Purple",
+			"color_taken": "{color}, currently with {name}",
+			"missing": "{count, plural, one {One colour is still missing. Kick-off unlocks once everyone has a colour.} other {# colours are still missing. Kick-off unlocks once everyone has a colour.}}",
+			"complete": "All colours assigned.",
+			"short_yellow": "Ye",
+			"short_cyan": "Cy",
+			"short_pink": "Pi",
+			"short_purple": "Pu"
 		}
 	},
 	"minute_picker": {

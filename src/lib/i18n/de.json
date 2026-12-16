@@ -1058,6 +1058,22 @@
 				"tip_5_title": "Achievements",
 				"tip_5_body": "Deine freigeschalteten Badges. Insgesamt gibt es 15 zu sammeln — manche bekommst du für Serien, andere für einzelne Glanzleistungen."
 			}
+		},
+		"controller": {
+			"title": "Controller-Farben",
+			"subtitle": "Wer hat welche Farbe über seinem Spieler? Dann ordnet die Aufnahme die Tore der richtigen Person zu.",
+			"row_label": "Controller-Farbe von {name}",
+			"color_yellow": "Gelb",
+			"color_cyan": "Cyan",
+			"color_pink": "Pink",
+			"color_purple": "Lila",
+			"color_taken": "{color}, gerade bei {name}",
+			"missing": "{count, plural, one {Noch eine Farbe fehlt. Der Anpfiff geht, sobald alle eine Farbe haben.} other {Noch # Farben fehlen. Der Anpfiff geht, sobald alle eine Farbe haben.}}",
+			"complete": "Alle Farben vergeben.",
+			"short_yellow": "Ge",
+			"short_cyan": "Cy",
+			"short_pink": "Pi",
+			"short_purple": "Li"
 		}
 	},
 	"minute_picker": {
