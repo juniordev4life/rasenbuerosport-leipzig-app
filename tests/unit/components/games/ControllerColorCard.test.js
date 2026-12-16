@@ -1,7 +1,7 @@
 /**
  * Component tests for the controller colour card on the match poster: one
  * group of colour toggles per real player, grouped by side, each swatch
- * labelled in text (short name, holder initials or a check), a taken colour moves over,
+ * labelled beyond colour (short name, holder initials or a check icon), a taken colour moves over,
  * tapping the own colour clears it, and the hint shows the count the poster
  * passes in.
  */
@@ -61,9 +61,8 @@ describe("ControllerColorCard", () => {
 
 		const jay = within(group("Jay"));
 		const lena = within(group("Lena"));
-		expect(
-			jay.getByRole("button", { name: "new_game.controller.color_pink" }),
-		).toHaveTextContent("✓");
+		const own = jay.getByRole("button", { name: "new_game.controller.color_pink" });
+		expect(own.querySelector("svg")).not.toBeNull();
 		expect(
 			lena.getByRole("button", {
 				name: "new_game.controller.color_taken(new_game.controller.color_pink-Jay)",

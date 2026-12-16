@@ -1,5 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
+import CheckIcon from "#lib/components/icons/CheckIcon.svelte";
 import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
 import {
 	CONTROLLER_COLORS,
@@ -92,7 +93,7 @@ function initials(name) {
 
 	{#each sides as group (group.side)}
 		<div class="side-group">
-			<h3 class="side">{$t(group.side === "home" ? "new_game.home" : "new_game.away")}</h3>
+			<h3 class="label side">{$t(group.side === "home" ? "new_game.home" : "new_game.away")}</h3>
 			<ul class="rows">
 				{#each group.ids as id (id)}
 					{@const player = playerOf(id)}
@@ -120,7 +121,7 @@ function initials(name) {
 									onclick={() => pick(id, color)}
 								>
 									<span class="mark" aria-hidden="true">
-										{#if selected}✓{:else if holder}{initials(holder)}{:else}{$t(`new_game.controller.short_${color}`)}{/if}
+										{#if selected}<CheckIcon size={18} strokeWidth={3} />{:else if holder}{initials(holder)}{:else}{$t(`new_game.controller.short_${color}`)}{/if}
 									</span>
 								</button>
 							{/each}
@@ -140,11 +141,6 @@ function initials(name) {
 
 <style>
 .controller-card {
-	/* FC27's own marker colours: data identifiers, not brand colours. */
-	--fc-yellow: #ffd200;
-	--fc-cyan: #00c8f0;
-	--fc-pink: #ff3caa;
-	--fc-purple: #8c46dc;
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
@@ -184,10 +180,6 @@ function initials(name) {
 .side {
 	margin: 0;
 	color: var(--color-muted);
-	font-size: 12px;
-	font-weight: 600;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
 }
 
 .hint.pending {
@@ -235,22 +227,22 @@ function initials(name) {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 40px;
-	height: 40px;
+	width: 44px;
+	height: 44px;
 	padding: 0;
 	border: 2px solid transparent;
 	border-radius: 50%;
 	cursor: pointer;
-	box-shadow: inset 0 0 0 1px var(--color-line);
+	box-shadow: inset 0 0 0 1px var(--color-muted);
 }
 
-.swatch-yellow { background: var(--fc-yellow); }
-.swatch-cyan { background: var(--fc-cyan); }
-.swatch-pink { background: var(--fc-pink); }
-.swatch-purple { background: var(--fc-purple); }
+.swatch-yellow { background: var(--color-fc-yellow); }
+.swatch-cyan { background: var(--color-fc-cyan); }
+.swatch-pink { background: var(--color-fc-pink); }
+.swatch-purple { background: var(--color-fc-purple); }
 
 .swatch.taken {
-	box-shadow: inset 0 0 0 3px var(--color-surface), inset 0 0 0 4px var(--color-line);
+	box-shadow: inset 0 0 0 3px var(--color-surface), inset 0 0 0 4px var(--color-muted);
 }
 
 .swatch.selected {
@@ -258,25 +250,30 @@ function initials(name) {
 }
 
 .mark {
-	color: var(--color-ink);
+	display: inline-flex;
+	color: var(--color-on-fc);
 	font-size: 12px;
 	font-weight: 700;
 	letter-spacing: 0.02em;
 	line-height: 1;
 }
 
-.selected .mark {
-	font-size: 18px;
-}
-
 .swatch-purple .mark {
-	color: var(--color-white);
+	color: var(--color-on-fc-purple);
 }
 
-@media (max-width: 380px) {
-	.swatch {
-		width: 36px;
-		height: 36px;
+@media (max-width: 420px) {
+	/* Phones: name on top, the four swatches in a full-width row below, so
+	 * neither the names nor the 44 px targets have to shrink. */
+	.row {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 6px;
+	}
+
+	.swatches {
+		justify-content: space-between;
+		gap: 8px;
 	}
 }
 </style>

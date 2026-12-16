@@ -61,6 +61,15 @@
 	--color-gold-soft: #fff7d6; /* pale gold: speech bubbles, gentle highlights */
 	--color-aqua: #3698ca; /* info, second data colour; graphics only, too light for small text */
 
+	/* FC27 controller marker colours: data identifiers that must match what
+	 * players see in the game. Not brand colours, not overridden in design B. */
+	--color-fc-yellow: #ffd200;
+	--color-fc-cyan: #00c8f0;
+	--color-fc-pink: #ff3caa;
+	--color-fc-purple: #8c46dc;
+	--color-on-fc: #001f47; /* text/icon on yellow, cyan, pink */
+	--color-on-fc-purple: #ffffff;
+
 	/* Teams: home and away sides on the pitch, timeline, stats */
 	--color-home: #d2003c;
 	--color-on-home: #ffffff;
