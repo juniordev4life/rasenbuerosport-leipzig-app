@@ -54,7 +54,7 @@ The vertical timeline shows every goal chronologically — **Full-time** at the 
 
 ## Lineups & performance
 
-Two lineup cards (Home / Away), each with a win, draw or loss tag. Every player gets their goals and assists in this match and their ELO change — your own entry is marked **Ich**.
+Two lineup cards (Home / Away), each with a win, draw or loss tag. Every player gets their goals and assists in this match and their ELO change — your own entry is marked **Ich**. An own goal is shown as **Eigentor** (*own goal*) on the player who scored it and counts neither as their goal nor as an assist; a match marker such as the hattrick ignores own goals too.
 
 ---
 

@@ -5,7 +5,7 @@
  *
  * Priority order (highest first):
  *   1. comeback     — losing side trailed by ≥ 2 then won
- *   2. hattrick     — single player scored ≥ 3 goals
+ *   2. hattrick     — single player scored ≥ 3 goals (own goals excluded)
  *   3. klar         — final goal difference ≥ 4
  *   4. zunull       — losing team scored 0
  *   5. torreich     — combined goals ≥ 6
@@ -15,10 +15,12 @@
  * compact.
  */
 
+import { isScorerGoal } from "#lib/utils/goalEvents.utils.js";
+
 const LATE_PERIOD_RATIO = 0.8;
 
 /**
- * @typedef {{ home: number, away: number, period?: string|number|null, scored_by?: string|null }} TimelineEntry
+ * @typedef {{ home: number, away: number, period?: string|number|null, scored_by?: string|null, event_type?: string, is_own_goal?: boolean, goal_type?: string }} TimelineEntry
  */
 
 /**
@@ -80,9 +82,8 @@ function detectHattrick(timeline, players = []) {
 	if (!timeline.length) return null;
 	const counts = new Map();
 	for (const entry of timeline) {
-		const scorerId = entry?.scored_by ?? null;
-		if (!scorerId) continue;
-		counts.set(scorerId, (counts.get(scorerId) ?? 0) + 1);
+		if (!isScorerGoal(entry)) continue;
+		counts.set(entry.scored_by, (counts.get(entry.scored_by) ?? 0) + 1);
 	}
 	for (const [id, count] of counts.entries()) {
 		if (count >= 3) {

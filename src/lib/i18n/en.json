@@ -442,6 +442,8 @@
 		"goals": "goals",
 		"assist": "assist",
 		"assists": "assists",
+		"own_goal": "own goal",
+		"own_goals": "own goals",
 		"tags": {
 			"late_drama": "Late drama",
 			"lucky_win": "Lucky win",
