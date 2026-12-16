@@ -70,4 +70,21 @@ describe("primaryMarker hattrick", () => {
 		// Assert
 		expect(marker?.type).not.toBe("hattrick");
 	});
+
+	it("still marks a hattrick when the player also scored an own goal", () => {
+		// Arrange
+		const timeline = [
+			{ event_type: "goal", team: "home", home: 1, away: 0, scored_by: "p1" },
+			{ event_type: "goal", team: "away", home: 1, away: 1, scored_by: "p2", assist_by: "p1" },
+			{ event_type: "goal", team: "home", home: 2, away: 1, scored_by: "p1" },
+			{ event_type: "goal", team: "away", home: 2, away: 2, scored_by: "p1", is_own_goal: true },
+			{ event_type: "goal", team: "home", home: 3, away: 2, scored_by: "p1" },
+		];
+
+		// Act
+		const marker = primaryMarker(game(timeline));
+
+		// Assert
+		expect(marker).toEqual({ type: "hattrick", scorerName: "Anna" });
+	});
 });

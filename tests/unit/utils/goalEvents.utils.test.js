@@ -52,4 +52,29 @@ describe("goalEvents utils", () => {
 			isScorerGoal({ event_type: "penalty_missed", scored_by: "p1" }),
 		).toBe(false);
 	});
+
+	it("rejects non-object entries", () => {
+		// Arrange + Act + Assert
+		expect(isGoalEvent("goal")).toBe(false);
+		expect(isGoalEvent(undefined)).toBe(false);
+		expect(isOwnGoal(null)).toBe(false);
+		expect(isScorerGoal(undefined)).toBe(false);
+	});
+
+	it("does not flag an own-goal marker on a non-goal event", () => {
+		// Arrange
+		const event = { event_type: "card", is_own_goal: true, scored_by: "p1" };
+
+		// Act + Assert
+		expect(isOwnGoal(event)).toBe(false);
+	});
+
+	it("only treats is_own_goal === true as an own goal", () => {
+		// Arrange
+		const event = { event_type: "goal", is_own_goal: false, scored_by: "p1" };
+
+		// Act + Assert
+		expect(isOwnGoal(event)).toBe(false);
+		expect(isScorerGoal(event)).toBe(true);
+	});
 });

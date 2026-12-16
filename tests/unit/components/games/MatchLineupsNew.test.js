@@ -96,4 +96,38 @@ describe("MatchLineupsNew", () => {
 		expect(statsOf("Ben")).toBe("2 match_hero.goals · 1 match_hero.assist");
 		expect(statsOf("Cleo")).toBe("1 match_hero.goal · 1 match_hero.assist");
 	});
+
+	it("pluralises own goals and keeps them next to real goals", () => {
+		// Arrange: Ben scores one real goal and two own goals
+		const game = {
+			score_home: 2,
+			score_away: 1,
+			score_timeline: [
+				{ event_type: "goal", team: "away", home: 0, away: 1, scored_by: "p2" },
+				{ event_type: "goal", team: "home", home: 1, away: 1, scored_by: "p2", is_own_goal: true },
+				{ event_type: "goal", team: "home", home: 2, away: 1, scored_by: "p2", goal_type: "own_goal" },
+			],
+		};
+
+		// Act
+		render(MatchLineupsNew, { game, homePlayers, awayPlayers });
+
+		// Assert
+		expect(statsOf("Ben")).toBe("1 match_hero.goal · 2 match_hero.own_goals");
+	});
+
+	it("ignores null timeline entries", () => {
+		// Arrange
+		const game = {
+			score_home: 1,
+			score_away: 0,
+			score_timeline: [null, { event_type: "goal", team: "home", home: 1, away: 0, scored_by: "p1" }],
+		};
+
+		// Act
+		render(MatchLineupsNew, { game, homePlayers, awayPlayers });
+
+		// Assert
+		expect(statsOf("Anna")).toBe("1 match_hero.goal");
+	});
 });
