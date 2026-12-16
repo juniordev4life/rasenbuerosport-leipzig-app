@@ -1,5 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
+import ControllerColorCard from "#lib/components/games/ControllerColorCard.svelte";
 import JokerCard from "#lib/components/games/JokerCard.svelte";
 import WinChanceBar from "#lib/components/games/WinChanceBar.svelte";
 import OvrBadge from "#lib/components/ui/OvrBadge.svelte";
@@ -8,6 +9,10 @@ import Sheet from "#lib/components/ui/Sheet.svelte";
 import StarRating from "#lib/components/ui/StarRating.svelte";
 import TeamLogo from "#lib/components/ui/TeamLogo.svelte";
 import { getTeamByName } from "#lib/services/teams.services.js";
+import {
+	missingControllerColors,
+	needsControllerColors,
+} from "#lib/utils/controllerColors.utils.js";
 import { rollRandomTeams } from "#lib/utils/randomTeams.utils.js";
 import RandomTeamPicker from "./RandomTeamPicker.svelte";
 import TeamAutocomplete from "./TeamAutocomplete.svelte";
@@ -29,6 +34,11 @@ import TeamAutocomplete from "./TeamAutocomplete.svelte";
  * underdog, the joker card (`odds` comes from the wizard and is null for
  * unrated lineups or while the API cannot be reached, which hides both).
  *
+ * With three or more real players, the controller colour card asks who holds
+ * which FC27 marker colour (`controllerColors`, owned by the wizard); kick-off
+ * stays locked until every real player has one (four picks when more than
+ * four play, there are only four colours).
+ *
  * @type {{
  *   homePlayers: string[],
  *   awayPlayers: string[],
@@ -37,6 +47,7 @@ import TeamAutocomplete from "./TeamAutocomplete.svelte";
  *   awayTeam: string,
  *   odds?: object|null,
  *   joker?: { side: "home"|"away", playerId: string }|null,
+ *   controllerColors?: Record<string, string>,
  *   onAnpfiff: () => void,
  *   onBack: () => void,
  * }}
@@ -49,12 +60,17 @@ let {
 	awayTeam = $bindable(""),
 	odds = null,
 	joker = $bindable(null),
+	controllerColors = $bindable({}),
 	onAnpfiff,
 	onBack,
 } = $props();
 
 const { t } = getTranslate();
 const uid = $props.id();
+
+const colorsMissing = $derived(
+	missingControllerColors(controllerColors, homePlayers, awayPlayers),
+);
 
 const GUEST_ID = "__guest__";
 const DEFAULT_MIN = 4;
@@ -276,6 +292,17 @@ const versus = $derived($t("new_game.random_vs").replace(/\.$/, ""));
 		<JokerCard {odds} {homePlayers} {awayPlayers} {allPlayers} bind:joker />
 	{/if}
 
+	{#if needsControllerColors(homePlayers, awayPlayers)}
+		<ControllerColorCard
+			{homePlayers}
+			{awayPlayers}
+			{allPlayers}
+			missing={colorsMissing}
+			hintId="{uid}-colors-missing"
+			bind:colors={controllerColors}
+		/>
+	{/if}
+
 	{#if pairInfo}
 		<p class="gen-info">
 			<span class="gen-dot" aria-hidden="true"></span>
@@ -287,7 +314,8 @@ const versus = $derived($t("new_game.random_vs").replace(/\.$/, ""));
 		<button
 			type="button"
 			onclick={onAnpfiff}
-			disabled={!homeTeam || !awayTeam}
+			disabled={!homeTeam || !awayTeam || colorsMissing > 0}
+			aria-describedby={colorsMissing > 0 ? `${uid}-colors-missing` : undefined}
 			data-onboarding="poster-anpfiff"
 			class="btn btn-primary btn-lg w-full kickoff"
 		>

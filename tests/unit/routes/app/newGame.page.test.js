@@ -4,7 +4,9 @@
  * joker is cleared when the lineup changes or the user goes back to the
  * lobby, travels with the saved game (and is dropped again when the API
  * refuses it), and the rematch path asks for the joker before the live
- * step, but only when the lineup is eligible.
+ * step, but only when the lineup is eligible. Controller colours travel with
+ * the saved game (never for guests or in 1v1), are remembered after a
+ * successful save and prefill the next lineup.
  */
 
 import { fireEvent, render, screen, waitFor } from "@testing-library/svelte";
@@ -312,5 +314,85 @@ describe("new game — rematch", () => {
 		// Assert
 		expect(await screen.findByTestId("live")).toHaveTextContent("plain");
 		expect(screen.queryByTestId("sheet")).not.toBeInTheDocument();
+	});
+});
+
+describe("new game — controller colours", () => {
+	const STORE = "rbl:controller-colors";
+	const savedPlayers = () => gameSaves()[0][1].players;
+
+	beforeEach(() => window.localStorage.clear());
+
+	/** Lobby -> poster -> colours -> live -> save. */
+	async function playWithColors(lineup = "lineup-a") {
+		await goToPoster(lineup);
+		await click("pick-colors");
+		await click("anpfiff");
+		await click("end-match");
+		await waitFor(() => expect(gameSaves()).toHaveLength(1));
+	}
+
+	it("sends each player's colour with the game", async () => {
+		await playWithColors();
+
+		expect(savedPlayers()).toEqual([
+			expect.objectContaining({ id: "jay", team: "home", controller_color: "yellow" }),
+			expect.objectContaining({ id: "lena", team: "away", controller_color: "pink" }),
+			expect.objectContaining({ id: "mo", team: "away", controller_color: "cyan" }),
+		]);
+	});
+
+	it("sends no colour for guests and keeps the others", async () => {
+		await playWithColors("lineup-guest");
+
+		expect(savedPlayers().map((p) => p.id)).toEqual(["jay", "lena", "mo"]);
+		expect(savedPlayers()[0].controller_color).toBe("yellow");
+	});
+
+	it("sends no colours in 1v1, even with remembered ones", async () => {
+		window.localStorage.setItem(STORE, JSON.stringify({ jay: "yellow", lena: "pink" }));
+
+		await goToPoster("lineup-b");
+		await click("anpfiff");
+		await click("end-match");
+		await waitFor(() => expect(gameSaves()).toHaveLength(1));
+
+		for (const p of savedPlayers()) expect(p).not.toHaveProperty("controller_color");
+	});
+
+	it("remembers the colours after a successful save", async () => {
+		await playWithColors();
+
+		expect(JSON.parse(window.localStorage.getItem(STORE))).toEqual({
+			jay: "yellow",
+			lena: "pink",
+			mo: "cyan",
+		});
+	});
+
+	it("remembers nothing when the save fails", async () => {
+		answer({ save: new Error("offline") });
+
+		await goToPoster();
+		await click("pick-colors");
+		await click("anpfiff");
+		await click("end-match");
+		await waitFor(() => expect(gameSaves()).toHaveLength(1));
+
+		expect(window.localStorage.getItem(STORE)).toBeNull();
+	});
+
+	it("prefills the poster with this device's last colours for the lineup", async () => {
+		window.localStorage.setItem(
+			STORE,
+			JSON.stringify({ jay: "purple", mo: "pink", zoe: "cyan" }),
+		);
+
+		await goToPoster();
+
+		expect(JSON.parse(screen.getByTestId("poster-colors").textContent)).toEqual({
+			jay: "purple",
+			mo: "pink",
+		});
 	});
 });

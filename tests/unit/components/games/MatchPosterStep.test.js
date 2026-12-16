@@ -11,7 +11,7 @@
  *     the kick-off button names a drawn joker.
  */
 
-import { fireEvent, render, screen } from "@testing-library/svelte";
+import { fireEvent, render, screen, within } from "@testing-library/svelte";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@tolgee/svelte", async () => {
@@ -64,13 +64,16 @@ function renderPoster({
 	awayTeam = "",
 	odds = null,
 	joker = null,
+	homePlayers = ["jay"],
+	awayPlayers = ["flo"],
 } = {}) {
 	render(MatchPosterStep, {
-		homePlayers: ["jay"],
-		awayPlayers: ["flo"],
+		homePlayers,
+		awayPlayers,
 		allPlayers: [
 			{ id: "jay", username: "Jay" },
 			{ id: "flo", username: "Flo" },
+			{ id: "tobi", username: "Tobi" },
 		],
 		homeTeam,
 		awayTeam,
@@ -262,5 +265,49 @@ describe("MatchPosterStep — win chance and joker", () => {
 		expect(
 			screen.getByRole("button", { name: "new_game.joker.kickoff" }),
 		).toBeInTheDocument();
+	});
+});
+
+describe("MatchPosterStep — controller colours", () => {
+	it("does not ask for colours in 1v1", () => {
+		renderPoster({ homeTeam: "RB Leipzig", awayTeam: "FC Bayern" });
+
+		expect(
+			screen.queryByTestId("controller-color-card"),
+		).not.toBeInTheDocument();
+	});
+
+	it("locks kick-off until every real player has a colour (2v1)", async () => {
+		renderPoster({
+			homeTeam: "RB Leipzig",
+			awayTeam: "FC Bayern",
+			homePlayers: ["jay", "tobi"],
+		});
+
+		expect(screen.getByTestId("controller-color-card")).toBeInTheDocument();
+		const kickoff = screen.getByRole("button", {
+			name: "new_game.poster.anpfiff_cta",
+		});
+		expect(kickoff).toBeDisabled();
+		expect(kickoff).toHaveAccessibleDescription(
+			"new_game.controller.missing(3)",
+		);
+
+		for (const [name, color] of [
+			["Jay", "yellow"],
+			["Tobi", "purple"],
+			["Flo", "pink"],
+		]) {
+			await fireEvent.click(
+				within(
+					screen.getByRole("group", {
+						name: `new_game.controller.row_label(${name})`,
+					}),
+				).getByRole("button", { name: `new_game.controller.color_${color}` }),
+			);
+		}
+
+		expect(kickoff).toBeEnabled();
+		expect(screen.getByText("new_game.controller.complete")).toBeInTheDocument();
 	});
 });
