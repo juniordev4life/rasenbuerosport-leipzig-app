@@ -7,6 +7,7 @@ import {
 	longPressPlayer,
 	removeEventAt,
 	selectPlayer,
+	toggleCardMode,
 } from "#lib/utils/liveMatchState.utils.js";
 
 describe("getEventTimeError", () => {
@@ -151,5 +152,52 @@ describe("removeEventAt with an own goal", () => {
 		]);
 		expect(next.scoreHome).toBe(2);
 		expect(next.scoreAway).toBe(0);
+	});
+});
+
+describe("removeEventAt edge cases", () => {
+	it("rescores both sides when the own goal itself is removed", () => {
+		// Arrange
+		const state = matchWithOwnGoal();
+
+		// Act
+		const next = removeEventAt(state, 1);
+
+		// Assert
+		expect(scoreLine(next.events)).toEqual([
+			{ scored_by: "home-1", team: "home", home: 1, away: 0 },
+			{ scored_by: "away-2", team: "away", home: 1, away: 1 },
+		]);
+		expect(next.scoreHome).toBe(1);
+		expect(next.scoreAway).toBe(1);
+	});
+
+	it("keeps the own goal credit when a card is removed", () => {
+		// Arrange
+		let state = matchWithOwnGoal();
+		state = toggleCardMode(state, "yellow");
+		state = selectPlayer(state, { playerId: "home-2", side: "home" });
+		state = confirmEntry(state);
+		const cardIndex = state.events.length - 1;
+
+		// Act
+		const next = removeEventAt(state, cardIndex);
+
+		// Assert
+		expect(next.events).toHaveLength(3);
+		expect(scoreLine(next.events)).toEqual(scoreLine(state.events.slice(0, 3)));
+		expect(next.scoreHome).toBe(2);
+		expect(next.scoreAway).toBe(1);
+	});
+
+	it("returns the same state for an out-of-range index", () => {
+		// Arrange
+		const state = matchWithOwnGoal();
+
+		// Act
+		const next = removeEventAt(state, 99);
+
+		// Assert
+		expect(next).toBe(state);
 	});
 });
