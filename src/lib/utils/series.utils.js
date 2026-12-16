@@ -1,3 +1,5 @@
+import { isScorerGoal } from "#lib/utils/goalEvents.utils.js";
+
 /**
  * Client-side narrative-series detection. Walks the user's recent
  * games and flags the four canonical series types the home screen
@@ -31,18 +33,13 @@ function consecutive(games, userId, target) {
 	return count;
 }
 
-/** Goals scored by the user in a given game. */
+/** Goals scored by the user in a given game, own goals excluded. */
 function userGoals(game, userId) {
 	const timeline = Array.isArray(game.score_timeline)
 		? game.score_timeline
 		: [];
-	return timeline.filter(
-		(e) =>
-			e.scored_by === userId &&
-			e.event_type !== "red_card" &&
-			e.event_type !== "card" &&
-			e.event_type !== "penalty_missed",
-	).length;
+	return timeline.filter((e) => isScorerGoal(e) && e.scored_by === userId)
+		.length;
 }
 
 /** Goals the user's team conceded. */

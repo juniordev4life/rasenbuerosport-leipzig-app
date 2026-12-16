@@ -3,11 +3,13 @@ import { getTranslate } from "@tolgee/svelte";
 import UsersIcon from "#lib/components/icons/UsersIcon.svelte";
 import PlayerAvatar from "#lib/components/ui/PlayerAvatar.svelte";
 import Section from "#lib/components/ui/Section.svelte";
+import { isOwnGoal, isScorerGoal } from "#lib/utils/goalEvents.utils.js";
 
 /**
  * "Aufstellungen & Performance": one lineup per side (Heim / Auswärts)
  * with the side's Sieg / Niederlage tag, then a row per player: avatar,
- * name ("Ich" for the signed-in player), goals and assists, and the ELO
+ * name ("Ich" for the signed-in player), goals, assists and own goals
+ * (an own goal is not a goal for its scorer, nor an assist), and the ELO
  * change with its sign. Stacked on phones, side by side when the column
  * is wide enough.
  *
@@ -62,32 +64,30 @@ const eloMap = $derived.by(() => {
 	return map;
 });
 
-const goalsMap = $derived.by(() => {
+/**
+ * Count timeline entries per player.
+ * @param {(e: object) => boolean} keep Which entries count.
+ * @param {(e: object) => string|null|undefined} playerOf Who gets the count.
+ */
+function countBy(keep, playerOf) {
 	const map = new Map();
-	const tl = game?.score_timeline ?? [];
-	for (const e of tl) {
-		if (!e) continue;
-		if (e.event_type && e.event_type !== "goal") continue;
-		if (e.scored_by) map.set(e.scored_by, (map.get(e.scored_by) ?? 0) + 1);
+	for (const e of game?.score_timeline ?? []) {
+		if (!keep(e)) continue;
+		const id = playerOf(e);
+		if (id) map.set(id, (map.get(id) ?? 0) + 1);
 	}
 	return map;
-});
+}
 
-const assistsMap = $derived.by(() => {
-	const map = new Map();
-	const tl = game?.score_timeline ?? [];
-	for (const e of tl) {
-		if (!e) continue;
-		if (e.event_type && e.event_type !== "goal") continue;
-		if (e.assist_by) map.set(e.assist_by, (map.get(e.assist_by) ?? 0) + 1);
-	}
-	return map;
-});
+const goalsMap = $derived(countBy(isScorerGoal, (e) => e.scored_by));
+const assistsMap = $derived(countBy(isScorerGoal, (e) => e.assist_by));
+const ownGoalsMap = $derived(countBy(isOwnGoal, (e) => e.scored_by));
 
-/** "2 Tore · 1 Vorlage", or "" when the player has neither. */
+/** "2 Tore · 1 Vorlage · 1 Eigentor", or "" when the player has none. */
 function statsLine(playerId) {
 	const goals = goalsMap.get(playerId) ?? 0;
 	const assists = assistsMap.get(playerId) ?? 0;
+	const ownGoals = ownGoalsMap.get(playerId) ?? 0;
 	const parts = [];
 	if (goals > 0)
 		parts.push(
@@ -96,6 +96,10 @@ function statsLine(playerId) {
 	if (assists > 0)
 		parts.push(
 			`${assists} ${assists === 1 ? $t("match_hero.assist") : $t("match_hero.assists")}`,
+		);
+	if (ownGoals > 0)
+		parts.push(
+			`${ownGoals} ${ownGoals === 1 ? $t("match_hero.own_goal") : $t("match_hero.own_goals")}`,
 		);
 	return parts.join(" · ");
 }

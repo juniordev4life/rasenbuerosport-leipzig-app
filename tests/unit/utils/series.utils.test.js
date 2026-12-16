@@ -32,4 +32,51 @@ describe("detectUserSeries", () => {
 		expect(detectUserSeries([], "me")).toEqual([]);
 		expect(detectUserSeries([game(1, 0)], null)).toEqual([]);
 	});
+
+	it("does not count own goals toward a scoring series", () => {
+		// Arrange: two games where "me" has two goals and one own goal each
+		const ownGoalGame = () => ({
+			...game(2, 1),
+			score_timeline: [
+				{ event_type: "goal", team: "home", scored_by: "me" },
+				{ event_type: "goal", team: "home", scored_by: "me" },
+				{
+					event_type: "goal",
+					team: "away",
+					scored_by: "me",
+					goal_type: "open_play",
+					is_own_goal: true,
+				},
+			],
+		});
+		const games = [ownGoalGame(), ownGoalGame()];
+
+		// Act
+		const series = detectUserSeries(games, "me");
+
+		// Assert
+		expect(series.find((s) => s.type === "scoring")).toBeUndefined();
+	});
+
+	it("counts three real goals in two games as a scoring series", () => {
+		// Arrange
+		const hatTrickGame = () => ({
+			...game(3, 0),
+			score_timeline: [1, 2, 3].map(() => ({
+				event_type: "goal",
+				team: "home",
+				scored_by: "me",
+			})),
+		});
+
+		// Act
+		const series = detectUserSeries([hatTrickGame(), hatTrickGame()], "me");
+
+		// Assert
+		expect(series.find((s) => s.type === "scoring")).toEqual({
+			id: "me-scoring",
+			type: "scoring",
+			count: 2,
+		});
+	});
 });
