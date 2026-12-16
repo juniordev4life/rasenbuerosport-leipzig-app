@@ -50,6 +50,14 @@ The vertical timeline shows every goal chronologically — **Full-time** at the 
 - **Scorer** and **assist** next to the running score
 - Goals from a penalty shootout are included; cards and missed penalties are not shown here
 
+### Correcting scorer and assist
+
+For a recorded 2v2 game the office pipeline credits each goal to a person by controller colour. When it is not sure, it leaves the goal open. Players of the game (and admins) can fix that on this page:
+
+- Goals of a side with two or more players get a button: **Fill in** when the scorer is missing (the goal reads *Scorer missing*), **Edit** otherwise. A hint above the timeline counts the goals still without a scorer.
+- The sheet lists only the players of the scoring side. Pick the scorer, then the assist or **No assist**; the scorer cannot assist their own goal.
+- Saving sends `PATCH /v1/games/:id/goals` and re-rates the game, because goals and assists count in the rating and the stats. Score and minute cannot be changed here, and nothing can be edited while the game is still pending, for a 1v1 side, for own goals, for goals whose side cannot be told from the timeline or for penalty-shootout kicks. Save stays disabled until the choice differs from the stored one.
+
 ---
 
 ## Lineups & performance

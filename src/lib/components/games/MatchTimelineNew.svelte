@@ -2,6 +2,7 @@
 import { getTranslate } from "@tolgee/svelte";
 import ClockIcon from "#lib/components/icons/ClockIcon.svelte";
 import Section from "#lib/components/ui/Section.svelte";
+import { openGoalCount } from "#lib/utils/goalCredit.utils.js";
 
 /**
  * "Spielverlauf": the goals on a centred time axis, newest first —
@@ -13,10 +14,17 @@ import Section from "#lib/components/ui/Section.svelte";
  * The component takes the raw `score_timeline` from the API and the
  * `game_players` list so it can resolve player_id → username.
  *
+ * With `editable` (goals the signed-in player may correct, from
+ * `editableGoals` in goalCredit.utils.js) each of those goals gets an
+ * edit button that calls `onEditGoal` with its timeline index, and a
+ * hint above the axis counts the goals that still have no scorer.
+ *
  * @type {{
  *   timeline: Array<object>,
  *   gamePlayers: Array<object>,
  *   currentUserId: string|null,
+ *   editable?: Map<number, object>|null,
+ *   onEditGoal?: (index: number) => void,
  *   class?: string,
  * }}
  */
@@ -24,6 +32,8 @@ let {
 	timeline = [],
 	gamePlayers = [],
 	currentUserId = null,
+	editable = null,
+	onEditGoal,
 	class: className = "",
 } = $props();
 
@@ -35,7 +45,7 @@ const events = $derived.by(() => {
 	let prevHome = 0;
 	let prevAway = 0;
 	let prevPeriod = null;
-	for (const e of timeline) {
+	for (const [index, e] of timeline.entries()) {
 		if (
 			!e ||
 			(e.event_type &&
@@ -45,21 +55,25 @@ const events = $derived.by(() => {
 		) {
 			continue;
 		}
-		// When the period flips (regular → extra_time → penalty), the
-		// score resets to the shootout-only count for that segment.
-		// Reset the running baseline so the side-detection below works
-		// for the first shootout entry — without this, a 1:1 going into
-		// a 1:0 first penalty would look like the home count went DOWN
-		// and the entry would be silently dropped.
-		if (prevPeriod && e.period && e.period !== prevPeriod) {
+		// The shootout keeps its own count from 0, so the running baseline
+		// resets when it starts — without this, a 1:1 going into a 1:0
+		// first penalty would look like the home count went DOWN and the
+		// entry would be silently dropped. Extra time keeps counting on
+		// from regular time, so it must not reset.
+		if (e.period === "penalty" && prevPeriod && prevPeriod !== "penalty") {
 			prevHome = 0;
 			prevAway = 0;
 		}
 		const homeChanged = (e.home ?? prevHome) > prevHome;
 		const awayChanged = (e.away ?? prevAway) > prevAway;
-		const side = homeChanged ? "home" : awayChanged ? "away" : null;
+		const scored = homeChanged || awayChanged;
+		// Prefer the goal's own `team`, as editableGoals and the API do, so a
+		// row and its edit sheet always name the same side.
+		const tagged = e.team === "home" || e.team === "away" ? e.team : null;
+		const side = !scored ? null : (tagged ?? (homeChanged ? "home" : "away"));
 		if (side) {
 			rows.push({
+				index,
 				side,
 				home: e.home,
 				away: e.away,
@@ -89,6 +103,8 @@ function nameFor(playerId) {
 	return gp?.profiles?.username ?? null;
 }
 
+const openCount = $derived(editable ? openGoalCount(editable) : 0);
+
 function isCurrentUser(playerId) {
 	return Boolean(currentUserId) && playerId === currentUserId;
 }
@@ -97,24 +113,42 @@ function isCurrentUser(playerId) {
 <Section title={$t("game_detail.section.timeline")} class={className}>
 	{#snippet icon()}<ClockIcon size={22} strokeWidth={2} />{/snippet}
 	<div class="card timeline">
+		{#if openCount > 0}
+			<p class="tile open-hint" role="status">{$t("game_detail.goal_credit.open_hint", { count: openCount })}</p>
+		{/if}
 		<p class="label anchor">{$t("game_detail.timeline.fulltime")}</p>
 		{#if events.length === 0}
 			<p class="empty">{$t("game_detail.timeline.empty")}</p>
 		{:else}
 			<ol class="events">
-				{#each events as evt, i (i)}
+				{#each events as evt (evt.index)}
 					{@const scorerName = nameFor(evt.scoredBy)}
 					{@const assistName = nameFor(evt.assistBy)}
+					{@const canEdit = Boolean(onEditGoal && editable?.has(evt.index))}
+					{@const isOpen = canEdit && !editable.get(evt.index).scoredBy}
+					{@const score = `${evt.home}:${evt.away}`}
 					<li class="event {evt.side}">
 						<span class="content">
 							<span class="goal-score">{evt.home}:{evt.away}</span>
-							<span class="scorer" class:me={isCurrentUser(evt.scoredBy)}>
-								{scorerName ?? "?"}
+							<span class="scorer" class:me={isCurrentUser(evt.scoredBy)} class:open={isOpen}>
+								{isOpen ? $t("game_detail.goal_credit.open_scorer") : (scorerName ?? "?")}
 							</span>
 							{#if assistName}
 								<span class="assist" class:me={isCurrentUser(evt.assistBy)}>
 									{$t("game_detail.assisted_by", { name: assistName })}
 								</span>
+							{/if}
+							{#if canEdit}
+								<button
+									type="button"
+									class="btn btn-sm {isOpen ? 'btn-secondary' : 'btn-ghost'} edit"
+									aria-label={isOpen
+										? $t("game_detail.goal_credit.fill_in_aria", { score })
+										: $t("game_detail.goal_credit.edit_aria", { score })}
+									onclick={() => onEditGoal(evt.index)}
+								>
+									{isOpen ? $t("game_detail.goal_credit.fill_in") : $t("game_detail.goal_credit.edit")}
+								</button>
 							{/if}
 						</span>
 						<span class="minute">{evt.minute}</span>
@@ -251,5 +285,39 @@ function isCurrentUser(playerId) {
 .scorer.me,
 .assist.me {
 	color: var(--color-brand);
+}
+
+.scorer.open {
+	color: var(--color-muted);
+	font-weight: 500;
+}
+
+/* 44 px touch target; the label stays on one line on narrow phones. */
+.edit {
+	margin-top: 2px;
+	min-height: 44px;
+	max-width: 100%;
+	white-space: nowrap;
+}
+
+/* The ghost button's padding would inset its text from the column edge. */
+.home .edit.btn-ghost {
+	margin-right: -12px;
+}
+
+.away .edit.btn-ghost {
+	margin-left: -12px;
+}
+
+/* In B the section is the white card, where a white secondary pill disappears. */
+:global([data-variant="b"]) .edit.btn-secondary {
+	background: var(--color-sunken);
+}
+
+.open-hint {
+	margin: 0;
+	padding: 10px 12px;
+	color: var(--color-ink);
+	font-size: 14px;
 }
 </style>
