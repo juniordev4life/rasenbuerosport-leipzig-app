@@ -37,6 +37,8 @@ The match wizard takes you from the lineup to the final whistle: **lineup → ki
 - **Customize** to set the star range (min. / max. stars)
 - **Manual** to pick the clubs yourself — type the club name and choose from the suggestions
 
+With three or more real players (2v1, 2v2) a **Controller colours** card asks who has which colour (yellow, cyan, pink, purple) above their player. Each colour can be used once, picks are remembered per device, and **Kick-off** stays locked until everyone has one. The recording then credits each goal to the right person.
+
 Tap **Kick-off — start the match** to go live.
 
 ---

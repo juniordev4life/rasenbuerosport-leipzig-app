@@ -61,6 +61,7 @@ palette is switched off (`--color-*: initial`), so `bg-blue-500` or
 | `chart-1` … `chart-4` | Chart series: main, second, faint, emphasis (red) |
 | `tier-bronze` / `-silver` / `-gold` / `-diamond` (+ `on-tier-…`) | Trophy rarities, podium; `on-tier-…` is the text/icon colour on that tier |
 | `avatar-0` … `avatar-5` (+ `on-avatar-N`) | Initials avatars; all navy in A, six colours in B |
+| `fc-yellow` / `fc-cyan` / `fc-pink` / `fc-purple` (+ `on-fc`, `on-fc-purple`) | FC27 controller marker colours on the match poster. Data identifiers that must match the game, not brand colours; the same in A and B |
 | `white` / `black` | Only for media: text or scrims over photos and videos |
 
 Non-colour tokens (in `:root`, overridden for B) shape the two looks:
