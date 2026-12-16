@@ -539,6 +539,21 @@
 		},
 		"danger_zone": {
 			"description": "Spiel dauerhaft löschen — alle Stats und ELO-Berechnungen werden rückgängig gemacht."
+		},
+		"goal_credit": {
+			"title": "Tor {score} bearbeiten",
+			"scorer": "Torschütze",
+			"assist": "Vorlage",
+			"no_assist": "Keine Vorlage",
+			"save": "Speichern",
+			"cancel": "Abbrechen",
+			"error": "Speichern hat nicht geklappt. Versuch es noch mal.",
+			"edit": "Bearbeiten",
+			"fill_in": "Nachtragen",
+			"open_scorer": "Schütze offen",
+			"open_hint": "{count, plural, one {# Tor ohne Schützen – trag ihn nach, damit es in der Statistik zählt.} other {# Tore ohne Schützen – trag sie nach, damit sie in der Statistik zählen.}}",
+			"edit_aria": "Bearbeiten: Tor {score}",
+			"fill_in_aria": "Nachtragen: Tor {score}"
 		}
 	},
 	"profile": {

@@ -537,6 +537,21 @@
 		},
 		"danger_zone": {
 			"description": "Permanently delete this game — all stats and ELO will be reverted."
+		},
+		"goal_credit": {
+			"title": "Edit goal {score}",
+			"scorer": "Scorer",
+			"assist": "Assist",
+			"no_assist": "No assist",
+			"save": "Save",
+			"cancel": "Cancel",
+			"error": "Couldn't save. Please try again.",
+			"edit": "Edit",
+			"fill_in": "Fill in",
+			"open_scorer": "Scorer missing",
+			"open_hint": "{count, plural, one {# goal without a scorer. Fill it in so it counts in the stats.} other {# goals without a scorer. Fill them in so they count in the stats.}}",
+			"edit_aria": "Edit: goal {score}",
+			"fill_in_aria": "Fill in: goal {score}"
 		}
 	},
 	"profile": {

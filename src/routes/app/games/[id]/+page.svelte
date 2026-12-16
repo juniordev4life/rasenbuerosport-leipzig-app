@@ -1,5 +1,6 @@
 <script>
 import { getTranslate } from "@tolgee/svelte";
+import GoalCreditSheet from "#lib/components/games/GoalCreditSheet.svelte";
 import MatchDetailStatsNew from "#lib/components/games/MatchDetailStatsNew.svelte";
 import MatchHeroNew from "#lib/components/games/MatchHeroNew.svelte";
 import MatchHighlightReel from "#lib/components/games/MatchHighlightReel.svelte";
@@ -17,9 +18,14 @@ import Button from "#lib/components/ui/Button.svelte";
 import Section from "#lib/components/ui/Section.svelte";
 import Sheet from "#lib/components/ui/Sheet.svelte";
 import { ROUTES } from "#lib/constants/routes.constants.js";
-import { del, get } from "#lib/services/api.services.js";
+import { del, get, patch } from "#lib/services/api.services.js";
 import { getTeamByName } from "#lib/services/teams.services.js";
 import { user } from "#lib/stores/auth.stores.js";
+import {
+	canEditGoalCredits,
+	editableGoals,
+	goalCreditBody,
+} from "#lib/utils/goalCredit.utils.js";
 import { hasHighlight } from "#lib/utils/highlights.utils.js";
 import { isReportBlocked } from "#lib/utils/matchReport.utils.js";
 import { buildRematchUrl } from "#lib/utils/rematch.utils.js";
@@ -167,6 +173,41 @@ const showKeyStats = $derived(
 );
 
 const userId = $derived($user?.uid ?? null);
+
+// Scorer/assist correction: players of the game and admins, on sides with
+// two or more players (2v2 goals the capture pipeline left open or got wrong).
+const creditGoals = $derived(
+	canEditGoalCredits(game, $user)
+		? editableGoals(game?.score_timeline, game?.game_players)
+		: null,
+);
+let editingIndex = $state(null);
+const editingGoal = $derived(
+	editingIndex == null ? null : (creditGoals?.get(editingIndex) ?? null),
+);
+const editingPlayers = $derived(
+	(game?.game_players ?? [])
+		.filter((p) => p.team === editingGoal?.side)
+		.map((p) => ({
+			player_id: p.player_id,
+			username: p.profiles?.username ?? "?",
+		})),
+);
+
+async function saveGoalCredit(scorer, assist) {
+	let res;
+	try {
+		res = await patch(
+			`/v1/games/${gameId}/goals`,
+			goalCreditBody(editingIndex, scorer, assist),
+		);
+	} catch (err) {
+		console.error("Failed to save goal credit:", err);
+		throw err; // the sheet stays open and shows its error line
+	}
+	game = res.data;
+	editingIndex = null;
+}
 
 // The reporter narrates the finished match, so the text must wait for the
 // real result: never while the game is pending, and for recorded games not
@@ -319,6 +360,8 @@ const reportBlocked = $derived(isReportBlocked(game));
 				timeline={game.score_timeline || []}
 				gamePlayers={game.game_players ?? []}
 				currentUserId={userId}
+				editable={creditGoals}
+				onEditGoal={(index) => (editingIndex = index)}
 			/>
 
 			<MatchLineupsNew
@@ -387,6 +430,17 @@ const reportBlocked = $derived(isReportBlocked(game));
 			{/if}
 		</div>
 	</div>
+{/if}
+
+<!-- Closing sets editingIndex back to null, so every goal opens a fresh
+     sheet seeded from that goal. -->
+{#if editingGoal}
+	<GoalCreditSheet
+		goal={editingGoal}
+		players={editingPlayers}
+		onSave={saveGoalCredit}
+		onClose={() => (editingIndex = null)}
+	/>
 {/if}
 
 {#if showDeleteConfirm}

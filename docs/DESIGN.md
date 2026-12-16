@@ -147,6 +147,7 @@ Use this to translate a hex value from the design canvas.
 | `games/WinChanceBar.svelte` | The win chance of a rated lineup: both percentages as text, a split bar as `role="img"` with a spoken label, and a line naming the underdog. Poster step and the result of the random draw. Hide it (render nothing) when the odds are missing |
 | `games/JokerCard.svelte` | The underdog joker on the poster: offer with ELO preview and each player's remaining jokers, draw flow (partner confirms), drawn banner with undo, grey used-up card. Gold (`gold`, `gold-soft`, `on-gold`) marks everything joker; the card sits in an `aria-live="polite"` region |
 | `games/RematchJokerSheet.svelte` | The same bar and card in a `Sheet` for the rematch path, which skips the poster |
+| `games/GoalCreditSheet.svelte` | `Sheet` to pick scorer and assist of one goal on the game page (`goal`, `players`, `onSave`, `onClose`); `onSave` throws on failure, which keeps the sheet open with an error line. Rules in `utils/goalCredit.utils.js` |
 | `icons/*` | Line icons (`currentColor`); `FootballIcon` is the two-tone ball |
 | `layout/PitchBackground.svelte` | B's pitch (fixed layer behind everything) |
 
