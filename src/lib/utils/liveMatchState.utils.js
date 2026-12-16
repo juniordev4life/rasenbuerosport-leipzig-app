@@ -319,9 +319,9 @@ export function cancelEntry(state) {
  */
 export function confirmEntry(state) {
 	if (state.mode === MODE.GOAL_ENTRY) {
-		// Own goals count for the opposing team. The event still
-		// records the scorer + their side; only the score increments
-		// on the receiving side.
+		// Own goals count for the opposing team. `scored_by` stays the
+		// player who put it in, but `team` is the side the goal counts
+		// for, flagged with `is_own_goal`.
 		const credit = state.isOwnGoal
 			? state.playerSide === "home"
 				? "away"
@@ -382,9 +382,10 @@ export function confirmEntry(state) {
  * Remove the event at `index` from the events log and recompute the
  * scoreboard from scratch. Goal events store their running score on
  * the event itself; we walk the remaining list, increment the per-side
- * counter on each goal (own goals credit the opposite side), and
- * patch the stored `home` / `away` values so the timeline stays
- * coherent if the user re-opens the editor.
+ * counter on each goal, and patch the stored `home` / `away` values so
+ * the timeline stays coherent if the user re-opens the editor. A goal's
+ * `team` is already the side it counts for (own goals included, see
+ * `confirmEntry`), so it is never flipped here.
  *
  * @param {LiveMatchState} state
  * @param {number} index
@@ -401,12 +402,7 @@ export function removeEventAt(state, index) {
 		if (i === index) continue;
 		const e = state.events[i];
 		if (e.event_type === "goal") {
-			const credit = e.is_own_goal
-				? e.team === "home"
-					? "away"
-					: "home"
-				: e.team;
-			if (credit === "home") home += 1;
+			if (e.team === "home") home += 1;
 			else away += 1;
 			next.push({ ...e, home, away });
 		} else {
